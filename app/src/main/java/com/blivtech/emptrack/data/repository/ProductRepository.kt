@@ -1,12 +1,14 @@
 package com.blivtech.emptrack.data.repository
 
+import com.blivtech.emptrack.data.local.*
 import com.blivtech.emptrack.data.local.dao.ProductDao
+import com.blivtech.emptrack.data.local.entity.ProcessEntity
 import com.blivtech.emptrack.data.local.entity.ProductEntity
-import com.blivtech.emptrack.data.local.entity.ProductWithWorks
-import com.blivtech.emptrack.data.local.entity.ProductWorkEntity
-import com.blivtech.emptrack.data.model.ProductDto
-import com.blivtech.emptrack.data.model.ProductRequestDto
+import com.blivtech.emptrack.data.local.entity.ProductWithProcesses
+import com.blivtech.emptrack.data.model.ProductData
 import com.blivtech.emptrack.data.network.ApiService
+import com.blivtech.emptrack.data.repo.toEntities
+import com.blivtech.emptrack.data.repo.toRequest
 import com.blivtech.emptrack.utils.Resource
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
@@ -14,96 +16,56 @@ import javax.inject.Singleton
 
 @Singleton
 class ProductRepository @Inject constructor(
-    private val productApi: ApiService,
-    private val productDao: ProductDao
+    private val api: ApiService,
+    private val dao: ProductDao
 ) {
+    // list is served straight from Room (offline-first)
+    fun observeProducts(company: String, bt: String): Flow<List<ProductWithProcesses>> =
+        dao.observeProducts(company, bt)
 
-    /** Live product list for a company, straight from Room (offline-friendly). */
-    fun observeProducts(companyCode: String): Flow<List<ProductWithWorks>> =
-        productDao.observeByCompany(companyCode)
+    suspend fun getProduct(company: String, bt: String, localId: String) =
+        dao.getProduct(company, bt, localId)
 
-    suspend fun createProduct(
-        btCode: String,
-        companyCode: String,
-        body: ProductRequestDto
-    ): Resource<Unit> = try {
-        val response = productApi.createProduct(btCode, companyCode, body)
-        val apiBody = response.body()
-        if (response.isSuccessful && apiBody != null && apiBody.code == 200 && apiBody.data != null) {
-            saveOne(apiBody.data, btCode, companyCode)
-            Resource.Success(Unit)
-        } else {
-            Resource.Error(apiBody?.message ?: "Failed to create product")
-        }
-    } catch (e: Exception) {
-        Resource.Error(e.localizedMessage ?: "Network error occurred")
-    }
-
-    suspend fun updateProduct(
-        btCode: String,
-        companyCode: String,
-        id: Long,
-        body: ProductRequestDto
-    ): Resource<Unit> = try {
-        val response = productApi.updateProduct(id, btCode, companyCode, body)
-        val apiBody = response.body()
-        if (response.isSuccessful && apiBody != null && apiBody.code == 200 && apiBody.data != null) {
-            saveOne(apiBody.data, btCode, companyCode)
-            Resource.Success(Unit)
-        } else {
-            Resource.Error(apiBody?.message ?: "Failed to update product")
-        }
-    } catch (e: Exception) {
-        Resource.Error(e.localizedMessage ?: "Network error occurred")
-    }
-
-    suspend fun deleteProduct(
-        btCode: String,
-        companyCode: String,
-        id: Long
-    ): Resource<Unit> = try {
-        val response = productApi.deleteProduct(id, btCode, companyCode)
-        val apiBody = response.body()
-        if (response.isSuccessful && apiBody != null && apiBody.code == 200) {
-            productDao.deleteWorksByProduct(id)
-            productDao.deleteById(id)
-            Resource.Success(Unit)
-        } else {
-            Resource.Error(apiBody?.message ?: "Failed to delete product")
-        }
-    } catch (e: Exception) {
-        Resource.Error(e.localizedMessage ?: "Network error occurred")
-    }
-
-    /** Persist one product + its works locally (scope from params, since the server may omit it). */
-    private suspend fun saveOne(dto: ProductDto, btCode: String, companyCode: String) {
-        productDao.deleteWorksByProduct(dto.id)
-        productDao.insertAll(
-            listOf(
-                ProductEntity(
-                    id = dto.id,
-                    btCode = btCode,
-                    companyCode = companyCode,
-                    productCode = dto.productCode,
-                    name = dto.name,
-                    unit = dto.unit,
-                    icon = dto.icon,
-                    status = dto.status
-                )
-            )
-        )
-        productDao.insertAllWorks(
-            dto.works.map { w ->
-                ProductWorkEntity(
-                    productId = dto.id,
-                    btCode = btCode,
-                    companyCode = companyCode,
-                    workTypeId = w.workTypeId,
-                    workCode = w.workCode,
-                    workName = w.workName,
-                    rate = w.rate
-                )
+    // pull server list -> replace Room
+    suspend fun refresh(company: String, bt: String): Resource<Unit> = try {
+        val res = api.getProductDetails(company, bt)
+        if (res.isSuccessful) {
+            val list = res.body().orEmpty()
+            dao.deleteAllProcesses(company, bt)
+            dao.deleteAllProducts(company, bt)
+            list.forEach { d ->
+                val (p, procs) = d.copy(companyCode = company, btCode = bt).toEntities()
+                dao.saveProductWithProcesses(p, procs)
             }
-        )
+            Resource.Success(Unit)
+        } else Resource.Error(res.message() ?: "Failed to load products")
+    } catch (e: Exception) { Resource.Error(e.message ?: "Network error") }
+
+    // save to Room immediately, then push. NEW -> productCode/processCode empty; EDIT -> existing.
+    suspend fun saveProduct(p: ProductEntity, procs: List<ProcessEntity>): Resource<ProductData> {
+        dao.saveProductWithProcesses(p.copy(synced = false), procs)   // local first (offline-safe)
+        return try {
+            val request = ProductWithProcesses(p, procs).toRequest()
+            val res = api.save(request)
+            if (res.isSuccessful && res.body() != null) {
+                // server returns the saved product WITH assigned codes -> replace local row
+                val saved = res.body()!!.copy(companyCode = p.companyCode, btCode = p.btCode)
+                val (np, nprocs) = saved.toEntities()
+                // remove the old (possibly tmp) row, insert the synced one
+                dao.deleteProduct(p.companyCode, p.btCode, p.localId)
+                dao.clearProcesses(p.companyCode, p.btCode, p.localId)
+                dao.saveProductWithProcesses(np.copy(synced = true), nprocs)
+                Resource.Success(saved)
+            } else Resource.Error(res.message() ?: "Save failed (kept offline)")
+        } catch (e: Exception) { Resource.Error(e.message ?: "Saved offline — will sync later") }
+    }
+
+    suspend fun deleteProduct(p: ProductEntity): Resource<Unit> {
+        dao.deleteProduct(p.companyCode, p.btCode, p.localId)
+        dao.clearProcesses(p.companyCode, p.btCode, p.localId)
+        return try {
+            if (p.productCode.isNotBlank()) api.delete(p.productCode, p.companyCode, p.btCode)
+            Resource.Success(Unit)
+        } catch (e: Exception) { Resource.Error(e.message ?: "Deleted locally — sync pending") }
     }
 }

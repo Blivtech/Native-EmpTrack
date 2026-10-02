@@ -25,6 +25,8 @@ class PreferenceManager @Inject constructor(
         val KEY_TOKEN         = stringPreferencesKey("token")
         val KEY_BT_CODE       = stringPreferencesKey("bt_code")
         val KEY_USER_NAME     = stringPreferencesKey("user_name")
+
+        val KEY_EMAIL     = stringPreferencesKey("email")
         val KEY_PHONE         = stringPreferencesKey("phone")
         val KEY_USER_TYPE     = stringPreferencesKey("user_type")
         val KEY_IS_SYNCED     = booleanPreferencesKey("is_synced")  // ✅ Track sync
@@ -39,6 +41,7 @@ class PreferenceManager @Inject constructor(
         btCode: String,
         userName: String,
         phone: String,
+        mail: String,
         userType: Int
     ) {
         context.dataStore.edit { prefs ->
@@ -46,6 +49,7 @@ class PreferenceManager @Inject constructor(
             prefs[KEY_TOKEN]        = token
             prefs[KEY_BT_CODE]      = btCode
             prefs[KEY_USER_NAME]    = userName
+            prefs[KEY_EMAIL]    = mail
             prefs[KEY_PHONE]        = phone
             prefs[KEY_USER_TYPE]    = userType.toString()
         }
@@ -90,6 +94,9 @@ class PreferenceManager @Inject constructor(
 
     val userType: Flow<String> = context.dataStore.data
         .map { prefs -> prefs[KEY_USER_TYPE] ?: "1" }
+
+    val email: Flow<String> = context.dataStore.data
+        .map { prefs -> prefs[KEY_EMAIL] ?: "1" }
 
     val selectedCompanyCode: Flow<String> = context.dataStore.data
         .map { prefs -> prefs[KEY_SELECTED_COMPANY_CODE] ?: "" }

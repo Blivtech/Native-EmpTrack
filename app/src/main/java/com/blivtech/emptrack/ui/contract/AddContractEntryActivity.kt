@@ -21,13 +21,14 @@ import java.text.SimpleDateFormat
 import java.util.*
 import android.graphics.Color
 import androidx.lifecycle.lifecycleScope
+import com.blivtech.emptrack.ui.BaseActivity
 import com.blivtech.emptrack.utils.PreferenceManager
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class AddContractEntryActivity : AppCompatActivity() {
+class AddContractEntryActivity : BaseActivity() {
 
     private lateinit var binding: ActivityAddContractEntryBinding
     private val viewModel: ContractWageViewModel by viewModels()

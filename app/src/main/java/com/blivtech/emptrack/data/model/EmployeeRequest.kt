@@ -13,6 +13,8 @@ data class EmployeeRequest(
     val dob: String?,
     val joiningDate: String?,
     val salaryType: Int?,
+    val calculationType: Int?,
+    val paidType: Int?,
     val salaryAmount: Double?,
     val status: Int = 1
 )

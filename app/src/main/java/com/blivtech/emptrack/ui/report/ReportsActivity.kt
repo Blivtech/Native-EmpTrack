@@ -8,6 +8,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.blivtech.emptrack.R
 import com.blivtech.emptrack.data.model.ReportItem
 import com.blivtech.emptrack.databinding.ActivityReportsBinding
+import com.blivtech.emptrack.ui.BaseActivity
 import com.blivtech.emptrack.ui.report.adapter.ReportAdapter
 import com.blivtech.emptrack.utils.PreferenceManager
 import dagger.hilt.android.AndroidEntryPoint
@@ -18,7 +19,7 @@ import java.util.*
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class ReportsActivity : AppCompatActivity() {
+class ReportsActivity : BaseActivity() {
 
     private lateinit var binding: ActivityReportsBinding
 

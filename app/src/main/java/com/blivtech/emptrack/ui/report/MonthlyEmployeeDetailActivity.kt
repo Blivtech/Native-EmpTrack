@@ -2,6 +2,9 @@ package com.blivtech.emptrack.ui.report
 
 import android.graphics.Color
 import android.os.Bundle
+import android.text.Spannable
+import android.text.SpannableString
+import android.text.style.ForegroundColorSpan
 import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -10,16 +13,17 @@ import androidx.appcompat.app.AppCompatActivity
 import com.blivtech.emptrack.R
 import com.blivtech.emptrack.data.model.MonthlyEmployeeDetail
 import com.blivtech.emptrack.databinding.ActivityMonthlyEmployeeDetailBinding
+import com.blivtech.emptrack.ui.BaseActivity
 import com.google.android.material.snackbar.Snackbar
 import dagger.hilt.android.AndroidEntryPoint
 import java.text.SimpleDateFormat
 import java.util.*
 
 // Small holder for a rendered date chip.
-data class DayItem(val dateLabel: String, val weekday: String)
+data class DayItem(val dateLabel: String, val weekday: String,val half: Boolean=false)
 
 @AndroidEntryPoint
-class MonthlyEmployeeDetailActivity : AppCompatActivity() {
+class MonthlyEmployeeDetailActivity : BaseActivity() {
 
     private lateinit var binding: ActivityMonthlyEmployeeDetailBinding
     private val viewModel: MonthlyEmployeeDetailViewModel by viewModels()
@@ -85,8 +89,8 @@ class MonthlyEmployeeDetailActivity : AppCompatActivity() {
         val weekOffRaw = detail.weekOffDates
 
         // tiles
-        binding.tvSumPresent.text = presentRaw.size.toString()
-        binding.tvSumLeave.text   = absentRaw.size.toString()
+        binding.tvSumPresent.text = formatNumber(detail.presentDays)
+        binding.tvSumLeave.text   = formatNumber(detail.absentDays)
         binding.tvSumHoliday.text = holidayRaw.size.toString()
         binding.tvSumWeekOff.text = weekOffRaw.size.toString()
 
@@ -96,12 +100,14 @@ class MonthlyEmployeeDetailActivity : AppCompatActivity() {
         binding.tvAttendance.text = "$pct%"
 
         // sections
-        val present = presentRaw.map { DayItem(formatDate(it), getDayName(it)) }
-        val absent  = absentRaw.map  { DayItem(formatDate(it), getDayName(it)) }
+        val present = presentRaw.map { DayItem(formatDate(it), getDayName(it), it.contains("half", ignoreCase = true)
+        ) }
+        val absent  = absentRaw.map  { DayItem(formatDate(it), getDayName(it), it.contains("half", ignoreCase = true)
+        )}
         val hwo     = (holidayRaw + weekOffRaw).sorted().map { DayItem(formatDate(it), getDayName(it)) }
 
         binding.tvPresentTitle.text = "Present Dates (${present.size})"
-        binding.tvAbsentTitle.text  = "Absent Dates (${absent.size})"
+        binding.tvAbsentTitle.text  = "Leave Dates (${absent.size})"
         binding.tvHwoTitle.text     = "Holiday + Week Off (${hwo.size})"
 
         renderChips(binding.layoutPresentChips, binding.tvPresentEmpty, present, R.drawable.bg_date_present, "#15803D")
@@ -138,9 +144,25 @@ class MonthlyEmployeeDetailActivity : AppCompatActivity() {
             rowItems.forEach { item ->
                 val chip = layoutInflater.inflate(R.layout.item_date_chip, row, false)
                 chip.setBackgroundResource(bgRes)
-                chip.findViewById<TextView>(R.id.tvDate).apply {
-                    text = item.dateLabel; setTextColor(Color.parseColor(dateColor))
+                if (item.half) {
+                    val text = "${item.dateLabel} (Half)"
+                    val spannable = SpannableString(text)
+
+                    val start = text.indexOf("(Half)")
+                    val end = start + "(Half)".length
+
+                    spannable.setSpan(
+                        ForegroundColorSpan(Color.RED),
+                        start,
+                        end,
+                        Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
+                    )
+
+                    chip.findViewById<TextView>(R.id.tvDate).text = spannable
+                } else {
+                    chip.findViewById<TextView>(R.id.tvDate).text = item.dateLabel
                 }
+
                 chip.findViewById<TextView>(R.id.tvWeekday).apply {
                     text = item.weekday
                     setTextColor(Color.parseColor(if (dateColor == "#FFFFFF") "#EDE9FE" else "#64748B"))
@@ -171,4 +193,13 @@ class MonthlyEmployeeDetailActivity : AppCompatActivity() {
         val out = SimpleDateFormat("EEE", Locale.getDefault())
         out.format(inp.parse(date) ?: Date())
     } catch (e: Exception) { "" }
+
+    private fun formatNumber(value: Double): String {
+        return if (value % 1.0 == 0.0) {
+            value.toInt().toString()
+        } else {
+            value.toString()
+        }
+    }
+
 }

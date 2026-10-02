@@ -6,7 +6,6 @@ import android.view.View
 import android.widget.TextView
 import androidx.activity.viewModels
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import com.blivtech.emptrack.R
 import com.blivtech.emptrack.data.local.entity.ContractProductEntity
 import com.blivtech.emptrack.data.model.ContractProductRequest
@@ -16,9 +15,10 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.snackbar.Snackbar
 import dagger.hilt.android.AndroidEntryPoint
 import android.graphics.Color
+import com.blivtech.emptrack.ui.BaseActivity
 
 @AndroidEntryPoint
-class ContractProductListActivity : AppCompatActivity() {
+class ContractProductListActivity : BaseActivity() {
 
     private lateinit var binding: ActivityContractProductListBinding
     private val viewModel: ContractWageViewModel by viewModels()

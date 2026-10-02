@@ -291,7 +291,7 @@ class AttendanceEmployeeAdapter(
 
         private fun applyFull() {
             // ✅ Full day selected — blue
-            binding.btnFullDay.setBackgroundResource(R.drawable.bg_circle_blue)
+            binding.btnFullDay.setBackgroundResource(R.drawable.bg_full_day)
             binding.btnFullDay.setTextColor(
                 binding.root.context.getColor(android.R.color.white)
             )

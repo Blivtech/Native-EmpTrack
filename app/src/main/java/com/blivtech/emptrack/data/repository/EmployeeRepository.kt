@@ -109,10 +109,12 @@ class EmployeeRepository @Inject constructor(
         gender            = gender,
         dob               = dob,
         joiningDate       = joiningDate,
-        profileImage      = null,           // ✅ Add this
+        profileImage      = null,
         salaryType        = salaryType,
+        paidType          = paidType,
+        calculationType   = calculationType,
         salaryAmount      = salaryAmount,
-        lastAppraisalDate = null,           // ✅ Add this
+        lastAppraisalDate = null,
         status            = status
     )
 

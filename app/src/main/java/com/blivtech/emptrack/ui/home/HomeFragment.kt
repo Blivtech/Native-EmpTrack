@@ -24,8 +24,13 @@ import com.blivtech.emptrack.data.local.entity.ShiftEntity
 import com.blivtech.emptrack.data.model.Banner
 import com.blivtech.emptrack.databinding.FragmentHomeBinding
 import com.blivtech.emptrack.ui.advance.AddEntryActivity
+import com.blivtech.emptrack.ui.missed.MissedDataActivity
 import com.blivtech.emptrack.ui.product.ProductListActivity
+import com.blivtech.emptrack.ui.report.WorkReportActivity
+import com.blivtech.emptrack.ui.salary.SalaryListActivity
 import com.blivtech.emptrack.ui.shiftplan.ShiftPlanActivity
+import com.blivtech.emptrack.ui.subscription.SubscriptionActivity
+import com.blivtech.emptrack.ui.workentry.EmployeeSelectionActivity
 import com.blivtech.emptrack.ui.workers.DailyEntryActivity
 import com.blivtech.emptrack.utils.PreferenceManager
 import com.blivtech.emptrack.utils.SyncEventBus
@@ -202,7 +207,11 @@ class HomeFragment : Fragment() {
                     putExtra("companyCode", currentCompany?.companyCode ?: "")
                 }
             )
-            "Salary" -> { }
+            "Salary" -> {
+                startActivity(Intent(requireContext(), SalaryListActivity::class.java))
+            }
+            "Missed Dates" ->{startActivity(Intent(requireContext(), MissedDataActivity::class.java))
+            }
             "Extra Pay & Advances" -> startActivity(
                 Intent(requireContext(), AddEntryActivity::class.java).apply {
                     putExtra("btCode", btCode)
@@ -211,7 +220,7 @@ class HomeFragment : Fragment() {
                 }
             )
             "Work-Based Pay" -> startActivity(
-                Intent(requireContext(), DailyEntryActivity::class.java).apply {
+                Intent(requireContext(), EmployeeSelectionActivity::class.java).apply {
                     putExtra("btCode", btCode)
                     putExtra("companyName", selectedCompanyName)
                     putExtra("companyCode", selectedCompanyCode)

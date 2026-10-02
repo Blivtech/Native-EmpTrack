@@ -21,7 +21,7 @@
             android:background="@drawable/bg_avatar"
             android:gravity="center"
             android:text="SR"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/blue_dark"
             android:textSize="19sp"
             android:textStyle="bold" />
 

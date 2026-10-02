@@ -3,14 +3,23 @@ package com.blivtech.emptrack.ui.profile
 import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
 import com.blivtech.emptrack.databinding.ActivityProfileBinding
+import com.blivtech.emptrack.ui.BaseActivity
+import com.blivtech.emptrack.utils.PreferenceManager
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 @AndroidEntryPoint
-class ProfileActivity : AppCompatActivity() {
+class ProfileActivity : BaseActivity() {
 
     private lateinit var binding: ActivityProfileBinding
+    @Inject lateinit var preferenceManager: PreferenceManager
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -25,26 +34,43 @@ class ProfileActivity : AppCompatActivity() {
     // Load profile (TODO: from PreferenceManager / API)
     // ─────────────────────────────────────────
     private fun loadProfile() {
-        // TODO: replace with your real values
-        val name     = "Sakthi"
-        val role     = "Admin"
-        val phone    = "+91 98765 43210"
-        val email    = "sakthi@blivtech.com"
+        lifecycleScope.launch {
+            combine(
+                preferenceManager.userName,
+                preferenceManager.userType,
+                preferenceManager.phoneNumber,
+                preferenceManager.email
+            ) { name, role, phone, email ->
+                ProfileData(
+                    name = name,
+                    role = role,
+                    phone = phone,
+                    email = email
+                )
+            }.collectLatest { profile ->
 
-        binding.tvName.text  = name
-        binding.tvRole.text  = role
-        binding.tvPhone.text = phone
-        binding.tvAvatar.text = name.trim().firstOrNull()?.uppercase() ?: "U"
+                binding.tvName.text = profile.name
+                binding.tvRole.text =  "Manager"
+                binding.tvPhone.text = profile.phone
 
-        binding.tvInfoName.text     = name
-        binding.tvInfoPhone.text    = phone
-        binding.tvInfoEmail.text    = email
-        binding.tvInfoUserType.text = role
+                binding.tvAvatar.text =
+                    profile.name
+                        .trim()
+                        .firstOrNull()
+                        ?.uppercaseChar()
+                        ?.toString()
+                        ?: "U"
+
+                binding.tvInfoName.text = profile.name
+                binding.tvInfoPhone.text = profile.phone
+                binding.tvInfoEmail.text = profile.email
+                binding.tvInfoUserType.text = "Manager"
+            }
+        }
     }
 
-    // ─────────────────────────────────────────
-    // Navigation
-    // ─────────────────────────────────────────
+
+
     private fun setupNav() {
         binding.ivBack.setOnClickListener { finish() }
 
@@ -84,4 +110,11 @@ class ProfileActivity : AppCompatActivity() {
         startActivity(i)
         finish()
     }
+
+    data class ProfileData(
+        val name: String,
+        val role: String,
+        val phone: String,
+        val email: String
+    )
 }

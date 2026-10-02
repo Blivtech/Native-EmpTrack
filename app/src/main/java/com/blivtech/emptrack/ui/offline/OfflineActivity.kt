@@ -1,84 +1,171 @@
 package com.blivtech.emptrack.ui.offline
 
-import android.content.Intent
+import android.content.Context
+import android.net.ConnectivityManager
+import android.net.Network
+import android.net.NetworkCapabilities
 import android.os.Bundle
-import android.provider.Settings
-import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import com.blivtech.emptrack.databinding.ActivityOfflineBinding
-import com.blivtech.emptrack.ui.login.LoginActivity
-import com.blivtech.emptrack.ui.splash.SplashViewModel
-import com.google.android.material.snackbar.Snackbar
-import dagger.hilt.android.AndroidEntryPoint
+import com.blivtech.emptrack.R
+import com.blivtech.emptrack.ui.BaseActivity
 
-@AndroidEntryPoint
 class OfflineActivity : AppCompatActivity() {
 
-    private lateinit var binding: ActivityOfflineBinding
-    private val viewModel: SplashViewModel by viewModels()
+    private lateinit var connectivityManager: ConnectivityManager
+
+    private var networkCallback:
+            ConnectivityManager.NetworkCallback? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = ActivityOfflineBinding.inflate(layoutInflater)
-        setContentView(binding.root)
 
-        animateViews()
-        setupClickListeners()
-        observeViewModel()
+        setContentView(R.layout.activity_offline)
+
+        connectivityManager =
+            getSystemService(Context.CONNECTIVITY_SERVICE)
+                    as ConnectivityManager
     }
 
-    private fun animateViews() {
-        // Icon bounce
-        binding.ivOffline.animate()
-            .alpha(1f).setDuration(600).setStartDelay(200).start()
+    override fun onStart() {
+        super.onStart()
 
-        // Title slide up
-        binding.tvOfflineTitle.translationY = 30f
-        binding.tvOfflineTitle.animate()
-            .alpha(1f).translationY(0f)
-            .setDuration(500).setStartDelay(400).start()
+        startNetworkMonitoring()
 
-        // Subtitle fade
-        binding.tvOfflineSubtitle.animate()
-            .alpha(1f).setDuration(500).setStartDelay(600).start()
+        // Check immediately
+        if (isInternetAvailable()) {
 
-        // Tips fade
-        binding.layoutTips.animate()
-            .alpha(1f).setDuration(500).setStartDelay(800).start()
-    }
-
-    private fun setupClickListeners() {
-        // Retry button
-        binding.btnRetry.setOnClickListener {
-            binding.btnRetry.text = "Checking…"
-            binding.btnRetry.isEnabled = false
-            viewModel.checkNetwork()
-        }
-
-        // Open Settings button
-        binding.btnOpenSettings.setOnClickListener {
-            startActivity(Intent(Settings.ACTION_WIFI_SETTINGS))
+            closeOfflineScreen()
         }
     }
 
-    private fun observeViewModel() {
-        viewModel.isOnline.observe(this) { isOnline ->
-            if (isOnline) {
-                // ✅ Back online → Go to Login
-                Snackbar.make(binding.root, "Connected! 🎉", Snackbar.LENGTH_SHORT).show()
-                startActivity(Intent(this, LoginActivity::class.java))
-                overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
-                finish()
-            } else {
-                // ❌ Still offline
-                binding.btnRetry.text = "Try Again"
-                binding.btnRetry.isEnabled = true
-                Snackbar.make(
-                    binding.root,
-                    "Still no internet. Please check your connection.",
-                    Snackbar.LENGTH_LONG
-                ).show()
+    override fun onStop() {
+        super.onStop()
+
+        stopNetworkMonitoring()
+    }
+
+    // ---------------------------------------------------------
+    // INTERNET CHECK
+    // ---------------------------------------------------------
+
+    private fun isInternetAvailable(): Boolean {
+
+        val network =
+            connectivityManager.activeNetwork
+                ?: return false
+
+        val capabilities =
+            connectivityManager.getNetworkCapabilities(network)
+                ?: return false
+
+        return capabilities.hasCapability(
+            NetworkCapabilities.NET_CAPABILITY_INTERNET
+        ) &&
+                capabilities.hasCapability(
+                    NetworkCapabilities.NET_CAPABILITY_VALIDATED
+                )
+    }
+
+    // ---------------------------------------------------------
+    // NETWORK MONITOR
+    // ---------------------------------------------------------
+
+    private fun startNetworkMonitoring() {
+
+        if (networkCallback != null) {
+            return
+        }
+
+        networkCallback =
+            object : ConnectivityManager.NetworkCallback() {
+
+                override fun onAvailable(
+                    network: Network
+                ) {
+
+                    runOnUiThread {
+
+                        if (isInternetAvailable()) {
+
+                            closeOfflineScreen()
+                        }
+                    }
+                }
+
+                override fun onCapabilitiesChanged(
+                    network: Network,
+                    capabilities: NetworkCapabilities
+                ) {
+
+                    val online =
+                        capabilities.hasCapability(
+                            NetworkCapabilities.NET_CAPABILITY_INTERNET
+                        ) &&
+                                capabilities.hasCapability(
+                                    NetworkCapabilities.NET_CAPABILITY_VALIDATED
+                                )
+
+                    if (online) {
+
+                        runOnUiThread {
+
+                            closeOfflineScreen()
+                        }
+                    }
+                }
+
+                override fun onLost(
+                    network: Network
+                ) {
+                    // Still offline
+                }
+            }
+
+        try {
+
+            connectivityManager.registerDefaultNetworkCallback(
+                networkCallback!!
+            )
+
+        } catch (e: Exception) {
+
+            e.printStackTrace()
+
+            networkCallback = null
+        }
+    }
+
+    // ---------------------------------------------------------
+    // STOP NETWORK MONITOR
+    // ---------------------------------------------------------
+
+    private fun stopNetworkMonitoring() {
+
+        networkCallback?.let { callback ->
+
+            try {
+
+                connectivityManager.unregisterNetworkCallback(
+                    callback
+                )
+
+            } catch (e: Exception) {
+
+                e.printStackTrace()
             }
         }
+
+        networkCallback = null
+    }
+
+    // ---------------------------------------------------------
+    // CLOSE OFFLINE SCREEN
+    // ---------------------------------------------------------
+
+    private fun closeOfflineScreen() {
+
+        BaseActivity.offlineActivityClosed()
+
+        finish()
     }
 }

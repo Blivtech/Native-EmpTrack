@@ -7,7 +7,6 @@ import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
 import androidx.activity.viewModels
-import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.blivtech.emptrack.R
 import com.blivtech.emptrack.data.local.entity.ShiftEntity
@@ -16,6 +15,7 @@ import com.blivtech.emptrack.data.model.EntryType
 import com.blivtech.emptrack.databinding.ActivityAddEntryBinding
 import com.blivtech.emptrack.databinding.DialogEmployeePickerBinding
 import com.blivtech.emptrack.databinding.DialogShiftPickerBinding
+import com.blivtech.emptrack.ui.BaseActivity
 import com.blivtech.emptrack.ui.advance.adapter.EmployeePickerAdapter
 import com.blivtech.emptrack.utils.PreferenceManager
 import com.blivtech.emptrack.utils.Resource
@@ -29,7 +29,7 @@ import java.util.Locale
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class AddEntryActivity : AppCompatActivity() {
+class AddEntryActivity : BaseActivity() {
 
     private lateinit var binding: ActivityAddEntryBinding
     private val viewModel: AddEntryViewModel by viewModels()
@@ -182,7 +182,7 @@ class AddEntryActivity : AppCompatActivity() {
 
         // ✅ Repay month — only for Advance
         binding.layoutRepayMonthField.visibility =
-            if (viewModel.entryType == EntryType.ADVANCE) View.VISIBLE
+            if (viewModel.entryType == EntryType.ADVANCE) View.GONE
             else View.GONE
 
         // ✅ Bonus type — only for Bonus

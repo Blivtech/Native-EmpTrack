@@ -46,6 +46,9 @@ object DatabaseModule {
     @Provides fun provideProductDao(db: AppDatabase): ProductDao = db.productDao()
     @Provides
     fun provideWorkEntryDao(db: AppDatabase): WorkEntryDao = db.workEntryDao()
+
+    @Provides
+    fun provideEntryDao(db: AppDatabase): EntryDao =db.entryDao()
 }
 
 // Hilt module

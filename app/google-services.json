@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1065836578647",
+    "project_id": "emp-one",
+    "storage_bucket": "emp-one.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1065836578647:android:dfe5f474257f0e7f946012",
+        "android_client_info": {
+          "package_name": "com.blivtech.emptrack"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAir7AmF5kbx1gxNIkWG9SdqJxxp60qjdA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

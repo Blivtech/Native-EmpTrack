@@ -22,13 +22,14 @@ import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 import com.blivtech.emptrack.utils.PreferenceManager
 import androidx.lifecycle.lifecycleScope
+import com.blivtech.emptrack.ui.BaseActivity
 import com.blivtech.emptrack.utils.MonthlyReportPdfBuilder
 import com.blivtech.emptrack.utils.PdfFileOpener
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
-class MonthlyReportActivity : AppCompatActivity() {
+class MonthlyReportActivity : BaseActivity() {
 
     private lateinit var binding: ActivityMonthlyReportBinding
     private val viewModel: MonthlyReportViewModel by viewModels()
@@ -244,13 +245,20 @@ class MonthlyReportActivity : AppCompatActivity() {
 
 
     private fun updateSummaryStrip(
-        present: Int, absent: Int,
+        present: Double, absent: Double,
         holiday: Int, weekOff: Int
     ) {
-        binding.tvSumPresent.text = present.toString()
-        binding.tvSumAbsent.text  = absent.toString()
+        binding.tvSumPresent.text =formatNumber(present)
+        binding.tvSumAbsent.text  = formatNumber(absent)
         binding.tvSumHoliday.text = holiday.toString()
         binding.tvSumWeekOff.text = weekOff.toString()
+    }
+    private fun formatNumber(value: Double): String {
+        return if (value % 1.0 == 0.0) {
+            value.toInt().toString()
+        } else {
+            value.toString()
+        }
     }
 
 
@@ -277,11 +285,11 @@ class MonthlyReportActivity : AppCompatActivity() {
             val tvH  = row.findViewById<TextView>(R.id.tvH)
             val tvWO = row.findViewById<TextView>(R.id.tvWO)
 
-            tvP.text  = emp.presentDays.toString()
-            tvL.text  = emp.absentDays.toString()
+            tvP.text  = formatNumber(emp.presentDays)
+            tvL.text  = formatNumber(emp.absentDays)
             tvH.text  = emp.holidayDays.toString()
             tvWO.text = emp.weekOffDays.toString()
-            row.findViewById<TextView>(R.id.tvTotal).text = emp.totalDays.toString()
+            row.findViewById<TextView>(R.id.tvTotal).text = formatNumber(emp.totalDays)
 
             tvP.setOnClickListener  { openEmployeeDetail(emp, "PRESENT") }
             tvL.setOnClickListener  { openEmployeeDetail(emp, "ABSENT") }
@@ -292,31 +300,43 @@ class MonthlyReportActivity : AppCompatActivity() {
         }
     }
 
-    // ─────────────────────────────────
-    // ✅ Open employee date detail
-    // ─────────────────────────────────
+
     private fun openEmployeeDetail(
         emp: MonthlyEmployeeSummaryDto,
         type: String    // PRESENT / ABSENT / HOLIDAY / WEEKOFF
     ) {
-        startActivity(
-            Intent(
-                this,
-                MonthlyEmployeeDetailActivity::class.java
-            ).apply {
-                putExtra("btCode",      btCode)
-                putExtra("companyCode", companyCode)
-                putExtra("month",       viewModel.currentMonth.value)
-                putExtra("monthLabel",  viewModel.monthLabel.value)
-                putExtra("shiftCode",   emp.shiftCode)
-                putExtra("shiftName",   emp.shiftName)
-                putExtra("empCode",     emp.empCode)
-                putExtra("empName",     emp.empName)
-                putExtra("deptName",    emp.deptName)
-                putExtra("desgName",    emp.desgName)
-                putExtra("type",        type)   // ✅ which tab to show first
-            }
-        )
+        // currentTab is "OVERALL" or "SHIFT" in your MonthlyReportActivity
+        if (currentTab == "OVERALL") {
+            startActivity(
+                Intent(this, OverallEmployeeDetailActivity::class.java).apply {
+                    putExtra("btCode",      btCode)
+                    putExtra("companyCode", companyCode)
+                    putExtra("month",       viewModel.currentMonth.value)     // yyyy-MM (API)
+                    putExtra("monthLabel",  viewModel.monthLabel.value)       // display
+                    putExtra("empCode",     emp.empCode)
+                    putExtra("empName",     emp.empName)
+                    putExtra("deptName",    emp.deptName)
+                    putExtra("type",        type)
+
+                }
+            )
+        } else {
+            startActivity(
+                Intent(this, MonthlyEmployeeDetailActivity::class.java).apply {
+                    putExtra("btCode",      btCode)
+                    putExtra("companyCode", companyCode)
+                    putExtra("month",       viewModel.currentMonth.value)
+                    putExtra("monthLabel",  viewModel.monthLabel.value)
+                    putExtra("shiftCode",   emp.shiftCode)
+                    putExtra("shiftName",   emp.shiftName)
+                    putExtra("empCode",     emp.empCode)
+                    putExtra("empName",     emp.empName)
+                    putExtra("deptName",    emp.deptName)
+                    putExtra("desgName",    emp.desgName)
+                    putExtra("type",        type)
+                }
+            )
+        }
     }
 
     // ✅ Emoji helper

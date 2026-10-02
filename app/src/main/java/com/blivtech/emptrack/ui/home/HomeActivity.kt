@@ -8,6 +8,7 @@ import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import android.view.ViewGroup
 import android.view.Window
 import android.view.WindowManager
@@ -23,6 +24,7 @@ import com.blivtech.emptrack.R
 import com.blivtech.emptrack.databinding.ActivityHomeBinding
 import com.blivtech.emptrack.databinding.DialogSyncBinding
 import com.blivtech.emptrack.ui.AboutActivity
+import com.blivtech.emptrack.ui.BaseActivity
 import com.blivtech.emptrack.ui.HelpActivity
 import com.blivtech.emptrack.ui.company.CompanyListActivity
 import com.blivtech.emptrack.ui.login.LoginActivity
@@ -31,13 +33,15 @@ import com.blivtech.emptrack.ui.profile.SettingsActivity
 import com.blivtech.emptrack.utils.PreferenceManager
 import com.blivtech.emptrack.utils.Resource
 import com.blivtech.emptrack.utils.SyncEventBus
+import com.google.firebase.crashlytics.FirebaseCrashlytics
+import com.google.firebase.messaging.FirebaseMessaging
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class HomeActivity : AppCompatActivity() {
+class HomeActivity : BaseActivity() {
 
     private lateinit var binding: ActivityHomeBinding
     private lateinit var navController: NavController
@@ -58,6 +62,7 @@ class HomeActivity : AppCompatActivity() {
         binding = ActivityHomeBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+
         setupNavController()
         setupBottomNav()
         setupDrawerActions()
@@ -66,6 +71,19 @@ class HomeActivity : AppCompatActivity() {
             btCode = preferenceManager.btCode.first()
             if (fromLogin) showSyncDialog()
         }
+
+        FirebaseMessaging.getInstance().token
+            .addOnCompleteListener { task ->
+
+                if (!task.isSuccessful) {
+                    Log.e("FCM", "Failed to get FCM token", task.exception)
+                    return@addOnCompleteListener
+                }
+
+                val token = task.result
+
+                Log.d("FCM_TOKEN", token)
+            }
     }
 
     // ─────────────────────────────────
@@ -140,6 +158,10 @@ class HomeActivity : AppCompatActivity() {
         binding.layout.layoutLogout.setOnClickListener {
             showLogoutDialog()
         }
+        binding.layout.ivDrawerClose.setOnClickListener {
+            binding.drawerLayout.closeDrawer(GravityCompat.END)
+        }
+
 
         // ✅ Drawer user info — same as old HomeActivity.observeData() tail
         lifecycleScope.launch {
@@ -254,7 +276,7 @@ class HomeActivity : AppCompatActivity() {
                         ?.savedStateHandle
                         ?.set("refreshHome", true)
 
-                    navController.navigate(R.id.homeFragment)
+                  //  navController.navigate(R.id.homeFragment)
                 }
                 is Resource.Error -> {
                     syncDialogBinding.progressBar.progress = 0

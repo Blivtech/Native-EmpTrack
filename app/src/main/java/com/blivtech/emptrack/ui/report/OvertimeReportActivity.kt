@@ -15,6 +15,7 @@ import com.blivtech.emptrack.R
 import com.blivtech.emptrack.data.model.OvertimeEntryDto
 import com.blivtech.emptrack.databinding.ActivityOvertimeReportBinding
 import com.blivtech.emptrack.databinding.DialogEditOvertimeBinding
+import com.blivtech.emptrack.ui.BaseActivity
 import com.blivtech.emptrack.utils.PreferenceManager
 import com.blivtech.emptrack.utils.Resource
 import com.google.android.material.bottomsheet.BottomSheetDialog
@@ -27,7 +28,7 @@ import java.util.*
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class OvertimeReportActivity : AppCompatActivity() {
+class OvertimeReportActivity : BaseActivity() {
 
     private lateinit var binding: ActivityOvertimeReportBinding
     private val viewModel: OvertimeReportViewModel by viewModels()

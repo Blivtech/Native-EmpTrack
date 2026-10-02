@@ -10,6 +10,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.blivtech.emptrack.R
 import com.blivtech.emptrack.data.local.entity.ShiftEntity
 import com.blivtech.emptrack.databinding.ActivityShiftPlanBinding
+import com.blivtech.emptrack.ui.BaseActivity
 import com.blivtech.emptrack.utils.PreferenceManager
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.first
@@ -17,7 +18,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class ShiftPlanActivity : AppCompatActivity() {
+class ShiftPlanActivity : BaseActivity() {
 
     private lateinit var binding: ActivityShiftPlanBinding
     private val viewModel: ShiftPlanViewModel by viewModels()

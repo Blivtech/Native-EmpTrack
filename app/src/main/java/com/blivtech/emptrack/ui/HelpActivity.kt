@@ -10,7 +10,7 @@ import androidx.appcompat.app.AppCompatActivity
 import com.blivtech.emptrack.R
 import com.blivtech.emptrack.databinding.ActivityHelpBinding
 
-class HelpActivity : AppCompatActivity() {
+class HelpActivity : BaseActivity() {
 
     private lateinit var binding: ActivityHelpBinding
 

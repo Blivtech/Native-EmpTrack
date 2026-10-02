@@ -1,141 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="@color/et_paper">
-
-    <!-- App bar -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:padding="14dp">
-        <ImageButton
-            android:id="@+id/back"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:background="@drawable/bg_pill"
-            android:backgroundTint="@color/et_surface"
-            android:src="@android:drawable/ic_menu_revert"
-            android:contentDescription="Back"
-            app:tint="@color/et_ink" />
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:layout_marginStart="12dp"
-            android:orientation="vertical">
-            <TextView
-                android:id="@+id/workerName"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Worker"
-                android:textColor="@color/et_ink"
-                android:textSize="18sp"
-                android:textStyle="bold" />
-            <TextView
-                android:id="@+id/dateText"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Date"
-                android:textColor="@color/et_muted"
-                android:textSize="12sp" />
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="#EEF2F8">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical"
+        android:background="@drawable/bg_header" android:paddingTop="42dp" android:paddingBottom="14dp" android:paddingStart="16dp" android:paddingEnd="16dp">
+        <ImageView android:id="@+id/ivBack" android:layout_width="36dp" android:layout_height="36dp" android:src="@drawable/ic_arrow_back" android:tint="#FFFFFF" android:padding="8dp" android:background="@drawable/bg_icon_btn" android:layout_marginEnd="12dp" android:clickable="true" android:focusable="true"/>
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView android:id="@+id/tvTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Work" android:fontFamily="@font/satoshi_medium" android:textSize="19sp" android:textStyle="bold" android:textColor="#FFFFFF"/>
+            <TextView android:id="@+id/tvSubtitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="11.5sp" android:textColor="#CFE0FF"/>
         </LinearLayout>
     </LinearLayout>
 
-    <!-- Products strip -->
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:paddingHorizontal="20dp"
-        android:paddingTop="4dp"
-        android:paddingBottom="8dp"
-        android:text="TAP A PRODUCT TO LOG"
-        android:textColor="@color/et_muted"
-        android:textSize="12sp"
-        android:textStyle="bold"
-        android:letterSpacing="0.08" />
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:scrollbars="none">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingBottom="14dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/bg_card" android:padding="13dp" android:layout_margin="14dp" android:layout_marginBottom="0dp">
+                <TextView android:id="@+id/tvAvatar" android:layout_width="46dp" android:layout_height="46dp" android:gravity="center" android:textSize="16sp" android:textStyle="bold" android:fontFamily="@font/satoshi_medium" android:textColor="#2563EB" android:background="@drawable/bg_avatar" android:layout_marginEnd="11dp"/>
+                <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+                    <TextView android:id="@+id/tvEmpName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="15sp" android:textStyle="bold" android:textColor="#0F172A"/>
+                    <TextView android:id="@+id/tvEmpMeta" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="11.5sp" android:textColor="#94A3B8" android:layout_marginTop="1dp"/>
+                </LinearLayout>
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="end">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="DAY TOTAL" android:fontFamily="@font/satoshi_medium" android:textSize="9.5sp" android:textStyle="bold" android:textColor="#94A3B8"/>
+                    <TextView android:id="@+id/tvDayTotal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="₹0" android:fontFamily="@font/satoshi_medium" android:textSize="19sp" android:textStyle="bold" android:textColor="#16A34A"/>
+                </LinearLayout>
+            </LinearLayout>
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/productRecycler"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:paddingHorizontal="14dp"
-        android:clipToPadding="false" />
+            <TextView android:id="@+id/btnAddLine" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="＋  Add work line" android:gravity="center"
+                android:fontFamily="@font/satoshi_medium" android:textSize="14sp" android:textStyle="bold" android:textColor="#2563EB" android:background="@drawable/bg_add_dashed" android:padding="14dp" android:layout_margin="14dp" android:layout_marginBottom="4dp" android:clickable="true" android:focusable="true"/>
 
-    <!-- Entries -->
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:paddingHorizontal="20dp"
-        android:paddingTop="14dp"
-        android:paddingBottom="8dp"
-        android:text="TODAY'S ENTRIES"
-        android:textColor="@color/et_muted"
-        android:textSize="12sp"
-        android:textStyle="bold"
-        android:letterSpacing="0.08" />
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/entryRecycler"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:paddingHorizontal="16dp"
-        android:clipToPadding="false" />
-
-    <TextView
-        android:id="@+id/emptyEntries"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:padding="20dp"
-        android:text="No entries yet. Tap a product above to start."
-        android:textColor="@color/et_muted"
-        android:textSize="13sp"
-        android:visibility="gone" />
-
-    <!-- Sticky total bar -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:background="@color/et_surface"
-        android:elevation="12dp"
-        android:padding="14dp">
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical">
-            <TextView
-                android:id="@+id/totalAmount"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="₹0"
-                android:textColor="@color/et_money"
-                android:textSize="22sp"
-                android:textStyle="bold" />
-            <TextView
-                android:id="@+id/totalPieces"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="0 pcs"
-                android:textColor="@color/et_muted"
-                android:textSize="12sp" />
+            <LinearLayout android:id="@+id/layoutProducts" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
         </LinearLayout>
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/doneButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Done"
-            android:textAllCaps="false"
-            android:paddingHorizontal="28dp"
-            app:cornerRadius="14dp"
-            android:backgroundTint="@color/et_primary" />
+    </ScrollView>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical"
+        android:background="@drawable/bg_save_bar" android:padding="15dp" android:layout_margin="14dp">
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Day work" android:fontFamily="@font/satoshi_medium" android:textSize="11sp" android:textColor="#CFE0FF"/>
+        </LinearLayout>
+        <TextView android:id="@+id/btnSave" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Save ✓" android:fontFamily="@font/satoshi_medium" android:textSize="15sp" android:textStyle="bold" android:textColor="#FFFFFF" android:background="@drawable/bg_pill_inner" android:paddingStart="22dp" android:paddingEnd="22dp" android:paddingTop="11dp" android:paddingBottom="11dp" android:clickable="true" android:focusable="true"/>
     </LinearLayout>
 </LinearLayout>

@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.blivtech.emptrack.data.local.entity.CompanyEntity
 import com.blivtech.emptrack.data.local.entity.ShiftEntity
 import com.blivtech.emptrack.databinding.ActivityCompanyListBinding
+import com.blivtech.emptrack.ui.BaseActivity
 import com.blivtech.emptrack.ui.company.adapter.CompanyAdapter
 import com.blivtech.emptrack.utils.Resource
 import com.blivtech.emptrack.utils.EntityExtensions.toParcel
@@ -23,7 +24,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class CompanyListActivity : AppCompatActivity() {
+class CompanyListActivity : BaseActivity() {
 
     private lateinit var binding: ActivityCompanyListBinding
     private val viewModel: CompanyListViewModel by viewModels()

@@ -19,7 +19,9 @@ data class EmployeeEntity(
     val dob: String?,
     val joiningDate: String?,
     val profileImage: String?,
-    val salaryType: Int?,       // 1=Daily 2=Weekly 3=Monthly
+    val calculationType: Int?,
+    val salaryType: Int?,
+    val paidType: Int?,
     val salaryAmount: Double?,
     val lastAppraisalDate: String?,
     val status: Int = 1

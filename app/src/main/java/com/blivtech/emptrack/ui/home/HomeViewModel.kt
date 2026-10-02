@@ -74,7 +74,7 @@ class HomeViewModel @Inject constructor(
         DashboardItem("Work-Based Pay",       R.drawable.ic_work,      R.color.mod_work_ic,     R.color.mod_work_bg),
         DashboardItem("Salary",               R.drawable.ic_salary,    R.color.mod_salary_ic,   R.color.mod_salary_bg),
         DashboardItem("Product",            R.drawable.bg_product, R.color.mod_inv_ic,      R.color.mod_inv_bg),
-        DashboardItem("Contractor Billing",   R.drawable.ic_billing,  R.color.mod_contract_ic, R.color.mod_contract_bg)
+        DashboardItem("Missed Dates",   R.drawable.ic_billing,  R.color.mod_contract_ic, R.color.mod_contract_bg)
     )
 
 

@@ -61,7 +61,6 @@ fun ShiftParcel.toEntity() = ShiftEntity(
     status = status
 )
 
-// ✅ EmployeeEntity → EmployeeParcel
 fun EmployeeEntity.toParcel() = EmployeeParcel(
     id                = id,
     btCode            = btCode,
@@ -77,28 +76,10 @@ fun EmployeeEntity.toParcel() = EmployeeParcel(
     joiningDate       = joiningDate,
     profileImage      = profileImage,
     salaryType        = salaryType,
+    paidType        = paidType,
     salaryAmount      = salaryAmount,
+    calculationType      = calculationType,
     lastAppraisalDate = lastAppraisalDate,
     status            = status
 )
 
-// ✅ EmployeeParcel → EmployeeEntity
-fun EmployeeParcel.toEntity() = EmployeeEntity(
-    id                = id,
-    btCode            = btCode,
-    empCode           = empCode,
-    companyCode         = companyCode,
-    desgCode      = desgCode,
-    deptCode     = deptCode,
-    name              = name,
-    email             = email,
-    phone             = phone,
-    gender            = gender,
-    dob               = dob,
-    joiningDate       = joiningDate,
-    profileImage      = profileImage,
-    salaryType        = salaryType,
-    salaryAmount      = salaryAmount,
-    lastAppraisalDate = lastAppraisalDate,
-    status            = status
-)

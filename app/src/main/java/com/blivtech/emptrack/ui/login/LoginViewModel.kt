@@ -35,6 +35,7 @@ class LoginViewModel @Inject constructor(
         btCode: String,
         userName: String,
         phone: String,
+        mail: String,
         userType: Int
     ) {
         preferenceManager.saveLoginData(
@@ -42,6 +43,7 @@ class LoginViewModel @Inject constructor(
             btCode   = btCode,
             userName = userName,
             phone    = phone,
+            mail    = mail,
             userType = userType
         )
     }

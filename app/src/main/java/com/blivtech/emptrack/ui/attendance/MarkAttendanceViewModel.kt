@@ -41,21 +41,23 @@ class MarkAttendanceViewModel @Inject constructor(
     private val _yesterdayAttendance = MutableLiveData<Resource<AttendanceResponse>>()
     val yesterdayAttendance: LiveData<Resource<AttendanceResponse>> = _yesterdayAttendance
 
-    // ✅ Make it nullable
+    // nullable so it can be reset after a submit
     private val _submitState = MutableLiveData<Resource<AttendanceResponse>?>()
     val submitState: LiveData<Resource<AttendanceResponse>?> = _submitState
 
     private val _showDeviation = MutableLiveData<Boolean>()
     val showDeviation: LiveData<Boolean> = _showDeviation
 
-
+    // empCode -> marked status
     val statusMap = mutableMapOf<String, AttendanceDetailRequest>()
+    // employees added via the Deviation sheet (must show even in EDIT before they're marked)
     val deviationEmpCodes = mutableSetOf<String>()
 
-
+    // ─────────────────────────────────────
+    // ✅ Load employees for shift
+    // ─────────────────────────────────────
     fun loadEmployees(companyCode: String, shiftCode: String) {
         viewModelScope.launch {
-            // ✅ Check shift count for company
             val shiftCount = shiftPlanRepository.getShiftCount(companyCode)
 
             employeeRepository.getEmployees(companyCode)
@@ -63,22 +65,24 @@ class MarkAttendanceViewModel @Inject constructor(
                     val activeEmps = allEmps.filter { it.status == 1 }
                     _allCompanyEmployees.value = activeEmps
 
-                    if (shiftCount <= 1) {
-                        // ✅ Single shift — show all employees
-                        _employees.value = activeEmps
-                        _showDeviation.value = false
-                    } else {
-                        // ✅ Multiple shifts — filter by shift plan
-                        val assignedCodes = shiftPlanRepository
-                            .getAssignedEmpCodes(companyCode, shiftCode)
+                    // employees already pulled in via deviation must stay in the list across refreshes
+                    val deviationExtras = activeEmps.filter { it.empCode in deviationEmpCodes }
 
-                        _employees.value = if (assignedCodes.isEmpty()) {
-                            activeEmps
-                        } else {
-                            activeEmps.filter { it.empCode in assignedCodes }
-                        }
+                    val baseList = if (shiftCount <= 1) {
+                        // Single shift — everyone
+                        _showDeviation.value = false
+                        activeEmps
+                    } else {
+                        // Multiple shifts — filter by assignment (fallback to all if none assigned)
+                        val assignedCodes = shiftPlanRepository.getAssignedEmpCodes(companyCode, shiftCode)
                         _showDeviation.value = true
+                        if (assignedCodes.isEmpty()) activeEmps
+                        else activeEmps.filter { it.empCode in assignedCodes }
                     }
+
+                    // union base + deviation extras (dedup by empCode, keep order)
+                    _employees.value = (baseList + deviationExtras)
+                        .distinctBy { it.empCode }
                 }
         }
     }
@@ -89,29 +93,21 @@ class MarkAttendanceViewModel @Inject constructor(
     fun loadExistingAttendance(attendanceId: String) {
         _existingAttendance.value = Resource.Loading
         viewModelScope.launch {
-            _existingAttendance.value =
-                attendanceRepository.getAttendanceById(attendanceId)
+            _existingAttendance.value = attendanceRepository.getAttendanceById(attendanceId)
         }
     }
 
     // ─────────────────────────────────────
-    // ✅ Load yesterday attendance (prefill)
+    // ✅ Load yesterday attendance (prefill availability)
     // ─────────────────────────────────────
-    fun loadYesterdayAttendance(
-        btCode: String,
-        companyCode: String,
-        shiftCode: String
-    ) {
+    fun loadYesterdayAttendance(btCode: String, companyCode: String, shiftCode: String) {
         viewModelScope.launch {
-            val yesterday = Calendar.getInstance().apply {
-                add(Calendar.DAY_OF_YEAR, -1)
-            }
+            val yesterday = Calendar.getInstance().apply { add(Calendar.DAY_OF_YEAR, -1) }
             val yesterdayStr = dateFmt.format(yesterday.time)
             val attendanceId = "ATT-$btCode-${yesterdayStr.replace("-", "")}-$shiftCode"
 
             _yesterdayAttendance.value = Resource.Loading
-            _yesterdayAttendance.value =
-                attendanceRepository.getAttendanceById(attendanceId)
+            _yesterdayAttendance.value = attendanceRepository.getAttendanceById(attendanceId)
         }
     }
 
@@ -124,10 +120,7 @@ class MarkAttendanceViewModel @Inject constructor(
             val att = yesterday.data
             if (att.isMarked && att.employees != null) {
                 att.employees.forEach { detail ->
-                    // ✅ Only prefill if employee exists in current list
-                    val exists = _employees.value?.any {
-                        it.empCode == detail.empCode
-                    } == true
+                    val exists = _employees.value?.any { it.empCode == detail.empCode } == true
                     if (exists) {
                         updateStatus(
                             empCode       = detail.empCode,
@@ -142,26 +135,24 @@ class MarkAttendanceViewModel @Inject constructor(
     }
 
     // ─────────────────────────────────────
-    // ✅ Add deviation employees
+    // ✅ Add deviation employees (works in NEW and EDIT)
     // ─────────────────────────────────────
-    fun addDeviationEmployees(shiftCode:String,companyCode:String,empCodes: List<String>) {
+    fun addDeviationEmployees(shiftCode: String, companyCode: String, empCodes: List<String>) {
         val allEmps = _allCompanyEmployees.value ?: return
         val currentList = _employees.value?.toMutableList() ?: mutableListOf()
 
         empCodes.forEach { empCode ->
-            deviationEmpCodes.add(empCode)
+            deviationEmpCodes.add(empCode)   // mark as deviation so it stays visible even before marking
 
             val emp = allEmps.find { it.empCode == empCode }
             if (emp != null && currentList.none { it.empCode == empCode }) {
                 currentList.add(emp)
             }
             viewModelScope.launch {
-                shiftPlanRepository.updateDeviationShift(empCode,companyCode,shiftCode)  }
-           }
-        _employees.value = currentList
-
-
-
+                shiftPlanRepository.updateDeviationShift(empCode, companyCode, shiftCode)
+            }
+        }
+        _employees.value = currentList.distinctBy { it.empCode }
     }
 
     // ─────────────────────────────────────
@@ -195,22 +186,23 @@ class MarkAttendanceViewModel @Inject constructor(
     // ─────────────────────────────────────
     // ✅ Helper functions
     // ─────────────────────────────────────
-    fun allMarked()     = statusMap.size == (_employees.value?.size ?: 0)
-    fun pendingCount()  = (_employees.value?.size ?: 0) - statusMap.size
+    fun allMarked()      = statusMap.size == (_employees.value?.size ?: 0)
+    fun pendingCount()   = (_employees.value?.size ?: 0) - statusMap.size
     fun getCount(s: Int) = statusMap.values.count { it.dayPlanStatus == s }
 
+    /** Company employees not already in the current list — the Deviation picker source. */
     fun getDeviationEmployees(): List<EmployeeEntity> {
         val allEmps = _allCompanyEmployees.value ?: return emptyList()
         val currentCodes = _employees.value?.map { it.empCode }?.toSet() ?: emptySet()
         return allEmps.filter { it.empCode !in currentCodes }
     }
 
-    fun resetSaveState() {
-        _submitState.value = null
-    }
+    fun resetSaveState() { _submitState.value = null }
 
     // ─────────────────────────────────────
     // ✅ Submit attendance
+    //    onlyEmpCodes: if provided, restrict the payload to those employees (the currently-visible set),
+    //    so a stray status can never be submitted for an employee no longer shown.
     // ─────────────────────────────────────
     fun submit(
         mode: String,
@@ -219,17 +211,22 @@ class MarkAttendanceViewModel @Inject constructor(
         companyCode: String,
         shiftCode: String,
         date: String,
-        markedBy: Long
+        markedBy: Long,
+        onlyEmpCodes: Set<String>? = null
     ) {
         _submitState.value = Resource.Loading
         viewModelScope.launch {
+            val details = statusMap.values
+                .filter { onlyEmpCodes == null || it.empCode in onlyEmpCodes }
+                .toList()
+
             val request = AttendanceRequest(
                 btCode         = btCode,
                 companyCode    = companyCode,
                 shiftCode      = shiftCode,
                 attendanceDate = date,
                 markedBy       = markedBy,
-                employees      = statusMap.values.toList()
+                employees      = details
             )
             _submitState.value = if (mode == "EDIT" && attendanceId != null) {
                 attendanceRepository.updateAttendance(attendanceId, request)

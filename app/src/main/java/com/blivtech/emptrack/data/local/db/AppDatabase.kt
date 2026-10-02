@@ -2,6 +2,8 @@ package com.blivtech.emptrack.data.local.db
 
 import androidx.room.Database
 import androidx.room.RoomDatabase
+import com.blivtech.emptrack.data.local.EntryWorkEntity
+import com.blivtech.emptrack.data.local.ProductEntryEntity
 import com.blivtech.emptrack.data.local.dao.*
 import com.blivtech.emptrack.data.local.entity.*
 
@@ -15,12 +17,16 @@ import com.blivtech.emptrack.data.local.entity.*
         EmployeeEntity::class,
         ContractProductEntity::class,
         UnitEntity::class,
-        ContractEntryEntity::class,ProductEntity::class,
+        ContractEntryEntity::class,
         ProductWorkEntity::class,
-        WorkEntryEntity::class
+        WorkEntryEntity::class,
+        ProductEntity::class,
+        ProcessEntity::class,
+        ProductEntryEntity::class,
+        EntryWorkEntity::class
 
     ],
-    version = 2,
+    version = 3,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -35,6 +41,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun contractEntryDao(): ContractEntryDao
     abstract fun productDao(): ProductDao
     abstract fun workEntryDao(): WorkEntryDao
+    abstract fun entryDao(): EntryDao
 
 
 }

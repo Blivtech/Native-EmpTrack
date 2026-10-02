@@ -10,6 +10,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.blivtech.emptrack.data.local.entity.EmployeeEntity
 import com.blivtech.emptrack.databinding.ActivityAssignShiftBinding
+import com.blivtech.emptrack.ui.BaseActivity
 import com.blivtech.emptrack.ui.shiftplan.adapter.AssignShiftAdapter
 import com.blivtech.emptrack.utils.PreferenceManager
 import com.google.android.material.snackbar.Snackbar
@@ -19,7 +20,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class AssignShiftActivity : AppCompatActivity() {
+class AssignShiftActivity : BaseActivity() {
 
     private lateinit var binding: ActivityAssignShiftBinding
     private val viewModel: ShiftPlanViewModel by viewModels()
@@ -58,7 +59,6 @@ class AssignShiftActivity : AppCompatActivity() {
             setupSearch()
             observeData()
 
-            // ✅ Load BOTH employees and the FULL week plan (all shifts)
             viewModel.loadEmployees(companyCode)
             viewModel.loadWeekPlan(companyCode)
         }

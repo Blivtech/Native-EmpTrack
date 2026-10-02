@@ -2,9 +2,11 @@ package com.blivtech.emptrack.ui.employee.adapter
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import com.blivtech.emptrack.R
 import com.blivtech.emptrack.data.local.entity.EmployeeEntity
 import com.blivtech.emptrack.data.model.EmployeeWithDetails
 import com.blivtech.emptrack.databinding.ItemEmployeeBinding
@@ -30,11 +32,17 @@ class EmployeeAdapter(
 
             // ✅ Status badge
             binding.tvStatus.text = if (employee.status == 1) "Active" else "Inactive"
+            binding.tvStatus.setTextColor(
+                ContextCompat.getColor(
+                    binding.root.context,
+                    if (employee.status == 1) R.color.green_stroke else R.color.red_dark
+                )
+            )
             binding.tvStatus.setBackgroundResource(
                 if (employee.status == 1)
                     com.blivtech.emptrack.R.drawable.bg_badge_green_light
                 else
-                    com.blivtech.emptrack.R.drawable.bg_badge_red
+                    com.blivtech.emptrack.R.drawable.bg_badge_red_light
             )
 
             // ✅ Click

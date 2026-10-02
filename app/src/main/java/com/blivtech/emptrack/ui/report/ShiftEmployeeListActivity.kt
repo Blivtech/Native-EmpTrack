@@ -13,10 +13,11 @@ import androidx.appcompat.app.AppCompatActivity
 import com.blivtech.emptrack.R
 import com.blivtech.emptrack.data.model.AttendanceEmployeeItem
 import com.blivtech.emptrack.databinding.ActivityShiftEmployeeListBinding
+import com.blivtech.emptrack.ui.BaseActivity
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
-class ShiftEmployeeListActivity : AppCompatActivity() {
+class ShiftEmployeeListActivity : BaseActivity() {
 
     private lateinit var binding: ActivityShiftEmployeeListBinding
     private val viewModel: ShiftEmployeeListViewModel by viewModels()
@@ -198,19 +199,19 @@ class ShiftEmployeeListActivity : AppCompatActivity() {
             when (emp.status) {
                 "P"  -> {
                     tvStatus.setTextColor(android.graphics.Color.parseColor("#27500A"))
-                    tvStatus.setBackgroundResource(R.drawable.bg_badge_green)
+                    tvStatus.setBackgroundResource(R.drawable.bg_badge_green_light)
                 }
                 "A"  -> {
                     tvStatus.setTextColor(android.graphics.Color.parseColor("#C62828"))
-                    tvStatus.setBackgroundResource(R.drawable.bg_badge_red)
+                    tvStatus.setBackgroundResource(R.drawable.bg_badge_red_light)
                 }
                 "L"  -> {
                     tvStatus.setTextColor(android.graphics.Color.parseColor("#633806"))
-                    tvStatus.setBackgroundResource(R.drawable.bg_badge_amber)
+                    tvStatus.setBackgroundResource(R.drawable.bg_badge_soon)
                 }
                 "H"  -> {
                     tvStatus.setTextColor(android.graphics.Color.parseColor("#3C3489"))
-                    tvStatus.setBackgroundResource(R.drawable.bg_badge_purple)
+                    tvStatus.setBackgroundResource(R.drawable.bg_badge_purple_light)
                 }
             }
 

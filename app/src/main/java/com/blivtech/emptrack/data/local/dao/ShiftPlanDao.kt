@@ -16,13 +16,11 @@ interface ShiftPlanDao {
     // ✅ Get all plans for a week
     @Query("""
         SELECT * FROM tbl_shift_plan 
-        WHERE companyCode = :companyCode 
-        AND weekStartDate = :weekStartDate
+        WHERE companyCode = :companyCode
         AND status = 1
     """)
     fun getWeekPlan(
         companyCode: String,
-        weekStartDate: String
     ): Flow<List<ShiftPlanEntity>>
 
     // ✅ Get employees for a specific shift + week

@@ -5,13 +5,12 @@ import android.os.Bundle
 import android.util.Log
 import android.view.View
 import androidx.activity.viewModels
-import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
-import com.blivtech.emptrack.R
 import com.blivtech.emptrack.data.local.entity.DepartmentEntity
 import com.blivtech.emptrack.data.local.entity.DesignationEntity
 import com.blivtech.emptrack.data.model.EmployeeRequest
 import com.blivtech.emptrack.databinding.ActivityAddEditEmployeeBinding
+import com.blivtech.emptrack.ui.BaseActivity
 import com.blivtech.emptrack.ui.employee.bottomsheet.DepartmentBottomSheet
 import com.blivtech.emptrack.ui.employee.bottomsheet.DesignationBottomSheet
 import com.blivtech.emptrack.ui.employee.bottomsheet.GenderBottomSheet
@@ -28,29 +27,31 @@ import java.util.Locale
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class AddEditEmployeeActivity : AppCompatActivity() {
+class AddEditEmployeeActivity : BaseActivity() {
 
     private lateinit var binding: ActivityAddEditEmployeeBinding
     private val viewModel: AddEditEmployeeViewModel by viewModels()
 
-
-    private var btCode  = ""
-    private var companyCode= ""
+    private var btCode = ""
+    private var companyCode = ""
     private var companyName = ""
-    private val editEmployeeCode by lazy { intent.getStringExtra("employeeCode")?:"" }
+    private val editEmployeeCode by lazy { intent.getStringExtra("employeeCode") ?: "" }
     private val isEditMode get() = editEmployeeCode != ""
 
     @Inject
     lateinit var preferenceManager: PreferenceManager
 
-
     private var selectedDepartment: DepartmentEntity? = null
     private var selectedDesignation: DesignationEntity? = null
     private var selectedGender: Int? = null
-    private var selectedSalaryType: Int? = null
+
     private var selectedSalaryAmount: Double? = null
     private var selectedDob: String? = null
     private var selectedJoiningDate: String? = null
+
+    private var selectedCalcType: Int = 1      // 1 Attendance / 2 Work
+    private var selectedSalaryType: Int = 1     // 1 Daily / 2 Fixed
+    private var selectedPaidType: Int = 1       // 1 Daily / 2 Weekly / 3 Monthly
 
     // ─────────────────────────────────────────
     // Cached lists
@@ -84,75 +85,30 @@ class AddEditEmployeeActivity : AppCompatActivity() {
     }
 
     private fun setupClickListeners() {
+        binding.actvGender.setOnClickListener { showGenderBottomSheet() }
+        binding.tilGender.setEndIconOnClickListener { showGenderBottomSheet() }
+
+        binding.actvDepartment.setOnClickListener { showDepartmentBottomSheet() }
+        binding.tilDepartment.setEndIconOnClickListener { showDepartmentBottomSheet() }
+
         binding.ivBack.setOnClickListener { finish() }
 
-        // ✅ Gender bottom sheet
-        binding.actvGender.setOnClickListener {
-            GenderBottomSheet(
-                selectedGender = selectedGender,
-                onSelected = { gender, name ->
-                    selectedGender = gender
-                    setFieldSelected(
-                        layout = binding.tilGender,
-                        valueView = binding.actvGender,
-                        value = name
-                    )
-                }
-            ).show(supportFragmentManager, "GenderSheet")
-        }
+        binding.actvDesignation.setOnClickListener { showDesignationBottomSheet() }
+        binding.tilJoining.setEndIconOnClickListener { showDesignationBottomSheet() }
 
-        // ✅ Department bottom sheet
-        binding.actvDepartment.setOnClickListener {
-            DepartmentBottomSheet(
-                departments = departments,
-                selectedId = selectedDepartment?.id,
-                onSelected = { dept ->
-                    selectedDepartment = dept
-                    setFieldSelected(
-                        layout = binding.tilDepartment,
-                        valueView = binding.actvDepartment,
-                        value = dept.name
-                    )
-                },
-                onAddNew = { name, desc ->
-                    viewModel.createDepartment(btCode, name, desc)
-                }
-            ).show(supportFragmentManager, "DeptSheet")
-        }
-
-        // ✅ Designation bottom sheet
-        binding.actvDesignation.setOnClickListener {
-            DesignationBottomSheet(
-                designations = designations,
-                selectedId = selectedDesignation?.id,
-                onSelected = { desg ->
-                    selectedDesignation = desg
-                    setFieldSelected(
-                        layout = binding.tilJoining,
-                        valueView = binding.actvDesignation,
-                        value = desg.name
-                    )
-                },
-                onAddNew = { name, desc ->
-                    viewModel.createDesignation(btCode, name, desc)
-                }
-            ).show(supportFragmentManager, "DesgSheet")
-        }
-
-        // ✅ Salary bottom sheet
         binding.etSalary.setOnClickListener {
             SalaryBottomSheet(
+                selectedCalcType = selectedCalcType,
                 selectedType = selectedSalaryType,
                 selectedAmount = selectedSalaryAmount,
-                onConfirmed = { type, typeName, amount ->
-                    selectedSalaryType = type
-                    selectedSalaryAmount = amount
-                    val fmt = NumberFormat.getNumberInstance(Locale("en", "IN"))
-                    setFieldSelected(
-                        layout = binding.tilSalary,
-                        valueView = binding.etSalary,
-                        value = "$typeName · ₹ ${fmt.format(amount)}"
-                    )
+                selectedPaidType = selectedPaidType,
+                onConfirmed = { calcType, calcName, salaryType, salaryName, amount, paidType, paidName ->
+                    selectedCalcType = calcType
+                    selectedSalaryType = salaryType
+                    selectedPaidType = paidType
+                    // ✅ Work = piece-rate → no fixed salary amount
+                    selectedSalaryAmount = if (calcType == 2) null else amount
+                    renderSalaryField(calcName, salaryName, paidName)
                 }
             ).show(supportFragmentManager, "SalarySheet")
         }
@@ -161,11 +117,7 @@ class AddEditEmployeeActivity : AppCompatActivity() {
         binding.etDob.setOnClickListener {
             showDatePicker { date ->
                 selectedDob = date
-                setFieldSelected(
-                    layout = binding.tilDob,
-                    valueView = binding.etDob,
-                    value = formatDateDisplay(date)
-                )
+                setFieldSelected(binding.tilDob, binding.etDob, formatDateDisplay(date))
             }
         }
 
@@ -173,11 +125,7 @@ class AddEditEmployeeActivity : AppCompatActivity() {
         binding.etJoiningDate.setOnClickListener {
             showDatePicker { date ->
                 selectedJoiningDate = date
-                setFieldSelected(
-                    layout = binding.tilJoining,
-                    valueView = binding.etJoiningDate,
-                    value = formatDateDisplay(date)
-                )
+                setFieldSelected(binding.tilJoining, binding.etJoiningDate, formatDateDisplay(date))
             }
         }
 
@@ -187,27 +135,66 @@ class AddEditEmployeeActivity : AppCompatActivity() {
         }
     }
 
+    // ─────────────────────────────────────────
+    // ✅ Salary field renderer — Work hides the amount
+    // ─────────────────────────────────────────
+    private fun renderSalaryField(calcName: String, salaryName: String, paidName: String) {
+        val text = if (selectedCalcType == 2) {
+            // Work → piece-rate, no amount shown
+            "$calcName · Piece-rate · Paid $paidName"
+        } else {
+            val fmt = NumberFormat.getNumberInstance(Locale("en", "IN"))
+            val amt = selectedSalaryAmount ?: 0.0
+            "$calcName · $salaryName · ₹ ${fmt.format(amt)} · Paid $paidName"
+        }
+        setFieldSelected(binding.tilSalary, binding.etSalary, text)
+    }
+
+    private fun showDepartmentBottomSheet() {
+        DepartmentBottomSheet(
+            departments = departments,
+            selectedId = selectedDepartment?.id,
+            onSelected = { dept ->
+                selectedDepartment = dept
+                setFieldSelected(binding.tilDepartment, binding.actvDepartment, dept.name)
+            },
+            onAddNew = { name, desc -> viewModel.createDepartment(btCode, name, desc) }
+        ).show(supportFragmentManager, "DeptSheet")
+    }
+
+    private fun showDesignationBottomSheet() {
+        DesignationBottomSheet(
+            designations = designations,
+            selectedId = selectedDesignation?.id,
+            onSelected = { desg ->
+                selectedDesignation = desg
+                setFieldSelected(binding.tilDesignation, binding.actvDesignation, desg.name)
+            },
+            onAddNew = { name, desc -> viewModel.createDesignation(btCode, name, desc) }
+        ).show(supportFragmentManager, "DesgSheet")
+    }
+
+    private fun showGenderBottomSheet() {
+        GenderBottomSheet(
+            selectedGender = selectedGender,
+            onSelected = { gender, name ->
+                selectedGender = gender
+                setFieldSelected(binding.tilGender, binding.actvGender, name)
+            }
+        ).show(supportFragmentManager, "GenderSheet")
+    }
 
     private fun observeViewModel() {
 
         // ✅ Load departments from Room
         viewModel.getDepartments(btCode).observe(this) { depts ->
             departments = depts
-
             if (isEditMode && selectedDepartment == null) {
                 val emp = intent.getParcelableExtra<com.blivtech.emptrack.data.model.parcel.EmployeeParcel>("employee")
-
                 emp?.let {
-                    selectedDepartment = departments.firstOrNull { dept ->
-                        dept.deptCode == it.deptCode
-                    }
-
+                    selectedDepartment = departments.firstOrNull { dept -> dept.deptCode == it.deptCode }
                     selectedDepartment?.let { dept ->
-                        setFieldSelected(
-                            layout = binding.tilDepartment,
-                            valueView = binding.actvDepartment,
-                            value = dept.name
-                        )
+                        setFieldSelected(binding.tilDepartment, binding.actvDepartment, dept.name)
                     }
                 }
             }
@@ -216,21 +203,12 @@ class AddEditEmployeeActivity : AppCompatActivity() {
         // ✅ Load designations from Room
         viewModel.getDesignations(btCode).observe(this) { desgs ->
             designations = desgs
-
             if (isEditMode && selectedDesignation == null) {
                 val emp = intent.getParcelableExtra<com.blivtech.emptrack.data.model.parcel.EmployeeParcel>("employee")
-
                 emp?.let {
-                    selectedDesignation = designations.firstOrNull { desg ->
-                        desg.desgCode == it.desgCode
-                    }
-
+                    selectedDesignation = designations.firstOrNull { desg -> desg.desgCode == it.desgCode }
                     selectedDesignation?.let { desg ->
-                        setFieldSelected(
-                            layout = binding.tilDesignation,
-                            valueView = binding.actvDesignation,
-                            value = desg.name
-                        )
+                        setFieldSelected(binding.tilDesignation, binding.actvDesignation, desg.name)
                     }
                 }
             }
@@ -265,11 +243,7 @@ class AddEditEmployeeActivity : AppCompatActivity() {
             dept?.let {
                 departments = departments + it
                 selectedDepartment = it
-                setFieldSelected(
-                    layout = binding.tilDepartment,
-                    valueView = binding.actvDepartment,
-                    value = it.name
-                )
+                setFieldSelected(binding.tilDepartment, binding.actvDepartment, it.name)
                 Snackbar.make(binding.root, "${it.name} added!", Snackbar.LENGTH_SHORT).show()
             }
         }
@@ -279,17 +253,15 @@ class AddEditEmployeeActivity : AppCompatActivity() {
             desg?.let {
                 designations = designations + it
                 selectedDesignation = it
-                setFieldSelected(
-                    layout = binding.tilDesignation,
-                    valueView = binding.actvDesignation,
-                    value = it.name
-                )
+                setFieldSelected(binding.tilDesignation, binding.actvDesignation, it.name)
                 Snackbar.make(binding.root, "${it.name} added!", Snackbar.LENGTH_SHORT).show()
             }
         }
     }
 
-
+    // ─────────────────────────────────────────
+    // ✅ Prefill (EDIT) — restores calcType + salaryType + paidType + amount
+    // ─────────────────────────────────────────
     private fun prefillData() {
         val emp = intent.getParcelableExtra<com.blivtech.emptrack.data.model.parcel.EmployeeParcel>("employee")
         emp?.let { e ->
@@ -299,8 +271,10 @@ class AddEditEmployeeActivity : AppCompatActivity() {
 
             e.gender?.let { g ->
                 selectedGender = g
-                setFieldSelected(binding.tilGender, binding.actvGender,
-                    when(g) { 1 -> "Male" 2 -> "Female" else -> "Other" })
+                setFieldSelected(
+                    binding.tilGender, binding.actvGender,
+                    when (g) { 1 -> "Male"; 2 -> "Female"; else -> "Other" }
+                )
             }
             e.dob?.let { d ->
                 selectedDob = d
@@ -310,28 +284,31 @@ class AddEditEmployeeActivity : AppCompatActivity() {
                 selectedJoiningDate = j
                 setFieldSelected(binding.tilJoining, binding.etJoiningDate, formatDateDisplay(j))
             }
-            e.salaryType?.let { t ->
-                e.salaryAmount?.let { a ->
-                    selectedSalaryType = t
-                    selectedSalaryAmount = a
-                    val typeName = when(t) { 1 -> "Daily" 2 -> "Weekly" else -> "Monthly" }
-                    val fmt = NumberFormat.getNumberInstance(Locale("en", "IN"))
-                    setFieldSelected(binding.tilSalary, binding.etSalary,
-                        "$typeName · ₹ ${fmt.format(a)}")
-                }
+
+            // ✅ Full salary config restore
+            selectedCalcType   = e.calculationType ?: 1      // 1 Attendance / 2 Work
+            selectedSalaryType = e.salaryType ?: 1           // 1 Daily / 2 Fixed
+            selectedPaidType   = e.paidType ?: 1             // 1 Daily / 2 Weekly / 3 Monthly
+            // Work = piece-rate → ignore any stored amount
+            selectedSalaryAmount = if (selectedCalcType == 2) null else e.salaryAmount
+
+            val calcName = if (selectedCalcType == 2) "Work" else "Attendance"
+            val typeName = if (selectedSalaryType == 2) "Fixed" else "Daily"
+            val paidName = when (selectedPaidType) { 1 -> "Daily"; 2 -> "Weekly"; else -> "Monthly" }
+
+            // only render the salary field if there's something to show
+            if (selectedCalcType == 2 || selectedSalaryAmount != null) {
+                renderSalaryField(calcName, typeName, paidName)
             }
         }
     }
-
 
     private fun setFieldSelected(
         layout: View,
         valueView: android.widget.TextView,
         value: String
     ) {
-//        layout.setBackgroundResource(R.drawable.bg_field_selected)
         valueView.text = value
-//        valueView.setTextColor(getColor(android.R.color.holo_blue_dark))
     }
 
     // ✅ Date picker dialog
@@ -361,7 +338,6 @@ class AddEditEmployeeActivity : AppCompatActivity() {
     // ─────────────────────────────────────────
     // Validation
     // ─────────────────────────────────────────
-
     private fun validateInputs(): Boolean {
         var isValid = true
 
@@ -391,13 +367,18 @@ class AddEditEmployeeActivity : AppCompatActivity() {
             isValid = false
         }
 
+        // ✅ Attendance-based needs an amount; Work does not
+        if (selectedCalcType != 2 && (selectedSalaryAmount == null || selectedSalaryAmount == 0.0)) {
+            Snackbar.make(binding.root, "Please set salary details", Snackbar.LENGTH_SHORT).show()
+            isValid = false
+        }
+
         return isValid
     }
 
     // ─────────────────────────────────────────
     // Save Employee
     // ─────────────────────────────────────────
-
     private fun saveEmployee() {
         val empCode = if (isEditMode) editEmployeeCode else ""
 
@@ -414,14 +395,14 @@ class AddEditEmployeeActivity : AppCompatActivity() {
             dob = selectedDob,
             joiningDate = selectedJoiningDate,
             salaryType = selectedSalaryType,
-            salaryAmount = selectedSalaryAmount,
+            calculationType = selectedCalcType,
+            paidType = selectedPaidType,
+            // ✅ Work → no fixed amount stored
+            salaryAmount = if (selectedCalcType == 2) null else selectedSalaryAmount,
             status = 1
-
         )
-        Log.d("CHECK", "deptCode = ${selectedDepartment?.deptCode}")
-        Log.d("CHECK", "desgCode = ${selectedDesignation?.desgCode}")
-        Log.d("CHECK", "btCode = $btCode")
-        Log.d("CHECK", "companyCode = $companyCode")
+
+        Log.d("CHECK", "calcType=$selectedCalcType salaryType=$selectedSalaryType paidType=$selectedPaidType amount=${request.salaryAmount}")
 
         if (isEditMode) viewModel.updateEmployee(editEmployeeCode, request)
         else viewModel.createEmployee(request)

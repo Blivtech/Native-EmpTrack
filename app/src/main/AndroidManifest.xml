@@ -4,7 +4,7 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <application
         android:name=".EmpTrackApp"
         android:fullBackupContent="@xml/backup_rules"
@@ -43,22 +43,86 @@
             android:name=".ui.product.ProductListActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.entry.WorkEntryActivity"
+            android:name=".ui.salary.PayActivity"
             android:exported="false" />
+        <activity
+            android:name=".ui.salary.SalaryListActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.salary.EmpSalaryActivity"
+            android:exported="false" />
+
         <activity
             android:name=".ui.workers.DailyEntryActivity"
             android:exported="false" />
         <activity
             android:name=".ui.home.HomeActivity"
             android:exported="false" />
-        <!-- Login -->
+
         <activity
             android:name=".ui.login.LoginActivity"
             android:theme="@style/Theme.EmpManager" />
 
-        <!-- SignUp -->
         <activity
             android:name=".ui.signup.SignUpActivity"
+            android:theme="@style/Theme.EmpManager" />
+
+        <activity
+            android:name=".ui.empmods.EmpAttendanceActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.empmods.EmpWorkActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.empmods.EmpAdvanceActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.empmods.EmpOvertimeActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.empmods.EmpBonusActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.report.WorkReportActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.report.OverallEmployeeDetailActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.report.WeeklyOverallDetailActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.salary.SettlementDetailActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.missed.MissedDataActivity"
+            android:exported="false" />
+        <activity
+            android:name=".OtpActivity"
+            android:exported="false" />
+        <activity
+            android:name=".PhoneLoginActivity"
+            android:exported="true">
+
+            <intent-filter>
+
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+
+            </intent-filter>
+
+        </activity>
+
+        <activity
+            android:name=".ui.subscription.SubscriptionActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.workentry.EmployeeSelectionActivity"
+            android:theme="@style/Theme.EmpManager" />
+      <activity
+            android:name=".ui.workentry.WorkEntryActivity"
             android:theme="@style/Theme.EmpManager" />
 
         <activity
@@ -80,31 +144,21 @@
             android:name=".ui.shiftplan.AssignShiftActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.product.ProductEditActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.advance.AddEntryActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
-        <activity
-            android:name=".ui.work.AddProductActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.work.SelectDateActivity"
-            android:exported="false" />
+
         <activity
             android:name=".ui.AboutActivity"
             android:exported="false" />
         <activity
             android:name=".ui.HelpActivity"
             android:exported="false" />
-        <activity
-            android:name=".ui.work.WorkEntryEmployeeListActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.work.AddWorkEntryActivity"
-            android:exported="false" />
-        <activity
-            android:name=".ui.work.SelectEmployeeActivity"
-            android:exported="false" />
+
         <activity android:name=".ui.profile.ProfileActivity"/>
         <activity android:name=".ui.profile.EditProfileActivity"/>
         <activity android:name=".ui.profile.ChangePasswordActivity"/>
@@ -159,6 +213,15 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
+        <service
+            android:name=".data.notification.MyFirebaseMessagingService"
+            android:exported="false">
+
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+
+        </service>
     </application>
 
 </manifest>

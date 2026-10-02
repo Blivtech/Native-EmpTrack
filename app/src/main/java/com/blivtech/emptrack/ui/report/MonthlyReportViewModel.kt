@@ -109,6 +109,7 @@ class MonthlyReportViewModel @Inject constructor(
     // ✅ Load overall report
     // ─────────────────────────────────
     fun loadOverallReport(btCode: String, companyCode: String) {
+        _overallReport.value = null
         val month = _currentMonth.value ?: return
         viewModelScope.launch {
             repository.getMonthlyReport(btCode, companyCode, month)
@@ -121,7 +122,7 @@ class MonthlyReportViewModel @Inject constructor(
                         }
                         is Resource.Error -> {
                             _loading.value = false
-                            _error.value   = resource.message
+                            _error.value   ="No Records Found"
                         }
                     }
                 }
@@ -134,6 +135,7 @@ class MonthlyReportViewModel @Inject constructor(
     fun loadShiftReport(
         btCode: String, companyCode: String, shiftCode: String
     ) {
+        _shiftReport.value=null
         val month = _currentMonth.value ?: return
         viewModelScope.launch {
             repository.getMonthlyShiftReport(
@@ -147,7 +149,7 @@ class MonthlyReportViewModel @Inject constructor(
                     }
                     is Resource.Error -> {
                         _loading.value = false
-                        _error.value   = resource.message
+                        _error.value   ="No Records Found"
                     }
                 }
             }
@@ -174,7 +176,7 @@ class MonthlyReportViewModel @Inject constructor(
                     }
                     is Resource.Error -> {
                         _loading.value = false
-                        _error.value   = resource.message
+                        _error.value   ="No Records Found"
                     }
                 }
             }

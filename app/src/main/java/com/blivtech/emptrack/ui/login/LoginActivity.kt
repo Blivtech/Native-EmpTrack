@@ -6,11 +6,11 @@ import android.text.InputType
 import android.view.View
 import android.widget.TextView
 import androidx.activity.viewModels
-import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.blivtech.emptrack.R
 import com.blivtech.emptrack.data.model.LoginRequest
 import com.blivtech.emptrack.databinding.ActivityLoginBinding
+import com.blivtech.emptrack.ui.BaseActivity
 import com.blivtech.emptrack.ui.signup.SignUpActivity
 import com.blivtech.emptrack.ui.home.HomeActivity
 import com.blivtech.emptrack.utils.Resource
@@ -19,7 +19,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
-class LoginActivity : AppCompatActivity() {
+class LoginActivity : BaseActivity() {
 
     private lateinit var binding: ActivityLoginBinding
     private val viewModel: LoginViewModel by viewModels()
@@ -112,7 +112,8 @@ class LoginActivity : AppCompatActivity() {
                             btCode   = data.btCode,
                             userName = data.displayName,
                             phone    = data.phoneNumber,
-                            userType = data.userType
+                            userType = data.userType,
+                            mail = data.email?:""
                         )
                         startActivity(
                             Intent(this@LoginActivity, HomeActivity::class.java).apply {

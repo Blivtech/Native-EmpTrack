@@ -13,7 +13,9 @@ data class EmployeeResponse(
     val gender: Int?,
     val dob: String?,
     val joiningDate: String?,
+    val calculationType: Int?,
     val salaryType: Int?,
+    val paidType: Int?,
     val salaryAmount: Double?,
     val status: Int
 )

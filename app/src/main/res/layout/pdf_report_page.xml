@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/layoutReport"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:background="#FFFFFF">
+
+    <!-- Company header (STATIC name + address) -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:background="@drawable/bg_report_head" android:padding="24dp">
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="PRIVATE LIMITED"
+                android:fontFamily="@font/satoshi_medium" android:textSize="24sp" android:textStyle="bold" android:textColor="#FFFFFF"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="No. 12, Anna Salai, Guindy Industrial Estate,\nChennai, Tamil Nadu 600032 · +91 44 2345 6789"
+                android:fontFamily="@font/satoshi_medium" android:textSize="12sp" android:textColor="#CFE0FF" android:lineSpacingExtra="3dp" android:layout_marginTop="7dp"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="end">
+            <TextView android:id="@+id/tvReportTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Overall Monthly Report"
+                android:fontFamily="@font/satoshi_medium" android:textSize="16sp" android:textStyle="bold" android:textColor="#FFFFFF" android:gravity="end"/>
+            <TextView android:id="@+id/tvReportMeta" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:fontFamily="@font/satoshi_medium" android:textSize="12sp" android:textColor="#CFE0FF" android:gravity="end" android:lineSpacingExtra="4dp" android:layout_marginTop="7dp"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Title strip -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"
+        android:gravity="center_vertical" android:padding="18dp" android:paddingBottom="6dp">
+        <TextView android:id="@+id/tvReportSubtitle" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:fontFamily="@font/satoshi_medium" android:textSize="12.5sp" android:textStyle="bold" android:textColor="#64748B"/>
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+            <View android:layout_width="10dp" android:layout_height="10dp" android:background="@drawable/dot_green" android:layout_marginEnd="4dp"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="P" android:textSize="11sp" android:textStyle="bold" android:textColor="#64748B" android:layout_marginEnd="10dp"/>
+            <View android:layout_width="10dp" android:layout_height="10dp" android:background="@drawable/dot_red" android:layout_marginEnd="4dp"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="L" android:textSize="11sp" android:textStyle="bold" android:textColor="#64748B" android:layout_marginEnd="10dp"/>
+            <View android:layout_width="10dp" android:layout_height="10dp" android:background="@drawable/dot_violet" android:layout_marginEnd="4dp"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="H" android:textSize="11sp" android:textStyle="bold" android:textColor="#64748B" android:layout_marginEnd="10dp"/>
+            <View android:layout_width="10dp" android:layout_height="10dp" android:background="@drawable/dot_grey" android:layout_marginEnd="4dp"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="WO" android:textSize="11sp" android:textStyle="bold" android:textColor="#64748B"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Sections (Overall = 1 section w/ heading gone; Shift-Wise = 1 per shift) -->
+    <LinearLayout android:id="@+id/sectionsContainer" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingStart="16dp" android:paddingEnd="16dp" android:paddingTop="8dp"/>
+
+    <!-- Grand summary -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_margin="16dp" android:layout_marginTop="18dp">
+        <LinearLayout style="@style/OvSumCard"><TextView android:id="@+id/tvSumPresent" style="@style/OvSumNum" android:textColor="#16A34A"/><TextView style="@style/OvSumLbl" android:text="Present"/></LinearLayout>
+        <View android:layout_width="8dp" android:layout_height="1dp"/>
+        <LinearLayout style="@style/OvSumCard"><TextView android:id="@+id/tvSumAbsent" style="@style/OvSumNum" android:textColor="#DC2626"/><TextView style="@style/OvSumLbl" android:text="Leave"/></LinearLayout>
+        <View android:layout_width="8dp" android:layout_height="1dp"/>
+        <LinearLayout style="@style/OvSumCard"><TextView android:id="@+id/tvSumHoliday" style="@style/OvSumNum" android:textColor="#7C3AED"/><TextView style="@style/OvSumLbl" android:text="Holiday"/></LinearLayout>
+        <View android:layout_width="8dp" android:layout_height="1dp"/>
+        <LinearLayout style="@style/OvSumCard"><TextView android:id="@+id/tvSumWeekOff" style="@style/OvSumNum" android:textColor="#334155"/><TextView style="@style/OvSumLbl" android:text="Week Off"/></LinearLayout>
+    </LinearLayout>
+
+    <!-- Footer (STATIC) -->
+    <View android:layout_width="match_parent" android:layout_height="1.5dp" android:background="#EEF2F8"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:padding="18dp">
+        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:text="PRIVATE LIMITED · No. 12, Anna Salai, Chennai 600032"
+            android:fontFamily="@font/satoshi_medium" android:textSize="11.5sp" android:textStyle="bold" android:textColor="#64748B"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Powered by BlivTech"
+            android:fontFamily="@font/satoshi_medium" android:textSize="11.5sp" android:textStyle="bold" android:textColor="#1D4ED8"/>
+    </LinearLayout>
+</LinearLayout>

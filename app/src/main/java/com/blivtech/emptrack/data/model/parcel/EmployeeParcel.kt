@@ -18,7 +18,9 @@ data class EmployeeParcel(
     val dob: String?,
     val joiningDate: String?,
     val profileImage: String?,
+    val calculationType: Int?,
     val salaryType: Int?,
+    val paidType: Int?,
     val salaryAmount: Double?,
     val lastAppraisalDate: String?,
     val status: Int = 1

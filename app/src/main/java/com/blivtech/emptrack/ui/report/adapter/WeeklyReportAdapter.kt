@@ -22,8 +22,8 @@ class WeeklyReportAdapter(
             b.tvEmpName.text = emp.empName
             b.tvEmpCode.text = emp.empCode
 
-            b.tvPresent.text = emp.presentDays.toString()
-            b.tvAbsent.text  = emp.absentDays.toString()
+            b.tvPresent.text =formatNumber(emp.presentDays)
+            b.tvAbsent.text  = formatNumber(emp.absentDays)
             b.tvHoliday.text = emp.holidayDays.toString()
             b.tvWeekOff.text = emp.weekOffDays.toString()
             b.tvTotal.text   = emp.totalDays.toString()
@@ -40,4 +40,12 @@ class WeeklyReportAdapter(
 
     override fun onBindViewHolder(holder: VH, position: Int) = holder.bind(items[position])
     override fun getItemCount() = items.size
+
+    private fun formatNumber(value: Double): String {
+        return if (value % 1.0 == 0.0) {
+            value.toInt().toString()
+        } else {
+            value.toString()
+        }
+    }
 }

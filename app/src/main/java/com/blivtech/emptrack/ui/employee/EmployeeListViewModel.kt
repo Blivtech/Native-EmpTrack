@@ -43,4 +43,7 @@ class   EmployeeListViewModel @Inject constructor(
     }
     fun getDesignations(btCode: String) =
         repository.getDesignations(btCode).asLiveData()
+
+    fun getDepartments(btCode: String) =
+        repository.getDepartments(btCode).asLiveData()
 }

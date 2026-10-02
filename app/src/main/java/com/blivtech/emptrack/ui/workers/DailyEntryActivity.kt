@@ -13,7 +13,6 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.blivtech.emptrack.databinding.ActivityDailyEntryBinding
-import com.blivtech.emptrack.ui.entry.WorkEntryActivity
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
@@ -65,12 +64,12 @@ class DailyEntryActivity : AppCompatActivity() {
     }
 
     private fun openWorker(w: WorkersViewModel.WorkerRow) {
-        workEntryLauncher.launch(
-            WorkEntryActivity.newIntent(
-                context = this, btCode = btCode, companyCode = companyCode,
-                employeeId = w.id, employeeName = w.name, entryDate = viewModel.date.value
-            )
-        )
+//        workEntryLauncher.launch(
+//            WorkEntryActivity.newIntent(
+//                context = this, btCode = btCode, companyCode = companyCode,
+//                employeeId = w.id, employeeName = w.name, entryDate = viewModel.date.value
+//            )
+//        )
     }
 
     private fun pickDate() {

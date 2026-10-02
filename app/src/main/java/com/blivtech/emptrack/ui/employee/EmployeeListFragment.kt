@@ -129,7 +129,7 @@ class EmployeeListFragment : Fragment() {
         viewModel.getEmployeess(companyCode).observe(viewLifecycleOwner) { employees ->
             allEmployees = employees
             binding.tvSubtitle.text = "$companyName · ${employees.size} employees"
-            adapter.submitList(employees)
+            adapter.submitList(employees.sortedBy { it.name.lowercase() })
             updateEmptyState(employees.isEmpty())
         }
 

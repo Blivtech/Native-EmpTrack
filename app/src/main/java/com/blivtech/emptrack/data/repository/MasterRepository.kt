@@ -37,8 +37,8 @@ class MasterRepository @Inject constructor(
                     shiftDao.deleteByBtCode(btCode)
                     departmentDao.deleteByBtCode(btCode)
                     designationDao.deleteByBtCode(btCode)
-                    productDao.deleteWorksByBtCode(btCode)
-                    productDao.deleteByBtCode(btCode)
+                    productDao.deleteAllProducts(btCode)
+                    productDao.deleteAllProcesses(btCode)
                     // Save companies
                     val companies = data.companies.map { c ->
                         CompanyEntity(
@@ -128,30 +128,15 @@ class MasterRepository @Inject constructor(
                             salaryType        = d.salaryType,
                             salaryAmount      = d.salaryAmount,
                             lastAppraisalDate = d.lastAppraisalDate,
+                            paidType = d.paidType,
+                            calculationType = d.calculationType,
                             status            = d.status
                         )
                     }
                     employeeDao.insertAll(employeeEntities)
 
-                    val products = data.products.map { p ->
-                        ProductEntity(
-                            id = p.id, btCode = p.btCode, companyCode = p.companyCode,
-                            productCode = p.productCode, name = p.name, unit = p.unit,
-                            icon = p.icon, status = p.status
-                        )
-                    }
-                    productDao.insertAll(products)
 
-                    val productWorks = data.products.flatMap { p ->
-                        p.works.map { w ->
-                            ProductWorkEntity(
-                                productId = p.id, btCode = p.btCode, companyCode = p.companyCode,
-                                workTypeId = w.workTypeId, workCode = w.workCode,
-                                workName = w.workName, rate = w.rate
-                            )
-                        }
-                    }
-                    productDao.insertAllWorks(productWorks)
+               //     productDao.in(productWorks)
 
 
                     Resource.Success(

@@ -5,12 +5,12 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import androidx.activity.viewModels
-import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.blivtech.emptrack.data.local.entity.ShiftEntity
 import com.blivtech.emptrack.data.model.ShiftStatusResponse
 import com.blivtech.emptrack.databinding.ActivityAttendanceHomeBinding
+import com.blivtech.emptrack.ui.BaseActivity
 import com.blivtech.emptrack.utils.PreferenceManager
 import com.blivtech.emptrack.utils.Resource
 import com.blivtech.emptrack.utils.ShimmerHelper
@@ -22,7 +22,7 @@ import java.util.Calendar
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class AttendanceHomeActivity : AppCompatActivity() {
+class AttendanceHomeActivity : BaseActivity() {
 
     private lateinit var binding: ActivityAttendanceHomeBinding
     private val viewModel: AttendanceHomeViewModel by viewModels()

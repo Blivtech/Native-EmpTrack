@@ -14,6 +14,7 @@ import com.blivtech.emptrack.R
 import com.blivtech.emptrack.data.model.BonusEntryDto
 import com.blivtech.emptrack.databinding.ActivityBonusReportBinding
 import com.blivtech.emptrack.databinding.DialogEditBonusBinding
+import com.blivtech.emptrack.ui.BaseActivity
 import com.blivtech.emptrack.utils.PreferenceManager
 import com.blivtech.emptrack.utils.Resource
 import com.google.android.material.bottomsheet.BottomSheetDialog
@@ -26,7 +27,7 @@ import java.util.*
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class BonusReportActivity : AppCompatActivity() {
+class BonusReportActivity : BaseActivity() {
 
     private lateinit var binding: ActivityBonusReportBinding
     private val viewModel: BonusReportViewModel by viewModels()

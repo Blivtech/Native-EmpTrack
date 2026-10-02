@@ -11,13 +11,14 @@ import androidx.appcompat.app.AppCompatActivity
 import com.blivtech.emptrack.R
 import com.blivtech.emptrack.data.model.RegisterRequest
 import com.blivtech.emptrack.databinding.ActivitySignupBinding
+import com.blivtech.emptrack.ui.BaseActivity
 import com.blivtech.emptrack.ui.login.LoginActivity
 import com.blivtech.emptrack.utils.Resource
 import com.google.android.material.snackbar.Snackbar
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
-class SignUpActivity : AppCompatActivity() {
+class SignUpActivity : BaseActivity() {
 
     private lateinit var binding: ActivitySignupBinding
     private val viewModel: SignUpViewModel by viewModels()

@@ -141,7 +141,7 @@ class ShiftPlanViewModel @Inject constructor(
         currentCompanyCode = companyCode
         viewModelScope.launch {
             shiftPlanRepository
-                .getWeekPlan(companyCode, getSelectedWeekStart())
+                .getWeekPlan(companyCode)
                 .collect { plans ->
                     _weekPlan.value = plans
                 }

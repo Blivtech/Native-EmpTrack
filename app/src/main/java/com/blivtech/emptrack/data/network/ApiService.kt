@@ -31,25 +31,40 @@ import com.blivtech.emptrack.data.model.DepartmentRequest
 import com.blivtech.emptrack.data.model.DepartmentResponse
 import com.blivtech.emptrack.data.model.DesignationRequest
 import com.blivtech.emptrack.data.model.DesignationResponse
+import com.blivtech.emptrack.data.model.Earnings
+import com.blivtech.emptrack.data.model.EmpAdvance
+import com.blivtech.emptrack.data.model.EmpAttendance
+import com.blivtech.emptrack.data.model.EmpBonus
+import com.blivtech.emptrack.data.model.EmpOvertime
+import com.blivtech.emptrack.data.model.EmpSalaryHistory
+import com.blivtech.emptrack.data.model.EmpWork
 import com.blivtech.emptrack.data.model.EmployeeRequest
 import com.blivtech.emptrack.data.model.EmployeeResponse
 import com.blivtech.emptrack.data.model.EmployeeWeeklyDetailDto
 import com.blivtech.emptrack.data.model.MasterResponse
+import com.blivtech.emptrack.data.model.MissedData
 import com.blivtech.emptrack.data.model.MonthlyEmployeeDetailDto
 import com.blivtech.emptrack.data.model.MonthlyReportDto
 import com.blivtech.emptrack.data.model.MonthlyShiftReportDto
+import com.blivtech.emptrack.data.model.OverallEmployeeDetail
 import com.blivtech.emptrack.data.model.OvertimeEntryDto
 import com.blivtech.emptrack.data.model.OvertimeEntryRequest
 import com.blivtech.emptrack.data.model.OvertimeMonthlyDto
 import com.blivtech.emptrack.data.model.OvertimeRequest
 import com.blivtech.emptrack.data.model.OvertimeResponse
+import com.blivtech.emptrack.data.model.ProductData
 import com.blivtech.emptrack.data.model.ProductDto
+import com.blivtech.emptrack.data.model.ProductEntryData
 import com.blivtech.emptrack.data.model.ProductRequestDto
+import com.blivtech.emptrack.data.model.SalaryList
+import com.blivtech.emptrack.data.model.SettleRequest
 import com.blivtech.emptrack.data.model.ShiftStatusResponse
+import com.blivtech.emptrack.data.model.WeeklyOverallDetail
 import com.blivtech.emptrack.data.model.WeeklyOverallReportDto
 import com.blivtech.emptrack.data.model.WeeklyShiftReportDto
 import com.blivtech.emptrack.data.model.WorkEntryDto
 import com.blivtech.emptrack.data.model.WorkEntryResponse
+import com.blivtech.emptrack.data.model.WorkReport
 import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.POST
@@ -167,6 +182,22 @@ interface ApiService {
         @Body request: BonusRequest
     ): Response<ApiResponse<String>>
 
+
+    @GET("api/reports/attendance/monthly/employee/overall")
+    suspend fun overall(
+        @Query("companyCode") companyCode: String,
+        @Query("btCode") btCode: String,
+        @Query("empCode") empCode: String,
+        @Query("month") month: String
+    ): Response<ApiResponse<OverallEmployeeDetail>>
+
+    @GET("api/reports/attendance/weekly/employee/overall")
+    suspend fun overalll(
+        @Query("companyCode") companyCode: String,
+        @Query("btCode") btCode: String,
+        @Query("empCode") empCode: String,
+        @Query("weekStart") weekStart: String
+    ): Response<ApiResponse<WeeklyOverallDetail>>
 
     // ─── Products ───────────────────────────────
 
@@ -297,14 +328,12 @@ interface ApiService {
     ): Response<ApiResponse<AdvanceEmployeeDetailDto>>
 
 
-
-
     // ─── Advance ───────────────────────────
     @GET("api/reports/advance")
     suspend fun getAdvanceList(
-        @Query("btCode")      btCode: String,
+        @Query("btCode") btCode: String,
         @Query("companyCode") companyCode: String,
-        @Query("month")       month: String
+        @Query("month") month: String
     ): Response<ApiResponse<AdvanceMonthlyDto>>
 
     @PUT("api/reports/advance/{advanceId}")
@@ -316,16 +345,16 @@ interface ApiService {
     @DELETE("api/reports/advance/{advanceId}")
     suspend fun deleteAdvance(
         @Path("advanceId") advanceId: String,
-        @Query("btCode")      btCode: String,
+        @Query("btCode") btCode: String,
         @Query("companyCode") companyCode: String
     ): Response<ApiResponse<Unit>>
 
     // ─── Bonus ─────────────────────────────
     @GET("api/reports/bonus")
     suspend fun getBonusList(
-        @Query("btCode")      btCode: String,
+        @Query("btCode") btCode: String,
         @Query("companyCode") companyCode: String,
-        @Query("month")       month: String
+        @Query("month") month: String
     ): Response<ApiResponse<BonusMonthlyDto>>
 
     @PUT("api/reports/bonus/{bonusId}")
@@ -337,16 +366,16 @@ interface ApiService {
     @DELETE("api/reports/bonus/{bonusId}")
     suspend fun deleteBonus(
         @Path("bonusId") bonusId: String,
-        @Query("btCode")      btCode: String,
+        @Query("btCode") btCode: String,
         @Query("companyCode") companyCode: String
     ): Response<ApiResponse<Unit>>
 
     // ─── Overtime ──────────────────────────
     @GET("api/reports/overtime")
     suspend fun getOvertimeList(
-        @Query("btCode")      btCode: String,
+        @Query("btCode") btCode: String,
         @Query("companyCode") companyCode: String,
-        @Query("month")       month: String
+        @Query("month") month: String
     ): Response<ApiResponse<OvertimeMonthlyDto>>
 
     @PUT("api/reports/overtime/{otId}")
@@ -358,7 +387,7 @@ interface ApiService {
     @DELETE("api/reports/overtime/{otId}")
     suspend fun deleteOvertime(
         @Path("otId") otId: String,
-        @Query("btCode")      btCode: String,
+        @Query("btCode") btCode: String,
         @Query("companyCode") companyCode: String
     ): Response<ApiResponse<Unit>>
 
@@ -446,4 +475,139 @@ interface ApiService {
         @Query("date") date: String
     ): Response<ApiResponse<List<DayTotalDto>>>
 
+
+    @POST("api/product/save")
+    suspend fun save(@Body data: ProductData): Response<ProductData>
+
+    @GET("api/product/getProductDetails")
+    suspend fun getProductDetails(
+        @Query("companyCode") companyCode: String,
+        @Query("btCode") btCode: String
+    ): Response<List<ProductData>>
+
+    @DELETE("api/product/delete/{productCode}")
+    suspend fun delete(
+        @Path("productCode") productCode: String,
+        @Query("companyCode") companyCode: String,
+        @Query("btCode") btCode: String
+    ): Response<String>
+
+    @POST("api/product-entry/save")
+    suspend fun save(@Body data: ProductEntryData): Response<ApiResponse<String>>   // data is "" or entryNo
+
+    // GET by date — wrapped: { code, message, data:[ ... ] }
+    @GET("api/product-entry/by-date")
+    suspend fun getByDate(
+        @Query("companyCode") companyCode: String,
+        @Query("btCode") btCode: String,
+        @Query("entryDate") entryDate: String
+    ): Response<ApiResponse<List<ProductEntryData>>>
+
+    @GET("api/product-entry/report/range")
+    suspend fun rangeReport(
+        @Query("companyCode") companyCode: String,
+        @Query("btCode") btCode: String,
+        @Query("fromDate") fromDate: String,
+        @Query("toDate") toDate: String
+    ): Response<ApiResponse<WorkReport>>
+
+
+    @GET("api/attendance/view/{empCode}/attendance")
+    suspend fun attendance(
+        @Path("empCode") e: String,
+        @Query("companyCode") c: String,
+        @Query("btCode") b: String,
+        @Query("fromDate") from: String,
+        @Query("toDate") to: String
+    ): Response<ApiResponse<EmpAttendance>>
+
+
+    @GET("api/product-entry/view/{empCode}/work")
+    suspend fun work(
+        @Path("empCode") e: String,
+        @Query("companyCode") c: String,
+        @Query("btCode") b: String,
+        @Query("fromDate") from: String,
+        @Query("toDate") to: String
+    ): Response<ApiResponse<EmpWork>>
+
+    @GET("api/advance/view/{empCode}/advance")
+    suspend fun advance(
+        @Path("empCode") e: String,
+        @Query("companyCode") c: String,
+        @Query("btCode") b: String,
+        @Query("fromDate") from: String,
+        @Query("toDate") to: String
+    ): Response<ApiResponse<EmpAdvance>>
+
+    @GET("api/overtime/view/{empCode}/overtime")
+    suspend fun overtime(
+        @Path("empCode") e: String,
+        @Query("companyCode") c: String,
+        @Query("btCode") b: String,
+        @Query("fromDate") from: String,
+        @Query("toDate") to: String
+    ): Response<ApiResponse<EmpOvertime>>
+
+    @GET("api/bonus/view/{empCode}/bonus")
+    suspend fun bonus(
+        @Path("empCode") e: String,
+        @Query("companyCode") c: String,
+        @Query("btCode") b: String,
+        @Query("fromDate") from: String,
+        @Query("toDate") to: String
+    ): Response<ApiResponse<EmpBonus>>
+
+    @GET("api/salary/list")
+    suspend fun list(
+        @Query("companyCode") c: String, @Query("btCode") b: String,
+        @Query("paidType") paidType: Int, @Query("fromDate") from: String, @Query("toDate") to: String
+    ): Response<ApiResponse<SalaryList>>
+
+    @GET("api/salary/earnings")
+    suspend fun earnings(
+        @Query("companyCode") c: String, @Query("btCode") b: String,
+        @Query("empCode") emp: String, @Query("fromDate") from: String, @Query("toDate") to: String
+    ): Response<ApiResponse<Earnings>>
+
+    @POST("api/salary/settle")
+    suspend fun settle(@Body req: SettleRequest): Response<ApiResponse<String>>
+
+    @POST("api/salary/void/{settlementId}")
+    suspend fun voidSettlement(@Path("settlementId") id: String, @Query("reason") reason: String?): Response<ApiResponse<String>>
+
+    @retrofit2.http.GET("api/salary/employee-summary")
+    suspend fun employeeSummary(
+        @retrofit2.http.Query("companyCode") c: String, @retrofit2.http.Query("btCode") b: String,
+        @retrofit2.http.Query("empCode") emp: String, @retrofit2.http.Query("year") year: Int?
+    ): retrofit2.Response<ApiResponse<com.blivtech.emptrack.data.model.EmpSalarySummary>>
+
+    @retrofit2.http.GET("api/salary/employee-history")
+    suspend fun employeeHistory(
+        @retrofit2.http.Query("companyCode") c: String, @retrofit2.http.Query("btCode") b: String,
+        @retrofit2.http.Query("empCode") emp: String
+    ): retrofit2.Response<ApiResponse<com.blivtech.emptrack.data.model.EmpSalaryHistory>>
+
+    @retrofit2.http.GET("api/salary/settlement/{settlementId}")
+    suspend fun settlement(@retrofit2.http.Path("settlementId") id: String):
+            retrofit2.Response<ApiResponse<com.blivtech.emptrack.data.model.SettlementView>>
+
+
+
+
+
+
+    @GET("api/missed")
+    suspend fun missed(
+        @Query("companyCode") c: String,
+        @Query("btCode") b: String,
+        @Query("month") month: String   // yyyy-MM
+    ): Response<ApiResponse<MissedData>>
 }
+
+
+
+
+
+
+

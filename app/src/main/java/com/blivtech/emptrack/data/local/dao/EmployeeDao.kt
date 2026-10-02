@@ -28,7 +28,7 @@ interface EmployeeDao {
     @Query("SELECT * FROM tbl_employees WHERE empCode = :empCode and companyCode =:companyCode")
     suspend fun getEmployeeById(empCode: String, companyCode: String): EmployeeEntity?
 
-    @Query("DELETE FROM tbl_employees WHERE empCode = :empCode and companyCode =:companyCode")
+    @Query("Update tbl_employees set status='0' WHERE empCode = :empCode and companyCode =:companyCode")
     suspend fun deleteById(empCode: String, companyCode: String)
     @Query("""
     SELECT
@@ -57,10 +57,13 @@ interface EmployeeDao {
     LEFT JOIN tbl_designations des
         ON e.desgCode = des.desgCode
     WHERE e.companyCode = :companyCode
-      AND e.status = 1
 """)
     fun getEmployeesByCompanys(
         companyCode: String
     ): Flow<List<EmployeeWithDetails>>
+    @Query("SELECT * FROM tbl_employees WHERE companyCode=:company AND btCode=:bt AND status=1 ORDER BY name")
+   suspend fun getActiveEmployees(company: String, bt: String): List<EmployeeEntity>
 
+    @Query("SELECT DISTINCT paidType FROM tbl_employees WHERE companyCode=:c AND btCode=:b AND status=1 AND paidType IS NOT NULL")
+    suspend fun getAvailablePaidTypes(c: String, b: String): List<Int>
 }

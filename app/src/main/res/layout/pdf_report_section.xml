@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:layout_marginBottom="14dp">
+
+    <!-- shift heading (GONE for Overall) -->
+    <TextView android:id="@+id/tvShiftHeading" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Shift" android:background="@drawable/bg_section_head" android:paddingStart="14dp" android:paddingEnd="14dp" android:paddingTop="9dp" android:paddingBottom="9dp"
+        android:fontFamily="@font/satoshi_medium" android:textSize="13sp" android:textStyle="bold" android:textColor="#1D4ED8" android:layout_marginBottom="0dp" android:visibility="gone"/>
+
+    <!-- column header -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"
+        android:background="#334155" android:paddingTop="11dp" android:paddingBottom="11dp">
+        <TextView android:layout_width="0dp" android:layout_weight="3" android:layout_height="wrap_content" android:text="Employee"
+            android:fontFamily="@font/satoshi_medium" android:textSize="12.5sp" android:textStyle="bold" android:textColor="#FFFFFF" android:paddingStart="14dp"/>
+        <TextView style="@style/OvHeadNum" android:text="P"/>
+        <TextView style="@style/OvHeadNum" android:text="L"/>
+        <TextView style="@style/OvHeadNum" android:text="H"/>
+        <TextView style="@style/OvHeadNum" android:text="WO"/>
+        <TextView android:layout_width="0dp" android:layout_weight="1.4" android:layout_height="wrap_content" android:text="Total"
+            android:gravity="center" android:fontFamily="@font/satoshi_medium" android:textSize="12.5sp" android:textStyle="bold" android:textColor="#FFFFFF"/>
+    </LinearLayout>
+
+    <LinearLayout android:id="@+id/rowsContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+
+    <!-- subtotal -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical"
+        android:background="#EEF2F8" android:paddingTop="12dp" android:paddingBottom="12dp">
+        <TextView android:layout_width="0dp" android:layout_weight="3" android:layout_height="wrap_content" android:text="Subtotal"
+            android:fontFamily="@font/satoshi_medium" android:textSize="13.5sp" android:textStyle="bold" android:textColor="#0F172A" android:paddingStart="14dp"/>
+        <TextView android:id="@+id/tvSubP"  style="@style/OvTotalNum"/>
+        <TextView android:id="@+id/tvSubL"  style="@style/OvTotalNum"/>
+        <TextView android:id="@+id/tvSubH"  style="@style/OvTotalNum"/>
+        <TextView android:id="@+id/tvSubWO" style="@style/OvTotalNum"/>
+        <TextView android:id="@+id/tvSubTotal" android:layout_width="0dp" android:layout_weight="1.4" android:layout_height="wrap_content"
+            android:gravity="center" android:fontFamily="@font/satoshi_medium" android:textSize="14sp" android:textStyle="bold" android:textColor="#1D4ED8"/>
+    </LinearLayout>
+</LinearLayout>

@@ -12,13 +12,14 @@ import com.blivtech.emptrack.R
 import com.blivtech.emptrack.data.model.DailyStatus
 import com.blivtech.emptrack.data.model.EmployeeWeeklyDetail
 import com.blivtech.emptrack.databinding.ActivityEmployeeWeeklyDetailBinding
+import com.blivtech.emptrack.ui.BaseActivity
 import com.google.android.material.snackbar.Snackbar
 import dagger.hilt.android.AndroidEntryPoint
 import java.text.SimpleDateFormat
 import java.util.*
 
 @AndroidEntryPoint
-class EmployeeWeeklyDetailActivity : AppCompatActivity() {
+class EmployeeWeeklyDetailActivity : BaseActivity() {
 
     private lateinit var binding: ActivityEmployeeWeeklyDetailBinding
     private val viewModel: EmployeeWeeklyDetailViewModel by viewModels()
@@ -127,7 +128,7 @@ class EmployeeWeeklyDetailActivity : AppCompatActivity() {
 
         // ✅ No absence note
         binding.layoutNoAbsence.visibility =
-            if (detail.absentDays == 0 && detail.lateDays == 0)
+            if (detail.absentDays == 0.0 && detail.lateDays == 0)
                 View.VISIBLE else View.GONE
 
         // ✅ Build table
@@ -282,17 +283,29 @@ class EmployeeWeeklyDetailActivity : AppCompatActivity() {
         // ✅ Present
         binding.tvProgPresentLabel.text =
             "Present   ${detail.presentDays} / ${detail.totalDays} days"
-        binding.progressPresent.progress =
-            (detail.presentDays * 100 / total)
+        val present = detail.presentDays.toDouble()
+        val totalDays = total.toDouble()
 
+        val percentage = if (totalDays > 0) {
+            ((present * 100.0) / totalDays).toInt()
+        } else {
+            0
+        }
+
+        binding.progressPresent.progress = percentage
         // ✅ Late (show only if > 0)
         if (detail.lateDays > 0) {
             binding.tvProgLateLabel.visibility  = View.VISIBLE
             binding.progressLate.visibility     = View.VISIBLE
             binding.tvProgLateLabel.text =
-                "Late   ${detail.lateDays} / ${detail.totalDays} days"
+                "Half   ${detail.lateDays} / ${detail.totalDays} days"
+
             binding.progressLate.progress =
-                (detail.lateDays * 100 / total)
+                if (total.toDouble() > 0) {
+                    ((detail.lateDays.toDouble() * 100.0) / total.toDouble()).toInt()
+                } else {
+                    0
+                }
         } else {
             binding.tvProgLateLabel.visibility  = View.GONE
             binding.progressLate.visibility     = View.GONE
@@ -301,8 +314,13 @@ class EmployeeWeeklyDetailActivity : AppCompatActivity() {
         // ✅ Absent
         binding.tvProgAbsentLabel.text =
             "Leave   ${detail.absentDays} / ${detail.totalDays} days"
-        binding.progressAbsent.progress =
-            (detail.absentDays * 100 / total)
+        val absentPercentage = if (total.toDouble() > 0) {
+            (detail.absentDays.toDouble() * 100.0) / total.toDouble()
+        } else {
+            0.0
+        }
+        binding.progressAbsent.progress =absentPercentage.toInt()
+
 
         // ✅ Holiday (show only if > 0)
         if (detail.holidayDays > 0) {
@@ -311,7 +329,11 @@ class EmployeeWeeklyDetailActivity : AppCompatActivity() {
             binding.tvProgHolidayLabel.text =
                 "Holiday   ${detail.holidayDays} / ${detail.totalDays} days"
             binding.progressHoliday.progress =
-                (detail.holidayDays * 100 / total)
+                if (total.toDouble() > 0) {
+                    ((detail.holidayDays.toDouble() * 100.0) / total.toDouble()).toInt()
+                } else {
+                    0
+                }
         } else {
             binding.tvProgHolidayLabel.visibility = View.GONE
             binding.progressHoliday.visibility    = View.GONE
@@ -339,4 +361,12 @@ class EmployeeWeeklyDetailActivity : AppCompatActivity() {
             cal.get(Calendar.DAY_OF_MONTH).toString()
         } catch (e: Exception) { date }
     }
+    private fun formatNumber(value: Double): String {
+        return if (value % 1.0 == 0.0) {
+            value.toInt().toString()
+        } else {
+            value.toString()
+        }
+    }
+
 }

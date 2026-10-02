@@ -13,6 +13,7 @@ import com.blivtech.emptrack.R
 import com.blivtech.emptrack.data.model.AdvanceEntryDto
 import com.blivtech.emptrack.databinding.ActivityAdvanceReportBinding
 import com.blivtech.emptrack.databinding.DialogEditAdvanceBinding
+import com.blivtech.emptrack.ui.BaseActivity
 import com.blivtech.emptrack.utils.PreferenceManager
 import com.blivtech.emptrack.utils.Resource
 import com.google.android.material.bottomsheet.BottomSheetDialog
@@ -25,7 +26,7 @@ import java.util.*
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class AdvanceReportActivity : AppCompatActivity() {
+class AdvanceReportActivity : BaseActivity() {
 
     private lateinit var binding: ActivityAdvanceReportBinding
     private val viewModel: AdvanceReportViewModel by viewModels()

@@ -41,10 +41,8 @@ class ShiftPlanRepository @Inject constructor(
 
     // ✅ Get week plan
     fun getWeekPlan(
-        companyCode: String,
-        weekStartDate: String
-    ): Flow<List<ShiftPlanEntity>> =
-        shiftPlanDao.getWeekPlan(companyCode, weekStartDate)
+        companyCode: String): Flow<List<ShiftPlanEntity>> =
+        shiftPlanDao.getWeekPlan(companyCode)
 
     // ✅ Get employees for a shift this week
     suspend fun getShiftEmployees(

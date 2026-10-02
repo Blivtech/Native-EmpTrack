@@ -122,7 +122,7 @@ object MonthlyReportPdfBuilder {
         container.addView(section)
     }
 
-    private fun bindSummary(page: View, p: Int, a: Int, h: Int, w: Int) {
+    private fun bindSummary(page: View, p: Double, a: Double, h: Int, w: Int) {
         page.findViewById<TextView>(R.id.tvSumPresent).text = p.toString()
         page.findViewById<TextView>(R.id.tvSumAbsent).text  = a.toString()
         page.findViewById<TextView>(R.id.tvSumHoliday).text = h.toString()

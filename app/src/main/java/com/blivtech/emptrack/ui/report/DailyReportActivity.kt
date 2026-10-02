@@ -13,6 +13,7 @@ import androidx.lifecycle.lifecycleScope
 import com.blivtech.emptrack.R
 import com.blivtech.emptrack.data.model.ShiftAttendanceSummary
 import com.blivtech.emptrack.databinding.ActivityDailyReportBinding
+import com.blivtech.emptrack.ui.BaseActivity
 import com.blivtech.emptrack.utils.PreferenceManager
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.first
@@ -21,7 +22,7 @@ import java.util.*
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class DailyReportActivity : AppCompatActivity() {
+class DailyReportActivity : BaseActivity() {
 
     private lateinit var binding: ActivityDailyReportBinding
     private val viewModel: DailyReportViewModel by viewModels()

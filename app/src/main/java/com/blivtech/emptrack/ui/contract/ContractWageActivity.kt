@@ -11,6 +11,7 @@ import com.blivtech.emptrack.R
 import com.blivtech.emptrack.data.local.entity.ContractEntryEntity
 import com.blivtech.emptrack.databinding.ActivityContractWageBinding
 import com.blivtech.emptrack.databinding.ItemContractEntryHomeBinding
+import com.blivtech.emptrack.ui.BaseActivity
 import com.blivtech.emptrack.utils.PreferenceManager
 import dagger.hilt.android.AndroidEntryPoint
 import java.text.SimpleDateFormat
@@ -18,7 +19,7 @@ import java.util.*
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class ContractWageActivity : AppCompatActivity() {
+class ContractWageActivity : BaseActivity() {
 
     private lateinit var binding: ActivityContractWageBinding
     private val viewModel: ContractWageViewModel by viewModels()

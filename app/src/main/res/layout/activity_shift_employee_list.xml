@@ -50,6 +50,7 @@
                 android:background="@drawable/bg_icon_btn"
                 android:clickable="true"
                 android:focusable="true"
+                android:visibility="gone"
                 android:padding="9dp"
                 android:src="@drawable/ic_save"
                 android:tint="#FFFFFF" />
@@ -195,6 +196,7 @@
         android:layout_height="wrap_content"
         android:background="#FFFFFF"
         android:elevation="10dp"
+        android:visibility="gone"
         android:orientation="horizontal"
         android:padding="12dp">
 

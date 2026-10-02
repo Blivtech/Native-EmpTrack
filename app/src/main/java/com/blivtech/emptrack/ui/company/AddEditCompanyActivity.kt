@@ -8,16 +8,14 @@ import android.os.Bundle
 import android.view.View
 import android.view.Window
 import androidx.activity.viewModels
-import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.blivtech.emptrack.data.local.entity.CompanyEntity
-import com.blivtech.emptrack.data.local.entity.ShiftEntity
 import com.blivtech.emptrack.data.model.parcel.CompanyParcel
 import com.blivtech.emptrack.data.model.parcel.ShiftParcel
 import com.blivtech.emptrack.data.model.CompanyRequest
 import com.blivtech.emptrack.databinding.ActivityAddEditCompanyBinding
 import com.blivtech.emptrack.databinding.DialogAddShiftBinding
+import com.blivtech.emptrack.ui.BaseActivity
 import com.blivtech.emptrack.ui.company.adapter.ShiftAdapter
 import com.blivtech.emptrack.utils.PreferenceManager
 import com.blivtech.emptrack.utils.Resource
@@ -29,7 +27,7 @@ import java.util.Calendar
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class AddEditCompanyActivity : AppCompatActivity() {
+class AddEditCompanyActivity : BaseActivity() {
 
     private lateinit var binding: ActivityAddEditCompanyBinding
     private val viewModel: AddEditCompanyViewModel by viewModels()
