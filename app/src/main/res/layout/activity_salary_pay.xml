@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="#EEF2F8">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical"
+        android:background="@drawable/bg_head" android:paddingTop="42dp" android:paddingBottom="14dp" android:paddingStart="16dp" android:paddingEnd="16dp">
+        <ImageView android:id="@+id/ivBack" android:layout_width="34dp" android:layout_height="34dp" android:src="@drawable/ic_arrow_back" android:tint="#FFFFFF" android:padding="8dp" android:background="@drawable/bg_icon_btn" android:layout_marginEnd="12dp" android:clickable="true" android:focusable="true"/>
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView android:id="@+id/tvTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Pay Salary" android:fontFamily="@font/satoshi_medium" android:textSize="19sp" android:textStyle="bold" android:textColor="#FFFFFF"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Earnings read-only · edit deductions" android:fontFamily="@font/satoshi_medium" android:textSize="11px" android:textColor="#CFE0FF"/>
+        </LinearLayout>
+    </LinearLayout>
+    <ProgressBar android:id="@+id/progressBar" android:layout_width="match_parent" android:layout_height="3dp" style="@style/Widget.AppCompat.ProgressBar.Horizontal" android:indeterminate="true" android:indeterminateTint="#2563EB" android:visibility="gone"/>
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:scrollbars="none">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingBottom="14dp">
+            <!-- employee header card -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/bg_card" android:padding="14dp" android:layout_margin="13dp" android:layout_marginBottom="0dp">
+                <TextView android:id="@+id/tvAvatar" android:layout_width="46dp" android:layout_height="46dp" android:gravity="center" android:textSize="16sp" android:textStyle="bold" android:fontFamily="@font/satoshi_medium" android:textColor="#2563EB" android:background="@drawable/bg_avatar" android:layout_marginEnd="11dp"/>
+                <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+                    <TextView android:id="@+id/tvEmpName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="15sp" android:textStyle="bold" android:textColor="#0F172A"/>
+                    <TextView android:id="@+id/tvEmpCode" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="11px" android:textColor="#94A3B8" android:layout_marginTop="1dp"/>
+                    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="6dp">
+                        <TextView android:id="@+id/tvCalc" style="@style/PayBadge" android:background="@drawable/bg_tag_blue" android:textColor="#1D4ED8"/>
+                        <TextView android:id="@+id/tvType" style="@style/PayBadge" android:background="@drawable/bg_tag_green" android:textColor="#15803D" android:layout_marginStart="5dp"/>
+                        <TextView android:id="@+id/tvPaidType" style="@style/PayBadge" android:background="@drawable/bg_tag_violet" android:textColor="#7C3AED" android:layout_marginStart="5dp"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ✅ SINGLE payslip card: earnings + deductions + net -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/bg_card" android:padding="16dp" android:layout_margin="13dp">
+
+                <!-- EARNINGS -->
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="EARNINGS" android:fontFamily="@font/satoshi_medium" android:textSize="10.5sp" android:textStyle="bold" android:textColor="#94A3B8" android:letterSpacing="0.05" android:layout_marginBottom="2dp"/>
+                <LinearLayout android:id="@+id/layoutEarnings" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingTop="9dp" android:background="@drawable/bg_dash_divider" android:layout_marginTop="2dp">
+                    <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Gross earnings" android:fontFamily="@font/satoshi_medium" android:textSize="12.5sp" android:textStyle="bold" android:textColor="#475569"/>
+                    <TextView android:id="@+id/tvAfterAuto" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="14sp" android:textStyle="bold" android:textColor="#16A34A"/>
+                </LinearLayout>
+
+                <!-- DEDUCTIONS -->
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="DEDUCTIONS" android:fontFamily="@font/satoshi_medium" android:textSize="10.5sp" android:textStyle="bold" android:textColor="#94A3B8" android:letterSpacing="0.05" android:layout_marginTop="12dp" android:layout_marginBottom="2dp"/>
+                <!-- auto deductions (LOP) render into earnings list as negative lines; advance checkbox here -->
+                <LinearLayout android:id="@+id/layoutOptional" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+                <!-- manual deductions -->
+                <LinearLayout android:id="@+id/layoutManual" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+                <TextView android:id="@+id/btnAddDed" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="＋ Add manual deduction (PF / Fine / Damage)" android:gravity="center" android:fontFamily="@font/satoshi_medium" android:textSize="11.5sp" android:textStyle="bold" android:textColor="#B45309" android:background="@drawable/bg_add_amber" android:padding="10dp" android:layout_marginTop="9dp" android:clickable="true" android:focusable="true"/>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingTop="9dp" android:background="@drawable/bg_dash_divider" android:layout_marginTop="9dp">
+                    <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Total deductions" android:fontFamily="@font/satoshi_medium" android:textSize="12.5sp" android:textStyle="bold" android:textColor="#475569"/>
+                    <TextView android:id="@+id/tvManualTotal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="− ₹0" android:fontFamily="@font/satoshi_medium" android:textSize="14sp" android:textStyle="bold" android:textColor="#DC2626"/>
+                </LinearLayout>
+
+                <!-- NET inside the card -->
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/bg_net" android:padding="14dp" android:layout_marginTop="13dp">
+                    <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="NET PAY" android:fontFamily="@font/satoshi_medium" android:textSize="12sp" android:textStyle="bold" android:textColor="#CBD5E1"/>
+                    <TextView android:id="@+id/tvNet" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="₹0" android:fontFamily="@font/satoshi_medium" android:textSize="22sp" android:textStyle="bold" android:textColor="#FFFFFF"/>
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="13dp" android:background="#FFFFFF">
+        <TextView android:id="@+id/btnPay" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Pay ✓" android:gravity="center" android:fontFamily="@font/satoshi_medium" android:textSize="15sp" android:textStyle="bold" android:textColor="#FFFFFF" android:background="@drawable/bg_pay_green" android:padding="16dp" android:clickable="true" android:focusable="true"/>
+    </LinearLayout>
+</LinearLayout>

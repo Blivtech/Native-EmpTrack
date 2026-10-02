@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical"
+    android:background="@drawable/bg_cycle" android:padding="15dp" android:layout_marginBottom="11dp" android:clickable="true" android:focusable="true">
+    <FrameLayout android:id="@+id/radio" android:layout_width="22dp" android:layout_height="22dp" android:background="@drawable/bg_radio_off" android:layout_marginEnd="12dp">
+        <View android:id="@+id/radioDot" android:layout_width="10dp" android:layout_height="10dp" android:layout_gravity="center" android:background="@drawable/bg_radio_dot" android:visibility="gone"/>
+    </FrameLayout>
+    <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+            <TextView android:id="@+id/tvName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="15.5sp" android:textStyle="bold" android:textColor="#0F172A"/>
+            <TextView android:id="@+id/tvSave" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="9.5sp" android:textStyle="bold" android:textColor="#16A34A" android:background="@drawable/bg_save" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="2dp" android:paddingBottom="2dp" android:layout_marginStart="7dp" android:visibility="gone"/>
+        </LinearLayout>
+        <TextView android:id="@+id/tvSub" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="11.5sp" android:textColor="#94A3B8" android:layout_marginTop="2dp"/>
+    </LinearLayout>
+    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="end">
+        <TextView android:id="@+id/tvAmt" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="17sp" android:textStyle="bold" android:textColor="#0F172A"/>
+        <TextView android:id="@+id/tvGst" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="10sp" android:textColor="#94A3B8" android:layout_marginTop="1dp"/>
+    </LinearLayout>
+</LinearLayout>

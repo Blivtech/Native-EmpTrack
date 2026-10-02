@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+    android:background="@drawable/bg_card" android:layout_marginStart="14dp" android:layout_marginEnd="14dp" android:layout_marginTop="12dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/bg_prod_head" android:padding="13dp">
+        <TextView android:layout_width="38dp" android:layout_height="38dp" android:gravity="center" android:text="▣" android:textColor="#2563EB" android:textSize="18sp" android:background="@drawable/bg_avatar" android:layout_marginEnd="11dp"/>
+        <TextView android:id="@+id/tvProductName" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="14.5sp" android:textStyle="bold" android:textColor="#0F172A"/>
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="end">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SUBTOTAL" android:fontFamily="@font/satoshi_medium" android:textSize="9sp" android:textStyle="bold" android:textColor="#94A3B8"/>
+            <TextView android:id="@+id/tvSubtotal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="15sp" android:textStyle="bold" android:textColor="#16A34A"/>
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/layoutRows" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+    <TextView android:id="@+id/btnAddProcess" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="＋ Add process to this product" android:gravity="start|center_vertical"
+        android:fontFamily="@font/satoshi_medium" android:textSize="12.5sp" android:textStyle="bold" android:textColor="#2563EB" android:background="@drawable/bg_addproc" android:padding="12dp" android:clickable="true" android:focusable="true"/>
+</LinearLayout>

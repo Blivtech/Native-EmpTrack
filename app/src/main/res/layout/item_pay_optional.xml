@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+    android:paddingTop="10dp" android:paddingBottom="10dp" android:background="@drawable/bg_row_line">
+    <LinearLayout android:id="@+id/rowHead" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:clickable="true" android:focusable="true">
+        <View android:id="@+id/cbx" android:layout_width="22dp" android:layout_height="22dp" android:background="@drawable/bg_checkbox" android:layout_marginEnd="11dp"/>
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView android:id="@+id/tvLbl" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="13.5sp" android:textStyle="bold" android:textColor="#334155"/>
+            <TextView android:id="@+id/tvSub" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="10px" android:textColor="#94A3B8" android:layout_marginTop="1dp"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="end">
+            <TextView android:id="@+id/tvAmt" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="14sp" android:textStyle="bold"/>
+            <TextView android:id="@+id/tvCarry" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="will carry" android:fontFamily="@font/satoshi_medium" android:textSize="8sp" android:textStyle="bold" android:textColor="#B45309" android:background="@drawable/bg_pend_tag" android:paddingStart="7dp" android:paddingEnd="7dp" android:paddingTop="2dp" android:paddingBottom="2dp" android:layout_marginTop="3dp" android:visibility="gone"/>
+        </LinearLayout>
+    </LinearLayout>
+    <!-- advance partial input (visible only for partial items when ticked) -->
+    <LinearLayout android:id="@+id/layoutAdvInput" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/bg_field" android:padding="9dp" android:paddingStart="11dp" android:paddingEnd="11dp" android:layout_marginStart="33dp" android:layout_marginTop="8dp" android:visibility="gone">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="₹" android:textColor="#DC2626" android:textStyle="bold" android:layout_marginEnd="6dp"/>
+        <EditText android:id="@+id/etAdv" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:background="@null" android:inputType="numberDecimal" android:fontFamily="@font/satoshi_medium" android:textSize="14sp" android:textStyle="bold" android:textColor="#0F172A"/>
+        <TextView android:id="@+id/tvMax" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="9sp" android:textStyle="bold" android:textColor="#94A3B8" android:layout_marginEnd="8dp"/>
+        <TextView android:id="@+id/tvFull" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Full" android:fontFamily="@font/satoshi_medium" android:textSize="9.5sp" android:textStyle="bold" android:textColor="#DC2626" android:background="@drawable/bg_del" android:paddingStart="9dp" android:paddingEnd="9dp" android:paddingTop="5dp" android:paddingBottom="5dp" android:clickable="true" android:focusable="true"/>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="#EEF2F8">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"
+        android:gravity="center_vertical" android:background="@drawable/bg_header" android:paddingTop="42dp" android:paddingBottom="16dp" android:paddingStart="16dp" android:paddingEnd="16dp">
+        <ImageView android:id="@+id/ivBack" android:layout_width="36dp" android:layout_height="36dp" android:src="@drawable/ic_arrow_back" android:tint="#FFFFFF" android:padding="8dp" android:background="@drawable/bg_icon_btn" android:layout_marginEnd="12dp" android:clickable="true" android:focusable="true"/>
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView android:id="@+id/tvTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="New Product" android:fontFamily="@font/satoshi_medium" android:textSize="20sp" android:textStyle="bold" android:textColor="#FFFFFF"/>
+            <TextView android:id="@+id/tvCode" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="12sp" android:textColor="#CFE0FF"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:scrollbars="none">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="14dp">
+            <TextView style="@style/PLabel" android:text="PRODUCT NAME"/>
+            <EditText android:id="@+id/etName" style="@style/PInput" android:hint="e.g. Round Neck T-Shirt" android:inputType="textCapWords"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="14dp">
+                <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginEnd="10dp">
+                    <TextView style="@style/PLabel" android:text="CATEGORY"/>
+                    <EditText android:id="@+id/etCategory" style="@style/PInput" android:hint="e.g. Apparel" android:inputType="textCapWords"/>
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+                    <TextView style="@style/PLabel" android:text="TYPE"/>
+                    <EditText android:id="@+id/etType" style="@style/PInput" android:hint="e.g. Stitching" android:inputType="textCapWords"/>
+                </LinearLayout>
+            </LinearLayout>
+            <TextView style="@style/PLabel" android:text="DESCRIPTION" android:layout_marginTop="14dp"/>
+            <EditText android:id="@+id/etDescription" style="@style/PInput" android:hint="Optional notes…" android:minHeight="70dp" android:gravity="top|start" android:inputType="textMultiLine|textCapSentences"/>
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="18dp" android:layout_marginBottom="10dp">
+                <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Processes" android:fontFamily="@font/satoshi_medium" android:textSize="15sp" android:textStyle="bold" android:textColor="#0F172A"/>
+                <TextView android:id="@+id/btnAddProcess" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="＋ Add process" android:fontFamily="@font/satoshi_medium" android:textSize="12.5sp" android:textStyle="bold" android:textColor="#2563EB" android:background="@drawable/bg_addp" android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="7dp" android:paddingBottom="7dp" android:clickable="true" android:focusable="true"/>
+            </LinearLayout>
+            <LinearLayout android:id="@+id/layoutProcesses" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+        </LinearLayout>
+    </ScrollView>
+
+    <TextView android:id="@+id/btnSave" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Save Product" android:gravity="center"
+        android:fontFamily="@font/satoshi_medium" android:textSize="15sp" android:textStyle="bold" android:textColor="#FFFFFF" android:background="@drawable/bg_btn_blue" android:padding="16dp" android:layout_margin="14dp" android:clickable="true" android:focusable="true"/>
+</LinearLayout>

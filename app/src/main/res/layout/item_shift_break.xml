@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_row_line"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingTop="10dp"
+    android:paddingBottom="10dp">
+
+    <TextView
+        android:id="@+id/tvShiftIcon"
+        android:layout_width="34dp"
+        android:layout_height="34dp"
+        android:layout_marginEnd="10dp"
+        android:background="@drawable/bg_shift_day"
+        android:gravity="center"
+        android:textSize="15sp" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvShiftName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/satoshi_medium"
+            android:textColor="#0F172A"
+            android:textSize="13.5sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvShiftTime"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="1dp"
+            android:fontFamily="@font/satoshi_medium"
+            android:textColor="#94A3B8"
+            android:textSize="10.5sp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/ccP"
+        style="@style/OdCC"
+        android:background="@drawable/bg_cc_green"
+        android:textColor="#16A34A" />
+
+    <TextView
+        android:id="@+id/ccL"
+        style="@style/OdCC"
+        android:background="@drawable/bg_cc_red"
+        android:textColor="#DC2626" />
+
+    <TextView
+        android:id="@+id/ccH"
+        style="@style/OdCC"
+        android:background="@drawable/bg_cc_violet"
+        android:textColor="#7C3AED" />
+
+    <TextView
+        android:id="@+id/ccT"
+        style="@style/OdCC"
+        android:background="@drawable/bg_cc_blue"
+        android:textColor="#2563EB" />
+</LinearLayout>

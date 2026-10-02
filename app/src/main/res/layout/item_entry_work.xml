@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical"
+    android:padding="12dp" android:background="@drawable/bg_row_line">
+    <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+        <TextView android:id="@+id/tvProcess" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="13.5sp" android:textStyle="bold" android:textColor="#0F172A"/>
+        <TextView android:id="@+id/tvCalc" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="11sp" android:textColor="#94A3B8" android:layout_marginTop="1dp"/>
+    </LinearLayout>
+    <TextView android:id="@+id/tvAmount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="14sp" android:textStyle="bold" android:textColor="#16A34A" android:layout_marginEnd="6dp"/>
+    <ImageView android:id="@+id/ivEdit" android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/ic_edit" android:tint="#2563EB" android:padding="7dp" android:background="@drawable/bg_act_edit" android:layout_marginEnd="5dp" android:clickable="true" android:focusable="true"/>
+    <ImageView android:id="@+id/ivDelete" android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/ic_delete" android:tint="#DC2626" android:padding="7dp" android:background="@drawable/bg_act_delete" android:clickable="true" android:focusable="true"/>
+</LinearLayout>

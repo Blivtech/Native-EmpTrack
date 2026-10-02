@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/bg_card" android:padding="13dp" android:layout_marginBottom="11dp">
+    <View android:layout_width="6dp" android:layout_height="36dp" android:background="@drawable/bg_proc_accent" android:layout_marginEnd="12dp"/>
+    <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+        <TextView android:id="@+id/tvProcessName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="14.5sp" android:textStyle="bold" android:textColor="#0F172A"/>
+        <TextView android:id="@+id/tvProcessRate" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="12sp" android:textColor="#94A3B8" android:layout_marginTop="1dp"/>
+    </LinearLayout>
+    <ImageView android:id="@+id/ivEditProcess" android:layout_width="32dp" android:layout_height="32dp" android:src="@drawable/ic_edit" android:tint="#2563EB" android:padding="7dp" android:background="@drawable/bg_act_edit" android:layout_marginEnd="6dp" android:clickable="true" android:focusable="true"/>
+    <ImageView android:id="@+id/ivDeleteProcess" android:layout_width="32dp" android:layout_height="32dp" android:src="@drawable/ic_delete" android:tint="#DC2626" android:padding="7dp" android:background="@drawable/bg_act_delete" android:clickable="true" android:focusable="true"/>
+</LinearLayout>

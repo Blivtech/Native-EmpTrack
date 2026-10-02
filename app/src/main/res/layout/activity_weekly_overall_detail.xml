@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="#EEF2F8">
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:scrollbars="none">
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingBottom="24dp">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical"
+            android:background="@drawable/bg_head_teal" android:paddingTop="42dp" android:paddingBottom="18dp" android:paddingStart="16dp" android:paddingEnd="16dp">
+            <ImageView android:id="@+id/ivBack" android:layout_width="38dp" android:layout_height="38dp" android:src="@drawable/ic_arrow_back" android:tint="#FFFFFF" android:padding="9dp" android:background="@drawable/bg_icon_btn" android:layout_marginEnd="12dp" android:clickable="true" android:focusable="true"/>
+            <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView android:id="@+id/tvTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="22sp" android:textStyle="bold" android:textColor="#FFFFFF"/>
+                <TextView android:id="@+id/tvSubtitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="12sp" android:textColor="#B6E3D6" android:layout_marginTop="3dp"/>
+            </LinearLayout>
+        </LinearLayout>
+        <ProgressBar android:id="@+id/progressBar" android:layout_width="match_parent" android:layout_height="3dp" style="@style/Widget.AppCompat.ProgressBar.Horizontal" android:indeterminate="true" android:indeterminateTint="#0B7A63" android:visibility="gone"/>
+
+        <!-- employee card -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/bg_card" android:padding="15dp" android:layout_marginStart="14dp" android:layout_marginEnd="14dp" android:layout_marginTop="14dp">
+            <TextView android:id="@+id/tvAvatar" android:layout_width="56dp" android:layout_height="56dp" android:gravity="center" android:fontFamily="@font/satoshi_medium" android:textSize="20sp" android:textStyle="bold" android:textColor="#16A34A" android:background="@drawable/bg_avatar" android:layout_marginEnd="12dp"/>
+            <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView android:id="@+id/tvEmpName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="18sp" android:textStyle="bold" android:textColor="#0F172A"/>
+                <TextView android:id="@+id/tvEmpMeta" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="12sp" android:textColor="#94A3B8" android:layout_marginTop="1dp"/>
+                <LinearLayout android:id="@+id/layoutShiftChips" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp"/>
+            </LinearLayout>
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center" android:background="@drawable/bg_att" android:paddingStart="14dp" android:paddingEnd="14dp" android:paddingTop="10dp" android:paddingBottom="10dp">
+                <TextView android:id="@+id/tvAttendance" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="20sp" android:textStyle="bold" android:textColor="#16A34A"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Attendance" android:fontFamily="@font/satoshi_medium" android:textSize="9sp" android:textStyle="bold" android:textColor="#15803D"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- legend -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/bg_card" android:padding="12dp" android:layout_marginStart="14dp" android:layout_marginEnd="14dp" android:layout_marginTop="12dp">
+            <TextView style="@style/LgP" android:text="P"/><TextView style="@style/Lg" android:background="@drawable/bg_lg_l" android:text="L"/><TextView style="@style/Lg" android:background="@drawable/bg_lg_h" android:text="H"/><TextView style="@style/Lg" android:background="@drawable/bg_lg_w" android:textColor="#64748B" android:text="W"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Present · Leave · Holiday · WeekOff" android:fontFamily="@font/satoshi_medium" android:textSize="11sp" android:textColor="#64748B" android:layout_marginStart="8dp"/>
+        </LinearLayout>
+
+        <!-- dynamic shift × 7-day matrix -->
+        <LinearLayout android:id="@+id/matrix" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/bg_card" android:padding="10dp" android:layout_marginStart="14dp" android:layout_marginEnd="14dp" android:layout_marginTop="12dp"/>
+
+        <!-- combined summary -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:background="@drawable/bg_card" android:padding="15dp" android:paddingStart="6dp" android:paddingEnd="6dp" android:layout_marginStart="14dp" android:layout_marginEnd="14dp" android:layout_marginTop="12dp">
+            <LinearLayout style="@style/Su"><TextView android:id="@+id/tvPresent" style="@style/SuN" android:textColor="#16A34A" android:text="0"/><TextView style="@style/SuL" android:textColor="#16A34A" android:text="Present"/></LinearLayout>
+            <LinearLayout style="@style/Su"><TextView android:id="@+id/tvLeave" style="@style/SuN" android:textColor="#DC2626" android:text="0"/><TextView style="@style/SuL" android:textColor="#DC2626" android:text="Leave"/></LinearLayout>
+            <LinearLayout style="@style/Su"><TextView android:id="@+id/tvHoliday" style="@style/SuN" android:textColor="#7C3AED" android:text="0"/><TextView style="@style/SuL" android:textColor="#7C3AED" android:text="Holiday"/></LinearLayout>
+            <LinearLayout style="@style/Su"><TextView android:id="@+id/tvWeekOff" style="@style/SuN" android:textColor="#334155" android:text="0"/><TextView style="@style/SuL" android:textColor="#64748B" android:text="Week Off"/></LinearLayout>
+        </LinearLayout>
+
+        <!-- progress by slots -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/bg_card" android:padding="15dp" android:layout_marginStart="14dp" android:layout_marginEnd="14dp" android:layout_marginTop="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginBottom="7dp">
+                <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Present" android:fontFamily="@font/satoshi_medium" android:textSize="13.5sp" android:textStyle="bold" android:textColor="#16A34A"/>
+                <TextView android:id="@+id/tvPresentSlots" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="12.5sp" android:textStyle="bold" android:textColor="#64748B"/>
+            </LinearLayout>
+            <FrameLayout android:id="@+id/trackPresent" android:layout_width="match_parent" android:layout_height="8dp" android:background="@drawable/bg_track"><View android:id="@+id/fillPresent" android:layout_width="0dp" android:layout_height="match_parent" android:background="@drawable/bg_fill_g"/></FrameLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="12dp" android:layout_marginBottom="7dp">
+                <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Leave" android:fontFamily="@font/satoshi_medium" android:textSize="13.5sp" android:textStyle="bold" android:textColor="#DC2626"/>
+                <TextView android:id="@+id/tvLeaveSlots" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="12.5sp" android:textStyle="bold" android:textColor="#64748B"/>
+            </LinearLayout>
+            <FrameLayout android:id="@+id/trackLeave" android:layout_width="match_parent" android:layout_height="8dp" android:background="@drawable/bg_track"><View android:id="@+id/fillLeave" android:layout_width="0dp" android:layout_height="match_parent" android:background="@drawable/bg_fill_r"/></FrameLayout>
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/banner" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/bg_banner" android:padding="14dp" android:layout_marginStart="14dp" android:layout_marginEnd="14dp" android:layout_marginTop="12dp" android:visibility="gone">
+            <TextView android:layout_width="34dp" android:layout_height="34dp" android:gravity="center" android:text="✓" android:textColor="#FFFFFF" android:textStyle="bold" android:background="@drawable/bg_sec_green" android:layout_marginEnd="10dp"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="No absences this week 🎉" android:fontFamily="@font/satoshi_medium" android:textSize="13.5sp" android:textStyle="bold" android:textColor="#065F46"/>
+        </LinearLayout>
+      </LinearLayout>
+    </ScrollView>
+</LinearLayout>

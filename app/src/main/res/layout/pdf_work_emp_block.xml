@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginBottom="18dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/bg_emp_head" android:padding="13dp">
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView android:id="@+id/tvEmpName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="15sp" android:textStyle="bold" android:textColor="#0F172A"/>
+            <TextView android:id="@+id/tvEmpMeta" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="11.5sp" android:textColor="#94A3B8" android:layout_marginTop="1dp"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="end">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="RANGE TOTAL" android:fontFamily="@font/satoshi_medium" android:textSize="9sp" android:textStyle="bold" android:textColor="#94A3B8"/>
+            <TextView android:id="@+id/tvEmpTotal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="16sp" android:textStyle="bold" android:textColor="#16A34A"/>
+        </LinearLayout>
+    </LinearLayout>
+    <!-- column header -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:background="#334155" android:paddingTop="8dp" android:paddingBottom="8dp" android:paddingStart="11dp" android:paddingEnd="11dp" android:layout_marginTop="8dp">
+        <TextView android:layout_width="0dp" android:layout_weight="1.4" android:layout_height="wrap_content" android:text="Date" style="@style/PdfHead"/>
+        <TextView android:layout_width="0dp" android:layout_weight="3" android:layout_height="wrap_content" android:text="Product · Process" style="@style/PdfHead"/>
+        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Qty" style="@style/PdfHead" android:gravity="end"/>
+        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Rate" style="@style/PdfHead" android:gravity="end"/>
+        <TextView android:layout_width="0dp" android:layout_weight="1.3" android:layout_height="wrap_content" android:text="Amount" style="@style/PdfHead" android:gravity="end"/>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/layoutRows" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+</LinearLayout>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/bg_card" android:padding="13dp" android:layout_marginBottom="10dp" android:clickable="true" android:focusable="true">
+    <FrameLayout android:layout_width="46dp" android:layout_height="46dp" android:layout_marginEnd="11dp">
+        <TextView android:id="@+id/tvInitials" android:layout_width="46dp" android:layout_height="46dp" android:gravity="center" android:textSize="16sp" android:textStyle="bold" android:fontFamily="@font/satoshi_medium" android:textColor="#2563EB" android:background="@drawable/bg_avatar"/>
+        <ImageView android:id="@+id/ivTick" android:layout_width="20dp" android:layout_height="20dp" android:layout_gravity="bottom|end" android:src="@drawable/ic_tick_badge" android:visibility="gone"/>
+    </FrameLayout>
+    <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+        <TextView android:id="@+id/tvName" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="15sp" android:textStyle="bold" android:textColor="#0F172A"/>
+        <TextView android:id="@+id/tvMeta" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="11.5sp" android:textColor="#94A3B8" android:layout_marginTop="1dp"/>
+    </LinearLayout>
+    <TextView android:id="@+id/tvAmount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="15sp" android:textStyle="bold" android:textColor="#16A34A" android:visibility="gone"/>
+    <TextView android:id="@+id/tvEnter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="＋ Enter" android:fontFamily="@font/satoshi_medium" android:textSize="11sp" android:textStyle="bold" android:textColor="#2563EB" android:background="@drawable/bg_enter" android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="7dp" android:paddingBottom="7dp"/>
+</LinearLayout>

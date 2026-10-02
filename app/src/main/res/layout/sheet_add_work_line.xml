@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/bg_sheet">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:padding="17dp" android:paddingBottom="12dp">
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView android:id="@+id/tvSheetTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Add work line" android:fontFamily="@font/satoshi_medium" android:textSize="18sp" android:textStyle="bold" android:textColor="#0F172A"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Product → process → qty" android:fontFamily="@font/satoshi_medium" android:textSize="12sp" android:textColor="#94A3B8" android:layout_marginTop="2dp"/>
+        </LinearLayout>
+        <ImageView android:id="@+id/ivClose" android:layout_width="34dp" android:layout_height="34dp" android:src="@drawable/ic_close" android:tint="#64748B" android:padding="9dp" android:background="@drawable/bg_soft_circle" android:clickable="true" android:focusable="true"/>
+    </LinearLayout>
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#F1F5F9"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="17dp">
+        <TextView style="@style/WeFl" android:text="PRODUCT"/>
+        <TextView android:id="@+id/tvProduct" style="@style/WeDrop" android:text="Select product"/>
+        <TextView style="@style/WeFl" android:text="PROCESS"/>
+        <TextView android:id="@+id/tvProcess" style="@style/WeDrop" android:text="Select process"/>
+        <TextView style="@style/WeFl" android:text="QUANTITY"/>
+        <EditText android:id="@+id/etQty" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_field" android:padding="14dp" android:hint="0" android:textColorHint="#CBD5E1" android:inputType="numberDecimal" android:fontFamily="@font/satoshi_medium" android:textSize="15sp" android:textStyle="bold" android:textColor="#0F172A"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/bg_amount" android:padding="14dp" android:layout_marginTop="14dp">
+            <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Amount" android:fontFamily="@font/satoshi_medium" android:textSize="12.5sp" android:textStyle="bold" android:textColor="#15803D"/>
+            <TextView android:id="@+id/tvAmount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="₹0" android:fontFamily="@font/satoshi_medium" android:textSize="19sp" android:textStyle="bold" android:textColor="#16A34A"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="16dp" android:paddingBottom="6dp">
+            <TextView android:id="@+id/btnCancel" android:layout_width="0dp" android:layout_weight="1" android:layout_height="52dp" android:gravity="center" android:text="Cancel" android:fontFamily="@font/satoshi_medium" android:textStyle="bold" android:textSize="14sp" android:textColor="#475569" android:background="@drawable/bg_btn_outline" android:layout_marginEnd="10dp" android:clickable="true" android:focusable="true"/>
+            <TextView android:id="@+id/btnAdd" android:layout_width="0dp" android:layout_weight="1.4" android:layout_height="52dp" android:gravity="center" android:text="Add line" android:fontFamily="@font/satoshi_medium" android:textStyle="bold" android:textSize="14sp" android:textColor="#FFFFFF" android:background="@drawable/bg_btn_blue" android:clickable="true" android:focusable="true"/>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

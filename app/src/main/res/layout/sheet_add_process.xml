@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:background="@drawable/bg_sheet">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:padding="18dp" android:paddingBottom="12dp">
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView android:id="@+id/tvSheetTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Add process" android:fontFamily="@font/satoshi_medium" android:textSize="18sp" android:textStyle="bold" android:textColor="#0F172A"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Name, rate and unit" android:fontFamily="@font/satoshi_medium" android:textSize="12.5sp" android:textColor="#94A3B8" android:layout_marginTop="2dp"/>
+        </LinearLayout>
+        <ImageView android:id="@+id/ivClose" android:layout_width="36dp" android:layout_height="36dp" android:src="@drawable/ic_close" android:tint="#64748B" android:padding="10dp" android:background="@drawable/bg_soft_circle" android:clickable="true" android:focusable="true"/>
+    </LinearLayout>
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#F1F5F9"/>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+        <TextView style="@style/PLabel" android:text="PROCESS NAME"/>
+        <EditText android:id="@+id/etProcessName" style="@style/PInput" android:hint="e.g. Stitching" android:inputType="textCapWords"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="14dp">
+            <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginEnd="10dp">
+                <TextView style="@style/PLabel" android:text="RATE"/>
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/bg_field" android:paddingStart="14dp" android:paddingEnd="14dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="₹" android:fontFamily="@font/satoshi_medium" android:textSize="15sp" android:textStyle="bold" android:textColor="#94A3B8" android:layout_marginEnd="6dp"/>
+                    <EditText android:id="@+id/etRate" android:layout_width="match_parent" android:layout_height="52dp" android:background="@null" android:hint="0.00" android:textColorHint="#CBD5E1" android:fontFamily="@font/satoshi_medium" android:textSize="15sp" android:textStyle="bold" android:textColor="#0F172A" android:inputType="numberDecimal"/>
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView style="@style/PLabel" android:text="UNIT / PIECE"/>
+                <EditText android:id="@+id/etUnit" style="@style/PInput" android:hint="e.g. per piece" android:inputType="text"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="18dp" android:paddingBottom="6dp">
+            <TextView android:id="@+id/btnCancel" android:layout_width="0dp" android:layout_weight="1" android:layout_height="52dp" android:gravity="center" android:text="Cancel" android:fontFamily="@font/satoshi_medium" android:textStyle="bold" android:textSize="14.5sp" android:textColor="#475569" android:background="@drawable/bg_btn_outline" android:layout_marginEnd="10dp" android:clickable="true" android:focusable="true"/>
+            <TextView android:id="@+id/btnAddProcess" android:layout_width="0dp" android:layout_weight="1.4" android:layout_height="52dp" android:gravity="center" android:text="Add process" android:fontFamily="@font/satoshi_medium" android:textStyle="bold" android:textSize="14.5sp" android:textColor="#FFFFFF" android:background="@drawable/bg_btn_blue" android:clickable="true" android:focusable="true"/>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

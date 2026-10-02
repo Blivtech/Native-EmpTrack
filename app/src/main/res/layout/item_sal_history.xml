@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+    android:background="@drawable/bg_card" android:layout_marginBottom="10dp">
+    <LinearLayout android:id="@+id/rowHead" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:padding="13dp" android:clickable="true" android:focusable="true">
+        <LinearLayout android:id="@+id/hi" android:layout_width="44dp" android:layout_height="44dp" android:orientation="vertical" android:gravity="center" android:background="@drawable/bg_hist_ic" android:layout_marginEnd="11dp">
+            <TextView android:id="@+id/tvMon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="14sp" android:textStyle="bold" android:textColor="#2563EB"/>
+            <TextView android:id="@+id/tvYr" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="7.5sp" android:textStyle="bold" android:textColor="#2563EB"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+            <TextView android:id="@+id/tvPeriod" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="13.5sp" android:textStyle="bold" android:textColor="#0F172A"/>
+            <TextView android:id="@+id/tvMeta" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="10px" android:textColor="#94A3B8" android:layout_marginTop="2dp"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="end">
+            <TextView android:id="@+id/tvNet" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="15sp" android:textStyle="bold" android:textColor="#16A34A"/>
+            <TextView android:id="@+id/tvStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="8sp" android:textStyle="bold" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="2dp" android:paddingBottom="2dp" android:layout_marginTop="3dp"/>
+        </LinearLayout>
+        <TextView android:id="@+id/chev" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="▾" android:textColor="#94A3B8" android:textSize="11sp" android:layout_marginStart="4dp"/>
+    </LinearLayout>
+    <!-- expandable detail -->
+    <LinearLayout android:id="@+id/detail" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="13dp" android:background="@drawable/bg_hist_detail" android:visibility="gone">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingTop="6dp" android:paddingBottom="6dp">
+            <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Earned" android:fontFamily="@font/satoshi_medium" android:textSize="12.5sp" android:textColor="#64748B" android:textStyle="bold"/>
+            <TextView android:id="@+id/dEarned" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="12.5sp" android:textStyle="bold" android:textColor="#16A34A"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingTop="6dp" android:paddingBottom="6dp">
+            <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Deduction" android:fontFamily="@font/satoshi_medium" android:textSize="12.5sp" android:textColor="#64748B" android:textStyle="bold"/>
+            <TextView android:id="@+id/dDed" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="12.5sp" android:textStyle="bold" android:textColor="#DC2626"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingTop="6dp" android:paddingBottom="6dp">
+            <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Paid" android:fontFamily="@font/satoshi_medium" android:textSize="12.5sp" android:textColor="#64748B" android:textStyle="bold"/>
+            <TextView android:id="@+id/dPaid" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="12.5sp" android:textStyle="bold" android:textColor="#16A34A"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingTop="9dp" android:background="@drawable/bg_top_divider2" android:layout_marginTop="5dp">
+            <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Pending (carried)" android:fontFamily="@font/satoshi_medium" android:textSize="12.5sp" android:textColor="#0F172A" android:textStyle="bold"/>
+            <TextView android:id="@+id/dPending" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="15sp" android:textStyle="bold" android:textColor="#B45309"/>
+        </LinearLayout>
+        <TextView android:id="@+id/btnSlip" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="📄 View paid slip" android:gravity="center" android:fontFamily="@font/satoshi_medium" android:textSize="11.5sp" android:textStyle="bold" android:textColor="#2563EB" android:background="@drawable/bg_slip_btn" android:padding="10dp" android:layout_marginTop="11dp" android:clickable="true" android:focusable="true"/>
+    </LinearLayout>
+</LinearLayout>
