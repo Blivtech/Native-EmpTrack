@@ -125,7 +125,6 @@ class AdvanceReportActivity : BaseActivity() {
             row.findViewById<TextView>(R.id.tvEmpName).text   = entry.empName
             row.findViewById<TextView>(R.id.tvEmpMeta).text   = "${entry.empCode} · ${entry.deptName}"
             row.findViewById<TextView>(R.id.tvDate).text      = formatDate(entry.requestDate)
-            row.findViewById<TextView>(R.id.tvAmount).text    = "₹${"%,.0f".format(entry.amount)}"
         //    row.findViewById<TextView>(R.id.tvRepayMonth).text = "Repay: ${entry.repayMonth}"
 
             val remarksLayout = row.findViewById<View>(R.id.layoutRemarks)
@@ -138,6 +137,36 @@ class AdvanceReportActivity : BaseActivity() {
 
             row.findViewById<View>(R.id.ivEdit).setOnClickListener   { showEditDialog(entry) }
             row.findViewById<View>(R.id.ivDelete).setOnClickListener { showDeleteConfirm(entry) }
+
+            val ivEdit = row.findViewById<View>(R.id.ivEdit)
+            val ivDelete = row.findViewById<View>(R.id.ivDelete)
+
+            ivEdit.setOnClickListener {
+                showEditDialog(entry)
+            }
+
+            ivDelete.setOnClickListener {
+                showDeleteConfirm(entry)
+            }
+            var text = ""
+
+            if (entry.recovered == 0.0) {
+                ivEdit.visibility = View.VISIBLE
+                ivDelete.visibility = View.VISIBLE
+            } else {
+                text = if (entry.recovered == entry.amount) {
+                    "Recovered"
+                } else {
+                    "Partially Recovered"
+                }
+
+                ivEdit.visibility = View.GONE
+                ivDelete.visibility = View.GONE
+            }
+
+            row.findViewById<TextView>(R.id.tvAmount).text =
+                "₹${"%,.0f".format(entry.amount)} $text"
+
 
             binding.layoutEntries.addView(row)
         }

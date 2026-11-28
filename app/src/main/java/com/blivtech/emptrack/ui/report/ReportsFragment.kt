@@ -117,6 +117,14 @@ class ReportsFragment : Fragment() {
                 iconRes = R.drawable.ic_rep_bonus,
                 iconBgColor = "#FFE4E6", iconTintColor = "#E11D48",
                 destination = BonusReportActivity::class.java
+            ),
+                    ReportItem(
+                id = "WORK ENTRY", name = "Work Entry Report",
+                subtitle = "Entry summary",
+                category = "PAY", tag = "",
+                iconRes = R.drawable.ic_rep_weekly,
+                        iconBgColor =  "#EEF0FF","#16A34A",
+                destination = WorkReportActivity::class.java
             )
         )
         reportAdapter.submitList(reports)

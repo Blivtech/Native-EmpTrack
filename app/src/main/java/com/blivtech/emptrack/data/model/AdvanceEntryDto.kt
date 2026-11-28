@@ -17,6 +17,7 @@ data class AdvanceEntryDto(
     val deptName: String,
     val requestDate: String,
     val amount: Double,
+    val recovered: Double,
     val repayMonth: String,
     val remarks: String,
     val status: Int
@@ -51,6 +52,7 @@ data class BonusEntryDto(
     val bonusDate: String,
     val bonusType: String,
     val amount: Double,
+    val settled: Int,
     val remarks: String,
     val status: Int
 )
@@ -86,6 +88,7 @@ data class OvertimeEntryDto(
     val ratePerHour: Double,
     val otAmount: Double,
     val remarks: String,
+    val settled: Int,
     val status: Int
 )
 

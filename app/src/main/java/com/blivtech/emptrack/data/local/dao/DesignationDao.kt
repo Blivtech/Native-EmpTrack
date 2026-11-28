@@ -12,6 +12,6 @@ interface DesignationDao {
     @Query("SELECT * FROM tbl_designations WHERE btCode = :btCode AND status = 1")
     fun getDesignationsByBtCode(btCode: String): Flow<List<DesignationEntity>>
 
-    @Query("DELETE FROM tbl_designations WHERE btCode = :btCode")
-    suspend fun deleteByBtCode(btCode: String)
+    @Query("DELETE FROM tbl_designations")
+    suspend fun deleteAll()
 }

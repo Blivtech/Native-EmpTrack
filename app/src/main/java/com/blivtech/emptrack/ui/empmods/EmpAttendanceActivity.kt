@@ -18,7 +18,8 @@ import javax.inject.Inject
 class EmpAttendanceActivity : RangeBaseActivity() {
     private lateinit var binding: ActivityEmpAttendanceBinding
     private val vm: EmpAttendanceViewModel by viewModels()
-    @Inject lateinit var preferenceManager: PreferenceManager
+    @Inject
+    lateinit var preferenceManager: PreferenceManager
     private val adapter = AttendanceDayAdapter()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -29,15 +30,32 @@ class EmpAttendanceActivity : RangeBaseActivity() {
         binding.headerBar.tvTitle.text = "Attendance";
         binding.rvDays.layoutManager = LinearLayoutManager(this); binding.rvDays.adapter = adapter
         binding.headerBar.ivBack.setOnClickListener { finish() }
-        bindHeader(binding.headerBar.tvEmpName, binding.headerBar.tvEmpMeta, binding.headerBar.tvAvatar, "$empCode")
-        wireRange(binding.headerBar.layoutFrom, binding.headerBar.tvFrom, binding.headerBar.layoutTo, binding.headerBar.tvTo) { reload() }
+        bindHeader(
+            binding.headerBar.tvEmpName,
+            binding.headerBar.tvEmpMeta,
+            binding.headerBar.tvAvatar,
+            "$empCode"
+        )
+        wireRange(
+            binding.headerBar.layoutFrom,
+            binding.headerBar.tvFrom,
+            binding.headerBar.layoutTo,
+            binding.headerBar.tvTo
+        ) { reload() }
 
-        vm.loading.observe(this) { binding.progressBar.visibility = if (it) View.VISIBLE else View.GONE }
-        vm.error.observe(this) { it?.let { m -> Snackbar.make(binding.root, m, Snackbar.LENGTH_LONG).show() } }
+        vm.loading.observe(this) {
+            binding.progressBar.visibility = if (it) View.VISIBLE else View.GONE
+        }
+        vm.error.observe(this) {
+            it?.let { m ->
+                Snackbar.make(binding.root, m, Snackbar.LENGTH_LONG).show()
+            }
+        }
         vm.data.observe(this) { d ->
             d ?: return@observe
-            binding.tvPresent.text = d.present.toString(); binding.tvLeave.text = d.leave.toString()
-            binding.tvHoliday.text = d.holiday.toString(); binding.tvWeekOff.text = d.weekOff.toString()
+            binding.tvPresent.text = formatNumber(d.present); binding.tvLeave.text = formatNumber(d.leave)
+            binding.tvHoliday.text = d.holiday.toString(); binding.tvWeekOff.text =
+            d.weekOff.toString()
             binding.tvPct.text = "${d.attendancePercent}%"
             binding.pctFill.layoutParams = binding.pctFill.layoutParams.apply { }
             binding.pctFill.post {
@@ -54,5 +72,14 @@ class EmpAttendanceActivity : RangeBaseActivity() {
             reload()
         }
     }
+
     private fun reload() = vm.load(empCode, companyCode, btCode, fromDate, toDate)
+
+    private fun formatNumber(value: Double): String {
+        return if (value % 1.0 == 0.0) {
+            value.toInt().toString()
+        } else {
+            value.toString()
+        }
+    }
 }

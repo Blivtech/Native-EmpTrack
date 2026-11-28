@@ -94,7 +94,7 @@ class AddEditEmployeeActivity : BaseActivity() {
         binding.ivBack.setOnClickListener { finish() }
 
         binding.actvDesignation.setOnClickListener { showDesignationBottomSheet() }
-        binding.tilJoining.setEndIconOnClickListener { showDesignationBottomSheet() }
+        binding.tilDesignation.setEndIconOnClickListener { showDesignationBottomSheet() }
 
         binding.etSalary.setOnClickListener {
             SalaryBottomSheet(
@@ -343,9 +343,14 @@ class AddEditEmployeeActivity : BaseActivity() {
 
         val name = binding.etFullName.text.toString().trim()
         val phone = binding.etPhone.text.toString().trim()
+        val joiningDate = binding.etJoiningDate.text.toString().trim()
 
         if (name.isEmpty()) {
             Snackbar.make(binding.root, "Name is required", Snackbar.LENGTH_SHORT).show()
+            isValid = false
+        }
+        if (joiningDate.isEmpty() ) {
+            Snackbar.make(binding.root, "JoiningDate is required", Snackbar.LENGTH_SHORT).show()
             isValid = false
         }
 

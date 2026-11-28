@@ -126,7 +126,7 @@ class AddEntryViewModel @Inject constructor(
         _saveState.value = if (allSuccess)
             Resource.Success("Saved successfully")
         else
-            Resource.Error("Failed to save some records")
+            Resource.Error("Already this date salary is processed")
     }
 
     private suspend fun saveAdvances(btCode: String, companyCode: String) {
@@ -147,7 +147,7 @@ class AddEntryViewModel @Inject constructor(
         _saveState.value = if (allSuccess)
             Resource.Success("Saved successfully")
         else
-            Resource.Error("Failed to save some records")
+            Resource.Error("Already this date salary is processed")
     }
 
     private suspend fun saveBonuses(btCode: String, companyCode: String) {
@@ -168,7 +168,7 @@ class AddEntryViewModel @Inject constructor(
         _saveState.value = if (allSuccess)
             Resource.Success("Saved successfully")
         else
-            Resource.Error("Failed to save some records")
+            Resource.Error("Already this date salary is processed")
     }
 
     fun resetState() { _saveState.value = null }

@@ -89,6 +89,7 @@
                 <EditText
                     android:id="@+id/etDisplayName"
                     style="@style/SignupInput"
+                    android:maxLength="25"
                     android:hint="Display name *"
                     android:inputType="textPersonName" />
             </LinearLayout>
@@ -112,6 +113,8 @@
                     android:id="@+id/etUsername"
                     style="@style/SignupInput"
                     android:hint="Username *"
+                    android:maxLength="25"
+
                     android:inputType="text" />
             </LinearLayout>
 
@@ -132,6 +135,7 @@
                 <EditText
                     android:id="@+id/etPhone"
                     style="@style/SignupInput"
+                    android:maxLength="10"
                     android:hint="Phone number *"
                     android:inputType="phone" />
             </LinearLayout>
@@ -155,6 +159,8 @@
                     android:id="@+id/etWhatsapp"
                     style="@style/SignupInput"
                     android:hint="WhatsApp number"
+                    android:maxLength="10"
+
                     android:inputType="phone" />
             </LinearLayout>
             <!--  Email  -->
@@ -191,6 +197,7 @@
                     android:id="@+id/etAddress"
                     style="@style/SignupInput"
                     android:hint="Address"
+                    android:maxLength="40"
                     android:inputType="textPostalAddress" />
             </LinearLayout>
 
@@ -335,7 +342,7 @@
             android:layout_gravity="center"
             android:layout_marginTop="22dp"
             android:layout_marginBottom="24dp"
-            android:text="EmpTrack v1.0 · © 2026"
+            android:text="@string/app_version"
             android:textColor="#94A3B8"
             android:textSize="11.5sp" />
     </LinearLayout>

@@ -39,7 +39,7 @@ class EmpBonusActivity : RangeBaseActivity() {
             d ?: return@observe
             binding.tvTotal.text = "₹${trim(d.totalAmount)}"; binding.tvTotal.setTextColor(accent)
             binding.tvCount.text = "${d.count} entries"
-            val rows = d.entries.map { EntryListAdapter.Row(it.date, it.remarks, it.amount, typePill = it.bonusType.ifBlank { null }) }
+            val rows = d.entries.map { EntryListAdapter.Row(it.date, it.remarks, it.amount, typePill = it.bonusType.ifBlank { null },it.settled,0.0) }
             adapter.submit(rows); binding.layoutEmpty.visibility = if (rows.isEmpty()) View.VISIBLE else View.GONE
         }
         lifecycleScope.launch {

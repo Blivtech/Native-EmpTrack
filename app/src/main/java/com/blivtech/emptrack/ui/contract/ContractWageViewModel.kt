@@ -6,7 +6,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.asLiveData
 import androidx.lifecycle.viewModelScope
 import com.blivtech.emptrack.data.local.entity.ContractEntryEntity
-import com.blivtech.emptrack.data.local.entity.ContractProductEntity
 import com.blivtech.emptrack.data.local.entity.ShiftEntity
 import com.blivtech.emptrack.data.model.*
 import com.blivtech.emptrack.data.repository.CompanyRepository

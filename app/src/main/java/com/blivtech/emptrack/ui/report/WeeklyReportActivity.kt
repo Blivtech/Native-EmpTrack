@@ -416,4 +416,23 @@ class WeeklyReportActivity : BaseActivity() {
             value.toString()
         }
     }
+    private fun showWeekPicker() {
+        val cal = java.util.Calendar.getInstance()
+        viewModel.weekStart.value?.let { ws ->
+            try {
+                val p = ws.split("-")
+                cal.set(p[0].toInt(), p[1].toInt() - 1, p[2].toInt())
+            } catch (_: Exception) {}
+        }
+        val dp = android.app.DatePickerDialog(
+            this,
+            { _, y, m, d -> viewModel.goToWeek(y, m + 1, d); loadData() },  // m is 0-based
+            cal.get(java.util.Calendar.YEAR),
+            cal.get(java.util.Calendar.MONTH),
+            cal.get(java.util.Calendar.DAY_OF_MONTH)
+        )
+        dp.datePicker.maxDate = System.currentTimeMillis()   // no future weeks
+        dp.show()
+    }
+
 }

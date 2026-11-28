@@ -39,7 +39,7 @@ class EmpOvertimeActivity : RangeBaseActivity() {
             d ?: return@observe
             binding.tvTotal.text = "₹${trim(d.totalAmount)}"; binding.tvTotal.setTextColor(accent)
             binding.tvCount.text = "${trim(d.totalHours)} hrs · ${d.count} entries"
-            val rows = d.entries.map { EntryListAdapter.Row(it.date, "${trim(it.hours)} hrs × ₹${trim(it.rate)}", it.amount) }
+            val rows = d.entries.map { EntryListAdapter.Row(it.date, "${trim(it.hours)} hrs × ₹${trim(it.rate)}", it.amount,null,it.settled,0.0) }
             adapter.submit(rows); binding.layoutEmpty.visibility = if (rows.isEmpty()) View.VISIBLE else View.GONE
         }
         lifecycleScope.launch {

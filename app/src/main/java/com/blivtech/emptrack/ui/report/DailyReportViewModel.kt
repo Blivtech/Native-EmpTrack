@@ -52,17 +52,6 @@ class DailyReportViewModel @Inject constructor(
     private val _summaries = MutableLiveData<List<ShiftAttendanceSummary>>()
     val summaries: LiveData<List<ShiftAttendanceSummary>> = _summaries
 
-    // ─────────────────────────────────
-    // ✅ Overall totals (computed)
-    // ─────────────────────────────────
-    val totalPresent: Int get() =
-        _summaries.value?.sumOf { it.presentCount } ?: 0
-
-    val totalLeave: Int get() =
-        _summaries.value?.sumOf { it.leaveCount } ?: 0
-
-    val totalEmployees: Int get() =
-        _summaries.value?.sumOf { it.totalCount } ?: 0
 
     // ─────────────────────────────────
     // ✅ Date navigation

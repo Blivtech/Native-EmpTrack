@@ -187,7 +187,6 @@ class AttendanceHomeActivity : BaseActivity() {
                     )
                     todayStatusList = resource.data
                     submitShiftCards()
-                    updateStatsBar()
                 }
                 is Resource.Error -> {
                     ShimmerHelper.hide(
@@ -232,25 +231,7 @@ class AttendanceHomeActivity : BaseActivity() {
     // ─────────────────────────────────
     // ✅ Update stats bar
     // ─────────────────────────────────
-    private fun updateStatsBar() {
-        var totalPresent  = 0.0
-        var totalAbsent   = 0
-        var totalOffLeave = 0
 
-        todayStatusList.forEach { status ->
-            totalPresent  += status.presentCount
-            totalAbsent   += status.absentCount
-            totalOffLeave += status.weekoffCount +
-                    status.leaveCount   +
-                    status.holidayCount
-        }
-
-        binding.tvPresent.text  = totalPresent.toInt().toString()
-        binding.tvAbsent.text   = totalAbsent.toString()
-        binding.tvOffLeave.text = totalOffLeave.toString()
-        binding.tvTotalEmp.text =
-            (totalOffLeave + totalPresent.toInt() + totalAbsent).toString()
-    }
 
     // ─────────────────────────────────
     // ✅ Open mark attendance — uses the SELECTED date, not always today

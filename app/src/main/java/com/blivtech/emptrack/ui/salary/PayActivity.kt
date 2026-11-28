@@ -11,16 +11,20 @@ import com.blivtech.emptrack.R
 import com.blivtech.emptrack.data.model.*
 import com.blivtech.emptrack.databinding.ActivitySalaryPayBinding
 import com.blivtech.emptrack.databinding.SheetManualDeductionBinding
+import com.blivtech.emptrack.ui.BaseActivity
 import com.blivtech.emptrack.utils.PreferenceManager
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.snackbar.Snackbar
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Locale
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class PayActivity : AppCompatActivity() {
+class PayActivity : BaseActivity() {
 
     private lateinit var binding: ActivitySalaryPayBinding
     private val vm: PayViewModel by viewModels()
@@ -53,7 +57,8 @@ class PayActivity : AppCompatActivity() {
         binding.tvEmpName.text = empName
         binding.tvEmpCode.text = empCode
         binding.btnAddDed.setOnClickListener { showManualSheet() }
-        binding.btnPay.setOnClickListener { showPaySheet() }
+        binding.btnPay.setOnClickListener { showPaySheet()}
+        // binding.btnPay.isEnabled= isPeriodEnded()
 
         vm.loading.observe(this) { binding.progressBar.visibility = if (it) View.VISIBLE else View.GONE }
         vm.error.observe(this) { it?.let { m -> Snackbar.make(binding.root, m, Snackbar.LENGTH_LONG).show() } }
@@ -71,9 +76,9 @@ class PayActivity : AppCompatActivity() {
         binding.tvType.text = if (e.salaryType == 2) "Fixed" else "Daily"
         binding.tvPaidType.text = "Paid ${paidName(e.paidType ?: paidType)}"
 
-        // EARNINGS section = positive lines only (Fixed + OT + Bonus + pending-added)
+        // EARNINGS section = THIS PERIOD's positive lines (Fixed/Base + OT + Bonus) — pending shown separately
         binding.layoutEarnings.removeAllViews()
-        e.earnings.filter { it.sign == "+" }.forEach { ln ->
+        e.earnings.filter { it.sign == "+" && it.key != PENDING_KEY }.forEach { ln ->
             val row = LayoutInflater.from(this).inflate(R.layout.item_pay_line, binding.layoutEarnings, false)
             row.findViewById<TextView>(R.id.tvLbl).text = ln.label
             row.findViewById<TextView>(R.id.tvSub).apply { text = ln.sub ?: ""; visibility = if (ln.sub.isNullOrBlank()) View.GONE else View.VISIBLE }
@@ -81,7 +86,18 @@ class PayActivity : AppCompatActivity() {
             amt.text = "₹" + trim(ln.amount); amt.setTextColor(0xFF16A34A.toInt())
             binding.layoutEarnings.addView(row)
         }
-        binding.tvAfterAuto.text = "₹${trim(e.earnings.filter { it.sign == "+" }.sumOf { it.amount })}"
+        // ✅ previous pending = its own amber row, after this period's earnings
+        val prev = previousPending()
+        if (prev > 0) {
+            val row = LayoutInflater.from(this).inflate(R.layout.item_pay_line, binding.layoutEarnings, false)
+            row.findViewById<TextView>(R.id.tvLbl).text = "Previous pending"
+            row.findViewById<TextView>(R.id.tvSub).apply { text = "Carried from earlier unpaid balance"; visibility = View.VISIBLE }
+            val amt = row.findViewById<TextView>(R.id.tvAmt)
+            amt.text = "+ ₹" + trim(prev); amt.setTextColor(0xFFB45309.toInt())
+            binding.layoutEarnings.addView(row)
+        }
+        // subtotal = this period's earnings only (pending excluded)
+        binding.tvAfterAuto.text = "₹${trim(periodEarnings())}"
 
         // init + render advance checkbox
         e.optionalItems.forEach { item ->
@@ -159,6 +175,23 @@ class PayActivity : AppCompatActivity() {
         }
     }
 
+    // ---- pending helpers: server sends pending as a "+" line with key PENDING ----
+    private fun previousPending(): Double =
+        earnings?.earnings?.filter { it.sign == "+" && it.key == PENDING_KEY }?.sumOf { it.amount } ?: 0.0
+
+    /** this period's earnings: positive lines except pending, plus ticked optional "+" items */
+    private fun periodEarnings(): Double {
+        val e = earnings ?: return 0.0
+        return e.earnings.filter { it.sign == "+" && it.key != PENDING_KEY }.sumOf { it.amount } + optSum("+")
+    }
+
+    /** this period's net = period earnings − (LOP + ticked advance + manual) */
+    private fun periodNet(): Double {
+        val e = earnings ?: return 0.0
+        val fixedNeg = e.earnings.filter { it.sign == "-" }.sumOf { it.amount }
+        return periodEarnings() - fixedNeg - optSum("-") - manual.sumOf { it.amount }
+    }
+
     // sum of ticked optional items by sign
     private fun optSum(sign: String): Double {
         val e = earnings ?: return 0.0
@@ -184,27 +217,16 @@ class PayActivity : AppCompatActivity() {
     }
 
     private fun renderTotals() {
-        val e = earnings ?: return
-        val fixedPos = e.earnings.filter { it.sign == "+" }.sumOf { it.amount }
-        val fixedNeg = e.earnings.filter { it.sign == "-" }.sumOf { it.amount }
-        val optPos = optSum("+")   // ticked overtime
-        val optNeg = optSum("-")   // ticked advance
-        val manualTot = manual.sumOf { it.amount }
-
-        val gross = fixedPos + optPos
-        val net = gross - fixedNeg - optNeg - manualTot
-        binding.tvNet.text = "₹${trim(net)}"
-        binding.btnPay.text = "Pay ₹${trim(net)} ✓"
+        earnings ?: return
+        // tvNet = TOTAL PAYABLE (this period net + previous pending) — same number the server uses
+        val payable = currentNet()
+        binding.tvNet.text = "₹${trim(payable)}"
+        binding.btnPay.text = "Pay ₹${trim(payable)} ✓"
         renderManual()
     }
 
-    // net using the current ticks (used by the pay sheet)
-    private fun currentNet(): Double {
-        val e = earnings ?: return 0.0
-        val fixedPos = e.earnings.filter { it.sign == "+" }.sumOf { it.amount }
-        val fixedNeg = e.earnings.filter { it.sign == "-" }.sumOf { it.amount }
-        return fixedPos + optSum("+") - fixedNeg - optSum("-") - manual.sumOf { it.amount }
-    }
+    /** total payable = this period net + previous pending (used by the pay sheet) */
+    private fun currentNet(): Double = periodNet() + previousPending()
 
     private fun showManualSheet() {
         val sb = SheetManualDeductionBinding.inflate(layoutInflater)
@@ -236,7 +258,12 @@ class PayActivity : AppCompatActivity() {
         val dialog = com.google.android.material.bottomsheet.BottomSheetDialog(this)
         dialog.setContentView(sb.root)
         sb.tvNet.text = "₹${trim(net)}"
-        sb.tvSub.text = "$empName · Net ₹${trim(net)}"
+        // ✅ show the split so the user sees what "half" is half of
+        val prev = previousPending()
+        sb.tvSub.text = if (prev > 0)
+            "$empName · This period ₹${trim(periodNet())} + Previous pending ₹${trim(prev)}"
+        else
+            "$empName · Net ₹${trim(net)}"
         sb.etSettle.setText(trim(net))
 
         fun recompute() {
@@ -291,7 +318,8 @@ class PayActivity : AppCompatActivity() {
             }
         }
 
-        val gross = fixedPos + optPos
+        // gross / net = THIS PERIOD only (server adds previous pending itself from the ledger)
+        val gross = fixedPos - previousPending() + optPos
         val totalDed = autoDeds.sumOf { it.amount } + manual.sumOf { it.amount }
         val net = gross - totalDed
 
@@ -309,6 +337,64 @@ class PayActivity : AppCompatActivity() {
         vm.pay(req)
     }
 
+    companion object { private const val PENDING_KEY = "PENDING" }   // matches server line key
+
     private fun paidName(t: Int) = when (t) { 1 -> "Daily"; 2 -> "Weekly"; else -> "Monthly" }
     private fun trim(d: Double) = if (d % 1.0 == 0.0) d.toInt().toString() else String.format("%.2f", d)
+
+    private fun isPeriodEnded(): Boolean {
+
+        return try {
+            val apiFmt =
+                SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).apply {
+                    isLenient = false
+                }
+
+            val endDate = apiFmt.parse(toDate)
+                ?: return false
+
+            val today = Calendar.getInstance().apply {
+                set(Calendar.HOUR_OF_DAY, 0)
+                set(Calendar.MINUTE, 0)
+                set(Calendar.SECOND, 0)
+                set(Calendar.MILLISECOND, 0)
+            }
+
+            val end = Calendar.getInstance().apply {
+                time = endDate
+
+                set(Calendar.HOUR_OF_DAY, 0)
+                set(Calendar.MINUTE, 0)
+                set(Calendar.SECOND, 0)
+                set(Calendar.MILLISECOND, 0)
+            }
+
+            // toDate must be the correct period-ending date
+            val validEndDate = when (paidType) {
+
+                // Monthly → last day of month
+                3 -> {
+                    end.get(Calendar.DAY_OF_MONTH) ==
+                            end.getActualMaximum(Calendar.DAY_OF_MONTH)
+                }
+
+                // Weekly → Sunday
+                2 -> {
+                    end.get(Calendar.DAY_OF_WEEK) == Calendar.SUNDAY
+                }
+
+                else -> false
+            }
+
+            if (!validEndDate) {
+                return false
+            }
+
+            // Enable on the ending date itself and after
+            !today.before(end)
+
+        } catch (e: Exception) {
+            false
+        }
+    }
 }

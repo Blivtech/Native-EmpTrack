@@ -1,6 +1,5 @@
 package com.blivtech.emptrack.data.repository
 
-import com.blivtech.emptrack.data.local.*
 import com.blivtech.emptrack.data.local.dao.ProductDao
 import com.blivtech.emptrack.data.local.entity.ProcessEntity
 import com.blivtech.emptrack.data.local.entity.ProductEntity

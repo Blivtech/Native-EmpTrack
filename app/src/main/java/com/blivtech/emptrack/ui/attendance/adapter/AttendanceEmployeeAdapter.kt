@@ -10,11 +10,8 @@ import com.blivtech.emptrack.data.model.AttendanceDetailRequest
 import com.blivtech.emptrack.databinding.ItemAttendanceEmployeeBinding
 
 class AttendanceEmployeeAdapter(
-    private val onStatusChanged: (
-        empCode: String,
-        status: Int,
-        workType: Int
-    ) -> Unit
+    private val onMark: (empCode: String, status: Int, workType: Int) -> Unit,
+    private val onLongPress: ((empCode: String) -> Unit)? = null
 ) : RecyclerView.Adapter<AttendanceEmployeeAdapter.ViewHolder>() {
 
     private var employees = listOf<EmployeeEntity>()
@@ -33,6 +30,7 @@ class AttendanceEmployeeAdapter(
     inner class ViewHolder(
         val binding: ItemAttendanceEmployeeBinding
     ) : RecyclerView.ViewHolder(binding.root) {
+
 
         fun bind(emp: EmployeeEntity) {
 
@@ -183,7 +181,7 @@ class AttendanceEmployeeAdapter(
                 // ✅ Card background
                 binding.root.setBackgroundResource(R.drawable.bg_card_working)
 
-                onStatusChanged(emp.empCode, 1, 1)
+                onMark(emp.empCode, 1, 1)
             }
 
             binding.btnWeekoff.setOnClickListener {
@@ -199,7 +197,7 @@ class AttendanceEmployeeAdapter(
                 binding.tvStatusBadge.visibility = View.VISIBLE
                 binding.root.setBackgroundResource(R.drawable.bg_card_weekoff)
 
-                onStatusChanged(emp.empCode, 2, 1)
+                onMark(emp.empCode, 2, 1)
             }
 
             binding.btnLeave.setOnClickListener {
@@ -215,7 +213,7 @@ class AttendanceEmployeeAdapter(
                 binding.tvStatusBadge.visibility = View.VISIBLE
                 binding.root.setBackgroundResource(R.drawable.bg_card_leave)
 
-                onStatusChanged(emp.empCode, 3, 1)
+                onMark(emp.empCode, 3, 1)
             }
 
             binding.btnHoliday.setOnClickListener {
@@ -231,7 +229,7 @@ class AttendanceEmployeeAdapter(
                 binding.tvStatusBadge.visibility = View.VISIBLE
                 binding.root.setBackgroundResource(R.drawable.bg_card_holiday)
 
-                onStatusChanged(emp.empCode, 4, 1)
+                onMark(emp.empCode, 4, 1)
             }
 
 
@@ -241,7 +239,7 @@ class AttendanceEmployeeAdapter(
                 binding.tvStatusBadge.text = "Full day ✓"
                 binding.tvStatusBadge.setBackgroundResource(R.drawable.bg_badge_green)
                 binding.tvStatusBadge.visibility = View.VISIBLE
-                onStatusChanged(emp.empCode, 1, 1)
+                onMark(emp.empCode, 1, 1)
             }
 
             binding.btnHalfDay.setOnClickListener {
@@ -249,13 +247,12 @@ class AttendanceEmployeeAdapter(
                 binding.tvStatusBadge.text = "Half day ✓"
                 binding.tvStatusBadge.setBackgroundResource(R.drawable.bg_badge_amber)
                 binding.tvStatusBadge.visibility = View.VISIBLE
-                onStatusChanged(emp.empCode, 1, 2)
+                onMark(emp.empCode, 1, 2)
             }
+
+
         }
 
-        // ─────────────────────────────────────
-        // ✅ Helper functions
-        // ─────────────────────────────────────
 
         private fun resetAll() {
             // ✅ Reset all status buttons
@@ -324,8 +321,16 @@ class AttendanceEmployeeAdapter(
             )
         )
 
-    override fun onBindViewHolder(holder: ViewHolder, position: Int) =
+    override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+        holder.itemView.setOnLongClickListener {
+            onLongPress?.invoke(employees[position].empCode)   // `item` = employee at this position
+            true
+        }
         holder.bind(employees[position])
+
+
+    }
+
 
     override fun getItemCount() = employees.size
 }

@@ -128,7 +128,7 @@ class OvertimeReportActivity : BaseActivity() {
             row.findViewById<TextView>(R.id.tvDate).text        = formatDate(entry.otDate)
             row.findViewById<TextView>(R.id.tvHours).text       = "${"%.1f".format(entry.otHours)} hrs"
         //    row.findViewById<TextView>(R.id.tvRatePerHour).text = "₹${entry.ratePerHour}/hr"
-            row.findViewById<TextView>(R.id.tvAmount).text      = "₹${"%,.0f".format(entry.otAmount)}"
+            row.findViewById<TextView>(R.id.tvAmount).text      = "₹${"%,.0f".format(entry.otAmount)}${if (entry.settled == 1) " Settled " else ""}"
 
             val remarksLayout = row.findViewById<View>(R.id.layoutRemarks)
             if (entry.remarks.isNotEmpty()) {
@@ -138,9 +138,24 @@ class OvertimeReportActivity : BaseActivity() {
                 remarksLayout.visibility = View.GONE
             }
 
-            row.findViewById<View>(R.id.ivEdit).setOnClickListener   { showEditDialog(entry) }
-            row.findViewById<View>(R.id.ivDelete).setOnClickListener { showDeleteConfirm(entry) }
+            val ivEdit = row.findViewById<View>(R.id.ivEdit)
+            val ivDelete = row.findViewById<View>(R.id.ivDelete)
 
+            ivEdit.setOnClickListener {
+                showEditDialog(entry)
+            }
+
+            ivDelete.setOnClickListener {
+                showDeleteConfirm(entry)
+            }
+
+            if (entry.settled == 1) {
+                ivEdit.visibility = View.GONE
+                ivDelete.visibility = View.GONE
+            } else {
+                ivEdit.visibility = View.VISIBLE
+                ivDelete.visibility = View.VISIBLE
+            }
             binding.layoutEntries.addView(row)
         }
     }

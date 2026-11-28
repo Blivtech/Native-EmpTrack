@@ -119,6 +119,8 @@ class EmployeeDetailActivity : BaseActivity() {
             else -> "Not set"
         }
 
+        binding.tileWork.visibility =
+            if (emp.calculationType == 2) View.VISIBLE else View.GONE
 
         binding.tvSalaryType.text = when {
             emp.calculationType == 2 -> "Piece-rate"

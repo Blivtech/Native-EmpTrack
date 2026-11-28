@@ -36,7 +36,7 @@ data class AttendanceResponse(
     val presentCount: Double?,
     val absentCount: Int?,
     val weekoffCount: Int?,
-    val leaveCount: Int?,
+    val leaveCount: Double?,
     val holidayCount: Int?,
     val isMarked: Boolean,
     val mode: String?,
@@ -63,7 +63,7 @@ data class ShiftStatusResponse(
     val presentCount: Double,
     val absentCount: Int,
     val weekoffCount: Int,
-    val leaveCount: Int,
+    val leaveCount: Double,
     val holidayCount: Int,
     val mode: String
 )

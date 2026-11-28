@@ -8,6 +8,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import com.blivtech.emptrack.R
 import com.blivtech.emptrack.data.model.WorkReport
+import okhttp3.Address
 import java.io.File
 import java.io.FileOutputStream
 import kotlin.math.ceil
@@ -20,10 +21,11 @@ object WorkReportPdfBuilder {
     private const val PAGE_W = 1080
     private val PAGE_H = (PAGE_W * 842f / 595f).toInt()
 
-    fun build(context: Context, report: WorkReport): File {
+    fun build(context: Context, report: WorkReport,companyName:String,address: String): File {
         val page = LayoutInflater.from(context).inflate(R.layout.pdf_work_report_page, null, false)
-
-        page.findViewById<TextView>(R.id.tvReportMeta).text = buildString {
+            page.findViewById<TextView>(R.id.tv_company_name).text = companyName
+            page.findViewById<TextView>(R.id.tv_address).text = address
+           page.findViewById<TextView>(R.id.tvReportMeta).text = buildString {
             append("Period · ${report.fromDate} – ${report.toDate}\n")
             append("Employees · ${report.totalEmployees}\n")
             append("Generated · ${today()}")

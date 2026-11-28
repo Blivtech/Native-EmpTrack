@@ -16,4 +16,5 @@
     <string name="already_have_account">Already have an account? Login</string>
     <string name="home_welcome">Welcome to EmpTrack!</string>
     <string name="back">Back</string>
+    <string name="app_version">EmpOne V.1 · © 2026</string>
 </resources>

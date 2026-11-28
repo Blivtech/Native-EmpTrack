@@ -36,6 +36,8 @@ data class Earnings(
     val optionalItems: List<OptionalItem> = emptyList(),// Advance only — checkable (OT & Bonus are auto earnings lines)
     val pendingAdded: Double = 0.0,                     // prior pending auto-added to gross
     val earningsAfterAuto: Double = 0.0,
+    val otRefIds: List<String> = emptyList(),
+    val bonusRefIds: List<String> = emptyList(),
     val settleDays: List<SettleDay> = emptyList()
 )
 data class EarningLine(
@@ -105,6 +107,7 @@ data class HistoryRow(
     val settlementId: String = "", val periodLabel: String = "",
     val periodFrom: String = "", val periodTo: String = "",
     val netPay: Double = 0.0, val grossEarnings: Double = 0.0, val totalDeductions: Double = 0.0,
+    val previousPending: Double = 0.0, val totalPayable: Double = 0.0,
     val settleAmount: Double = 0.0, val pendingAmount: Double = 0.0,
     val payMode: String? = null, val paidOn: String? = null,
     val status: Int = 1   // 1 PAID, 2 PARTIAL, 0 VOID
@@ -125,7 +128,14 @@ data class SettlementView(
     val paidOn: String? = null,
     val grossEarnings: Double = 0.0,
     val totalDeductions: Double = 0.0,
-    val netPay: Double = 0.0,
+    val basePay: Double = 0.0,           // attendance / work / fixed salary
+    val otAmount: Double = 0.0,
+    val bonusAmount: Double = 0.0,
+    val netPay: Double = 0.0,            // this period only
+    val previousPending: Double = 0.0,   // carried in from earlier
+    val totalPayable: Double = 0.0,      // netPay + previousPending
+    val paidAmount: Double = 0.0,
+    val pendingAmount: Double = 0.0,     // balance carried to next period
     val days: List<SettleViewDay> = emptyList(),
     val deductions: List<SettleViewDed> = emptyList()
 )

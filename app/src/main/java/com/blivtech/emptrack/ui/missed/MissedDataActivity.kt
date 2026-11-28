@@ -1,5 +1,6 @@
 package com.blivtech.emptrack.ui.missed
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import androidx.activity.viewModels
@@ -10,6 +11,7 @@ import com.blivtech.emptrack.data.model.MissedData
 import com.blivtech.emptrack.data.model.MissedDay
 import com.blivtech.emptrack.databinding.ActivityMissedDataBinding
 import com.blivtech.emptrack.ui.missed.adapter.MissedDayAdapter
+import com.blivtech.emptrack.ui.workentry.EmployeeSelectionActivity
 import com.blivtech.emptrack.utils.PreferenceManager
 import com.google.android.material.snackbar.Snackbar
 import dagger.hilt.android.AndroidEntryPoint
@@ -97,17 +99,23 @@ class MissedDataActivity : AppCompatActivity() {
         binding.tvEmpty.text = if (tab == "ATT") "No missed attendance this month" else "No missed work entry this month"
     }
 
-    // deep-links — wire to your existing screens
+    // ✅ Mark → back to Home, which opens the Attendance tab on that date (no new activity)
     private fun openMark(m: MissedDay) {
-        // TODO: open MarkAttendanceActivity for m.date
-        // startActivity(Intent(this, MarkAttendanceActivity::class.java).putExtra("date", m.date))
-        Snackbar.make(binding.root, "Mark attendance for ${m.date}", Snackbar.LENGTH_SHORT).show()
+        setResult(RESULT_OK, Intent().putExtra(EXTRA_ATTENDANCE_DATE, m.date))   // m.date = "yyyy-MM-dd"
+        finish()
     }
+
+    // ✅ Add → Work Entry employee list opened on that date
     private fun openAdd(m: MissedDay) {
-        // TODO: open EmployeeSelectionActivity / WorkEntry for m.date
-        // startActivity(Intent(this, EmployeeSelectionActivity::class.java).putExtra("date", m.date))
-        Snackbar.make(binding.root, "Add work entry for ${m.date}", Snackbar.LENGTH_SHORT).show()
+        startActivity(
+            Intent(this, EmployeeSelectionActivity::class.java)
+                .putExtra(EmployeeSelectionActivity.EXTRA_DATE, m.date)
+        )
     }
 
     override fun onResume() { super.onResume(); if (companyCode.isNotBlank()) load() }
+
+    companion object {
+        const val EXTRA_ATTENDANCE_DATE = "attendanceDate"
+    }
 }

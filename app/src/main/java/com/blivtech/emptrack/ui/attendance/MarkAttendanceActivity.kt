@@ -6,12 +6,14 @@ import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
 import androidx.activity.viewModels
+import androidx.appcompat.app.AlertDialog
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.blivtech.emptrack.R
 import com.blivtech.emptrack.data.local.entity.EmployeeEntity
 import com.blivtech.emptrack.databinding.ActivityMarkAttendanceBinding
 import com.blivtech.emptrack.databinding.DialogConfirmAttendanceBinding
 import com.blivtech.emptrack.databinding.DialogDeviationBinding
+import com.blivtech.emptrack.databinding.DialogSelectAllBinding
 import com.blivtech.emptrack.ui.BaseActivity
 import com.blivtech.emptrack.ui.attendance.adapter.AttendanceEmployeeAdapter
 import com.blivtech.emptrack.ui.attendance.adapter.ConfirmAttendanceAdapter
@@ -56,12 +58,24 @@ class MarkAttendanceActivity : BaseActivity() {
         const val TAB_WEEKOFF    = 3
         const val TAB_LEAVE      = 4
         const val TAB_HOLIDAY    = 5
+
+        // dayPlanStatus codes
+        const val ST_PRESENT = 1
+        const val ST_WEEKOFF = 2
+        const val ST_LEAVE   = 3
+        const val ST_HOLIDAY = 4
     }
 
     private val isEdit get() = mode == "EDIT"
 
     private var currentTab   = TAB_UNSELECTED
+
+    // NEW  → planned shift roster (from loadEmployees)
     private var allEmployees = listOf<EmployeeEntity>()
+    // Full active company list (from loadEmployees' _allCompanyEmployees) — used to
+    // resolve EDIT's marked employees even when they aren't in the planned roster.
+    private var companyEmployees = listOf<EmployeeEntity>()
+
     private var searchQuery  = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -85,15 +99,27 @@ class MarkAttendanceActivity : BaseActivity() {
         }
     }
 
-    // ✅ EDIT mode → employees that already have marked attendance OR were added via deviation
-    //    (a freshly-added deviation employee isn't marked yet, but must still be shown so it can be marked).
-    //    NEW mode → full roster.
-    private fun visibleEmployees(): List<EmployeeEntity> =
-        if (isEdit) allEmployees.filter {
-            viewModel.statusMap.containsKey(it.empCode) ||
-                    viewModel.deviationEmpCodes.contains(it.empCode)
+    // ─────────────────────────────────────
+    // ✅ Which employees are shown
+    //    NEW  → planned (shift-assigned) roster
+    //    EDIT → ONLY the marked employees (from API) + deviation-added,
+    //           resolved against the FULL company list so marked employees
+    //           that were never in this shift's plan still appear.
+    //    Final distinctBy guarantees no duplicate rows in either mode.
+    // ─────────────────────────────────────
+    private fun visibleEmployees(): List<EmployeeEntity> {
+        val list = if (isEdit) {
+            // prefer the full company list; fall back to the roster until it loads
+            val source = companyEmployees.ifEmpty { allEmployees }
+            source.filter {
+                viewModel.statusMap.containsKey(it.empCode) ||
+                        viewModel.deviationEmpCodes.contains(it.empCode)
+            }
+        } else {
+            allEmployees
         }
-        else allEmployees
+        return list.distinctBy { it.empCode }
+    }
 
     // whether any visible employee is still unmarked
     private fun hasPending(): Boolean =
@@ -110,7 +136,10 @@ class MarkAttendanceActivity : BaseActivity() {
         binding.tvProgress.text    = "0/0"
         binding.btnSubmit.text     = if (isEdit) "Update attendance →" else "Submit attendance →"
 
-        // ✅ Deviation is always available (NEW + EDIT) — you can add a new employee even while editing.
+        // ✅ Select all — opens the status popup (Present/Week-off/Leave/Holiday)
+        binding.tvSelectAll.setOnClickListener { showSelectAllSheet() }
+
+        // ✅ Deviation is always available (NEW + EDIT) — add unplanned-shift employees anytime.
         binding.btnDeviation.visibility = View.VISIBLE
         binding.btnDeviation.setOnClickListener { showDeviationSheet() }
 
@@ -126,12 +155,87 @@ class MarkAttendanceActivity : BaseActivity() {
     }
 
     private fun setupRecyclerView() {
-        adapter = AttendanceEmployeeAdapter { empCode, status, workType ->
-            viewModel.updateStatus(empCode, status, workType)
-            updateBottomBar(); filterAndRefresh()
-        }
+        adapter = AttendanceEmployeeAdapter(
+            onMark = { empCode, status, workType ->
+                viewModel.updateStatus(empCode, status, workType)
+                updateBottomBar(); filterAndRefresh()
+            },
+            onLongPress = { empCode -> confirmRemove(empCode) }   // ✅ long-press → remove
+        )
         binding.rvEmployees.layoutManager = LinearLayoutManager(this)
         binding.rvEmployees.adapter       = adapter
+    }
+
+    // ─────────────────────────────────────
+    // ✅ SELECT ALL — toolbar button → status popup → (Present → Full/Half)
+    // ─────────────────────────────────────
+    private fun showSelectAllSheet() {
+        val targets = visibleEmployees().map { it.empCode }
+        if (targets.isEmpty()) {
+            Snackbar.make(binding.root, "No employees to mark", Snackbar.LENGTH_SHORT).show()
+            return
+        }
+
+        val db = DialogSelectAllBinding.inflate(LayoutInflater.from(this))
+        val dialog = BottomSheetDialog(this)
+        dialog.setContentView(db.root)
+
+        db.tvSelectAllSub.text = "Set one status for all ${targets.size} employees in this list."
+
+        // apply a status to everyone, refresh, close
+        fun applyAll(status: Int, workType: Int = 1) {
+            viewModel.markAll(targets, status, workType)
+            dialog.dismiss()
+            filterAndRefresh(); updateBottomBar(); updateTabUI(); toggleEmpty()
+            Snackbar.make(binding.root, "All ${targets.size} employees marked", Snackbar.LENGTH_SHORT).show()
+        }
+
+        // step switching
+        fun showStep1() { db.layoutStep2.visibility = View.GONE; db.layoutStep1.visibility = View.VISIBLE }
+        fun showStep2() { db.layoutStep1.visibility = View.GONE; db.layoutStep2.visibility = View.VISIBLE }
+
+        // Full / Half selection (Present only), default Full
+        var workType = 1
+        fun setWork(w: Int) {
+            workType = w
+            db.optFull.setBackgroundResource(if (w == 1) R.drawable.bg_fh_opt_sel else R.drawable.bg_fh_opt)
+            db.optHalf.setBackgroundResource(if (w == 2) R.drawable.bg_fh_opt_sel else R.drawable.bg_fh_opt)
+            db.rbFull.setBackgroundResource(if (w == 1) R.drawable.bg_radio_on else R.drawable.bg_radio_off)
+            db.rbHalf.setBackgroundResource(if (w == 2) R.drawable.bg_radio_on else R.drawable.bg_radio_off)
+        }
+        setWork(1)
+
+        // step-1 options
+        db.optPresent.setOnClickListener { showStep2() }      // Present → choose Full/Half
+        db.optWeekoff.setOnClickListener { applyAll(ST_WEEKOFF) }
+        db.optLeave.setOnClickListener   { applyAll(ST_LEAVE) }
+        db.optHoliday.setOnClickListener { applyAll(ST_HOLIDAY) }
+
+        // step-2 full/half
+        db.btnBack2.setOnClickListener { showStep1() }
+        db.optFull.setOnClickListener  { setWork(1) }
+        db.optHalf.setOnClickListener  { setWork(2) }
+        db.btnApplyPresent.setOnClickListener { applyAll(ST_PRESENT, workType) }
+
+        showStep1()
+        dialog.show()
+    }
+
+    // ─────────────────────────────────────
+    // ✅ Long-press → Remove from list (alert)
+    // ─────────────────────────────────────
+    private fun confirmRemove(empCode: String) {
+        val name = (companyEmployees + allEmployees).firstOrNull { it.empCode == empCode }?.name ?: empCode
+        AlertDialog.Builder(this)
+            .setTitle("Remove from list?")
+            .setMessage("Remove $name from this attendance list? They won't be included when you submit.")
+            .setNegativeButton("Cancel", null)
+            .setPositiveButton("Remove") { _, _ ->
+                viewModel.removeEmployee(empCode)
+                filterAndRefresh(); updateBottomBar(); updateTabUI(); toggleEmpty()
+                Snackbar.make(binding.root, "$name removed", Snackbar.LENGTH_SHORT).show()
+            }
+            .show()
     }
 
     private fun setupTabs() {
@@ -172,11 +276,20 @@ class MarkAttendanceActivity : BaseActivity() {
     }
 
     private fun observeData() {
+        // Planned roster (NEW source)
         viewModel.employees.observe(this) { employees ->
             allEmployees = employees
             filterAndRefresh(); updateBottomBar()
-            updateTabUI()      // pending-tab visibility may change after a deviation add
+            updateTabUI()      // pending-tab visibility may change after a deviation add / remove
             toggleEmpty()
+        }
+
+        // ✅ Full active company list (EDIT source — resolves marked employees not in the roster)
+        viewModel.allCompanyEmployees.observe(this) { list ->
+            companyEmployees = list
+            if (isEdit) {
+                filterAndRefresh(); updateBottomBar(); updateTabUI(); toggleEmpty()
+            }
         }
 
         viewModel.yesterdayAttendance.observe(this) { resource ->
@@ -197,7 +310,10 @@ class MarkAttendanceActivity : BaseActivity() {
                                 workType = detail.workType, remarks = detail.remarks ?: ""
                             )
                         }
-                        filterAndRefresh(); updateBottomBar(); updateTabUI(); toggleEmpty()
+                        filterAndRefresh()
+                        updateBottomBar()
+                        updateTabUI()
+                        toggleEmpty()
                     }
                 }
                 is Resource.Error -> {
@@ -232,7 +348,7 @@ class MarkAttendanceActivity : BaseActivity() {
     }
 
     // ─────────────────────────────────────
-    // ✅ Filter and refresh (edit → marked + deviation-added)
+    // ✅ Filter and refresh
     // ─────────────────────────────────────
     private fun filterAndRefresh() {
         val base = visibleEmployees()
@@ -292,8 +408,7 @@ class MarkAttendanceActivity : BaseActivity() {
         binding.tvCountHoliday.text = base.count { viewModel.statusMap[it.empCode]?.dayPlanStatus == 4 }.toString()
         binding.tvCountPending.text = pending.toString()
 
-        // ✅ Both NEW and EDIT require every VISIBLE employee to be marked, so a deviation-added
-        //    employee is never silently dropped from the submission.
+        // ✅ Both NEW and EDIT require every VISIBLE employee to be marked.
         val ready = total > 0 && pending == 0
         if (ready) {
             binding.btnSubmit.isEnabled = true
@@ -309,6 +424,9 @@ class MarkAttendanceActivity : BaseActivity() {
         }
     }
 
+    // ─────────────────────────────────────
+    // ✅ Deviation sheet — add unplanned-shift employees
+    // ─────────────────────────────────────
     private fun showDeviationSheet() {
         val dialogBinding = DialogDeviationBinding.inflate(LayoutInflater.from(this))
         val dialog = BottomSheetDialog(this); dialog.setContentView(dialogBinding.root)
@@ -339,10 +457,9 @@ class MarkAttendanceActivity : BaseActivity() {
         dialogBinding.btnAddDeviation.setOnClickListener {
             viewModel.addDeviationEmployees(shiftCode, companyCode, selectedCodes.toList())
             dialog.dismiss()
-            // employees LiveData will re-emit → observer calls filterAndRefresh/updateBottomBar/updateTabUI.
             // Jump to the "All" tab so the just-added (unmarked) employees are visible.
             currentTab = TAB_ALL; updateTabUI()
-            Snackbar.make(binding.root, "${selectedCodes.size} employees added!", Snackbar.LENGTH_SHORT).show()
+            Snackbar.make(binding.root, " employees added ", Snackbar.LENGTH_SHORT).show()
         }
         dialog.show()
     }
@@ -377,8 +494,8 @@ class MarkAttendanceActivity : BaseActivity() {
         dialogBinding.btnConfirm.setOnClickListener {
             dialog.dismiss()
             val markedBy = runBlocking { preferenceManager.btCode.first().hashCode().toLong() }
-            // ✅ Only submit statuses for employees that are actually visible (marked + deviation-added),
-            //    so a leftover status from a removed employee can't leak into the payload.
+            // ✅ Only submit statuses for currently-visible employees (marked + deviation),
+            //    so a removed employee can never leak into the payload.
             val visibleCodes = base.map { it.empCode }.toSet()
             viewModel.submit(
                 mode = mode, attendanceId = attendanceId, btCode = btCode,

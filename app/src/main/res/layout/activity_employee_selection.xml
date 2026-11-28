@@ -1,38 +1,302 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="#EEF2F8">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
-        android:background="@drawable/bg_header" android:paddingTop="42dp" android:paddingBottom="14dp" android:paddingStart="16dp" android:paddingEnd="16dp">
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
-            <ImageView android:id="@+id/ivBack" android:layout_width="36dp" android:layout_height="36dp" android:src="@drawable/ic_arrow_back" android:tint="#FFFFFF" android:padding="8dp" android:background="@drawable/bg_icon_btn" android:layout_marginEnd="12dp" android:clickable="true" android:focusable="true"/>
-            <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Select Employee" android:fontFamily="@font/satoshi_medium" android:textSize="19sp" android:textStyle="bold" android:textColor="#FFFFFF"/>
-                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Work Entry" android:fontFamily="@font/satoshi_medium" android:textSize="11.5sp" android:textColor="#CFE0FF"/>
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#EEF2F8"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_header"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingTop="42dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="14dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/ivBack"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginEnd="12dp"
+                android:background="@drawable/bg_icon_btn"
+                android:clickable="true"
+                android:focusable="true"
+                android:padding="8dp"
+                android:src="@drawable/ic_arrow_back"
+                android:tint="#FFFFFF" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/satoshi_medium"
+                    android:text="Select Employee"
+                    android:textColor="#FFFFFF"
+                    android:textSize="19sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/satoshi_medium"
+                    android:text="Work Entry"
+                    android:textColor="#CFE0FF"
+                    android:textSize="11.5sp" />
             </LinearLayout>
         </LinearLayout>
-        <LinearLayout android:id="@+id/layoutDate" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical"
-            android:background="@drawable/bg_pill" android:padding="11dp" android:layout_marginTop="12dp" android:clickable="true" android:focusable="true">
-            <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_calendar" android:tint="#FFFFFF" android:layout_marginEnd="9dp"/>
-            <TextView android:id="@+id/tvDate" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="14sp" android:textStyle="bold" android:textColor="#FFFFFF"/>
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Change" android:fontFamily="@font/satoshi_medium" android:textSize="11sp" android:textStyle="bold" android:textColor="#FFFFFF" android:background="@drawable/bg_pill_inner" android:paddingStart="10dp" android:paddingEnd="10dp" android:paddingTop="6dp" android:paddingBottom="6dp"/>
-        </LinearLayout>
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/bg_pill" android:padding="10dp" android:layout_marginTop="10dp">
-            <ImageView android:layout_width="16dp" android:layout_height="16dp" android:src="@android:drawable/ic_menu_search" android:tint="#CFE0FF" android:layout_marginEnd="8dp"/>
-            <EditText android:id="@+id/etSearch" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@null" android:hint="Search employee…" android:textColorHint="#CFE0FF" android:textColor="#FFFFFF" android:textSize="13.5sp" android:fontFamily="@font/satoshi_medium" android:singleLine="true" android:inputType="text"/>
+
+        <!-- Date pill moved below the header as the blue date card -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_pill"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="10dp">
+
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_marginEnd="8dp"
+                android:src="@android:drawable/ic_menu_search"
+                android:tint="#CFE0FF" />
+
+            <EditText
+                android:id="@+id/etSearch"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@null"
+                android:fontFamily="@font/satoshi_medium"
+                android:hint="Search employee…"
+                android:inputType="text"
+                android:singleLine="true"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#CFE0FF"
+                android:textSize="13.5sp" />
         </LinearLayout>
     </LinearLayout>
 
-    <ProgressBar android:id="@+id/progressBar" android:layout_width="match_parent" android:layout_height="3dp" style="@style/Widget.AppCompat.ProgressBar.Horizontal" android:indeterminate="true" android:indeterminateTint="#2563EB" android:visibility="gone"/>
+    <ProgressBar
+        android:id="@+id/progressBar"
+        style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="3dp"
+        android:indeterminate="true"
+        android:indeterminateTint="#2563EB"
+        android:visibility="gone" />
 
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="14dp" android:paddingBottom="2dp">
-        <LinearLayout style="@style/WeBarCard"><TextView style="@style/WeBarLbl" android:text="ENTERED"/><TextView android:id="@+id/tvEntered" style="@style/WeBarVal" android:textColor="#16A34A" android:text="0"/></LinearLayout>
-        <View android:layout_width="10dp" android:layout_height="1dp"/>
-        <LinearLayout style="@style/WeBarCard"><TextView style="@style/WeBarLbl" android:text="PENDING"/><TextView android:id="@+id/tvPending" style="@style/WeBarVal" android:textColor="#B45309" android:text="0"/></LinearLayout>
-        <View android:layout_width="10dp" android:layout_height="1dp"/>
-        <LinearLayout style="@style/WeBarCard"><TextView style="@style/WeBarLbl" android:text="DAY TOTAL"/><TextView android:id="@+id/tvDayTotal" style="@style/WeBarVal" android:textColor="#0F172A" android:text="₹0"/></LinearLayout>
+    <!-- ───────── Date card (same id: layoutDate, tvDate) ───────── -->
+    <LinearLayout
+        android:id="@+id/layoutDate"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="14dp"
+        android:layout_marginTop="14dp"
+        android:layout_marginEnd="14dp"
+        android:background="@drawable/bg_date_card"
+        android:clickable="true"
+        android:focusable="true"
+        android:elevation="4dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="14dp">
+
+        <!-- Day number tile -->
+        <LinearLayout
+            android:layout_width="58dp"
+            android:layout_height="58dp"
+            android:layout_marginEnd="14dp"
+            android:background="@drawable/bg_date_tile"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvDateNum"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/satoshi_medium"
+                android:includeFontPadding="false"
+                android:textColor="#FFFFFF"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                tools:text="25" />
+
+            <TextView
+                android:id="@+id/tvDateMon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:fontFamily="@font/satoshi_medium"
+                android:includeFontPadding="false"
+                android:letterSpacing="0.14"
+                android:textColor="#CFE0FF"
+                android:textSize="10.5sp"
+                android:textStyle="bold"
+                tools:text="OCT" />
+        </LinearLayout>
+
+        <!-- Day name + month -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvDayName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/satoshi_medium"
+                    android:maxLines="1"
+                    android:textColor="#FFFFFF"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    tools:text="Sunday" />
+
+                <TextView
+                    android:id="@+id/tvDateChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_stat_pill"
+                    android:fontFamily="@font/satoshi_medium"
+                    android:paddingStart="9dp"
+                    android:paddingTop="3dp"
+                    android:paddingEnd="9dp"
+                    android:paddingBottom="3dp"
+                    android:textColor="#FFFFFF"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:visibility="gone"
+                    tools:text="Today"
+                    tools:visibility="visible" />
+            </LinearLayout>
+
+            <!-- Same id as before -->
+            <TextView
+                android:id="@+id/tvDate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFamily="@font/satoshi_medium"
+                android:textColor="#CFE0FF"
+                android:textSize="13sp"
+                tools:text="October 2026" />
+        </LinearLayout>
+
+        <!-- Calendar icon (tap goes to layoutDate's click) -->
+        <ImageView
+            android:id="@+id/ivDateCal"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:layout_marginStart="10dp"
+            android:background="@drawable/bg_icon_btn"
+            android:contentDescription="Change date"
+            android:duplicateParentState="true"
+            android:padding="11dp"
+            android:src="@drawable/ic_calendar"
+            android:tint="#FFFFFF" />
     </LinearLayout>
-    <TextView android:id="@+id/tvCount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0 employees" android:fontFamily="@font/satoshi_medium" android:textSize="12sp" android:textStyle="bold" android:textColor="#64748B" android:layout_margin="14dp" android:layout_marginTop="12dp" android:layout_marginBottom="8dp"/>
 
-    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvEmployees" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
-        android:paddingStart="14dp" android:paddingEnd="14dp" android:paddingBottom="14dp" android:clipToPadding="false" android:scrollbars="none"/>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="14dp"
+        android:paddingBottom="2dp">
+
+        <LinearLayout style="@style/WeBarCard">
+
+            <TextView
+                style="@style/WeBarLbl"
+                android:text="ENTERED" />
+
+            <TextView
+                android:id="@+id/tvEntered"
+                style="@style/WeBarVal"
+                android:text="0"
+                android:textColor="#16A34A" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="10dp"
+            android:layout_height="1dp" />
+
+        <LinearLayout style="@style/WeBarCard">
+
+            <TextView
+                style="@style/WeBarLbl"
+                android:text="PENDING" />
+
+            <TextView
+                android:id="@+id/tvPending"
+                style="@style/WeBarVal"
+                android:text="0"
+                android:textColor="#B45309" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="10dp"
+            android:layout_height="1dp" />
+
+        <LinearLayout style="@style/WeBarCard">
+
+            <TextView
+                style="@style/WeBarLbl"
+                android:text="DAY TOTAL" />
+
+            <TextView
+                android:id="@+id/tvDayTotal"
+                style="@style/WeBarVal"
+                android:text="₹0"
+                android:textColor="#0F172A" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvCount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="14dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="8dp"
+        android:fontFamily="@font/satoshi_medium"
+        android:text="0 employees"
+        android:textColor="#64748B"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvEmployees"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="14dp"
+        android:scrollbars="none" />
 </LinearLayout>

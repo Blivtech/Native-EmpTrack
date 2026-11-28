@@ -213,6 +213,20 @@ class WeeklyReportViewModel @Inject constructor(
  }
 
 
+    /** Jump to the week (Mon–Sun) that contains the picked date. month is 1-based. */
+    fun goToWeek(year: Int, month: Int, day: Int) {
+        val cal = Calendar.getInstance().apply {
+            set(year, month - 1, day, 0, 0, 0)
+            set(Calendar.MILLISECOND, 0)
+        }
+        // snap back to Monday of that week (Sun=1 … Sat=7)
+        val dow = cal.get(Calendar.DAY_OF_WEEK)
+        val backToMonday = if (dow == Calendar.SUNDAY) 6 else dow - Calendar.MONDAY
+        cal.add(Calendar.DAY_OF_YEAR, -backToMonday)
 
+        val start = cal.time
+        cal.add(Calendar.DAY_OF_WEEK, 6)      // → Sunday
+        updateWeekDates(start, cal.time)       // updates weekStart/weekEnd/weekLabel/weekSubLabel
+    }
 
 }

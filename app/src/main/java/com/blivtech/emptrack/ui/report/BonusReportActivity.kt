@@ -124,7 +124,7 @@ class BonusReportActivity : BaseActivity() {
             row.findViewById<TextView>(R.id.tvEmpMeta).text   = "${entry.empCode} · ${entry.deptName}"
             row.findViewById<TextView>(R.id.tvBonusType).text = entry.bonusType
             row.findViewById<TextView>(R.id.tvDate).text      = formatDate(entry.bonusDate)
-            row.findViewById<TextView>(R.id.tvAmount).text    = "₹${"%,.0f".format(entry.amount)}"
+            row.findViewById<TextView>(R.id.tvAmount).text    = "₹${"%,.0f".format(entry.amount)}${if (entry.settled == 1) " Settled " else ""}"
 
             val remarksLayout = row.findViewById<View>(R.id.layoutRemarks)
             if (entry.remarks.isNotEmpty()) {
@@ -134,9 +134,24 @@ class BonusReportActivity : BaseActivity() {
                 remarksLayout.visibility = View.GONE
             }
 
-            row.findViewById<View>(R.id.ivEdit).setOnClickListener   { showEditDialog(entry) }
-            row.findViewById<View>(R.id.ivDelete).setOnClickListener { showDeleteConfirm(entry) }
+            val ivEdit = row.findViewById<View>(R.id.ivEdit)
+            val ivDelete = row.findViewById<View>(R.id.ivDelete)
 
+            ivEdit.setOnClickListener {
+                showEditDialog(entry)
+            }
+
+            ivDelete.setOnClickListener {
+                showDeleteConfirm(entry)
+            }
+
+            if (entry.settled == 1) {
+                ivEdit.visibility = View.GONE
+                ivDelete.visibility = View.GONE
+            } else {
+                ivEdit.visibility = View.VISIBLE
+                ivDelete.visibility = View.VISIBLE
+            }
             binding.layoutEntries.addView(row)
         }
     }

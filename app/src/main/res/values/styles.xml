@@ -1654,27 +1654,317 @@
     </style>
 
     <!-- ===== Add to res/values/styles.xml ===== -->
-    <style name="OdTile"><item name="android:layout_width">0dp</item><item name="android:layout_weight">1</item><item name="android:layout_height">wrap_content</item><item name="android:orientation">vertical</item><item name="android:gravity">center</item><item name="android:background">@drawable/bg_card</item><item name="android:paddingTop">13dp</item><item name="android:paddingBottom">13dp</item></style>
-    <style name="OdN"><item name="android:layout_width">wrap_content</item><item name="android:layout_height">wrap_content</item><item name="android:textSize">20sp</item><item name="android:textStyle">bold</item><item name="android:fontFamily">@font/satoshi_medium</item></style>
-    <style name="OdL"><item name="android:layout_width">wrap_content</item><item name="android:layout_height">wrap_content</item><item name="android:textSize">9.5sp</item><item name="android:textStyle">bold</item><item name="android:fontFamily">@font/satoshi_medium</item><item name="android:textColor">#94A3B8</item><item name="android:layout_marginTop">2dp</item></style>
-    <style name="OdCC"><item name="android:layout_width">wrap_content</item><item name="android:layout_height">wrap_content</item><item name="android:minWidth">30dp</item><item name="android:gravity">center</item><item name="android:textSize">13sp</item><item name="android:textStyle">bold</item><item name="android:fontFamily">@font/satoshi_medium</item><item name="android:paddingTop">5dp</item><item name="android:paddingBottom">5dp</item><item name="android:paddingStart">7dp</item><item name="android:paddingEnd">7dp</item><item name="android:layout_marginStart">5dp</item></style>
-    <style name="OdEmpty"><item name="android:layout_width">match_parent</item><item name="android:layout_height">wrap_content</item><item name="android:gravity">center</item><item name="android:padding">16dp</item><item name="android:layout_marginStart">14dp</item><item name="android:layout_marginEnd">14dp</item><item name="android:background">@drawable/bg_empty_dash</item><item name="android:textSize">12.5sp</item><item name="android:textStyle">bold</item><item name="android:fontFamily">@font/satoshi_medium</item><item name="android:textColor">#94A3B8</item></style>
+    <style name="OdTile">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/bg_card</item>
+        <item name="android:paddingTop">13dp</item>
+        <item name="android:paddingBottom">13dp</item>
+    </style>
+
+    <style name="OdN">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">@font/satoshi_medium</item>
+    </style>
+
+    <style name="OdL">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">9.5sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">@font/satoshi_medium</item>
+        <item name="android:textColor">#94A3B8</item>
+        <item name="android:layout_marginTop">2dp</item>
+    </style>
+
+    <style name="OdCC">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minWidth">30dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">@font/satoshi_medium</item>
+        <item name="android:paddingTop">5dp</item>
+        <item name="android:paddingBottom">5dp</item>
+        <item name="android:paddingStart">7dp</item>
+        <item name="android:paddingEnd">7dp</item>
+        <item name="android:layout_marginStart">5dp</item>
+    </style>
+
+    <style name="OdEmpty">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center</item>
+        <item name="android:padding">16dp</item>
+        <item name="android:layout_marginStart">14dp</item>
+        <item name="android:layout_marginEnd">14dp</item>
+        <item name="android:background">@drawable/bg_empty_dash</item>
+        <item name="android:textSize">12.5sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">@font/satoshi_medium</item>
+        <item name="android:textColor">#94A3B8</item>
+    </style>
 
     <!-- ===== Add to res/values/styles.xml ===== -->
-    <style name="Su"><item name="android:layout_width">0dp</item><item name="android:layout_weight">1</item><item name="android:layout_height">wrap_content</item><item name="android:orientation">vertical</item><item name="android:gravity">center</item></style>
-    <style name="SuN"><item name="android:layout_width">wrap_content</item><item name="android:layout_height">wrap_content</item><item name="android:textSize">19sp</item><item name="android:textStyle">bold</item><item name="android:fontFamily">@font/satoshi_medium</item></style>
-    <style name="SuL"><item name="android:layout_width">wrap_content</item><item name="android:layout_height">wrap_content</item><item name="android:textSize">11sp</item><item name="android:textStyle">bold</item><item name="android:fontFamily">@font/satoshi_medium</item><item name="android:layout_marginTop">2dp</item></style>
-    <style name="Lg"><item name="android:layout_width">30dp</item><item name="android:layout_height">30dp</item><item name="android:gravity">center</item><item name="android:textSize">13sp</item><item name="android:textStyle">bold</item><item name="android:fontFamily">@font/satoshi_medium</item><item name="android:textColor">#FFFFFF</item><item name="android:layout_marginEnd">6dp</item></style>
-    <style name="LgP" parent="Lg"><item name="android:textColor">#16A34A</item><item name="android:background">@drawable/bg_lg_p</item></style>
-    <style name="SalTile"><item name="android:layout_width">0dp</item><item name="android:layout_weight">1</item><item name="android:layout_height">wrap_content</item><item name="android:orientation">vertical</item><item name="android:gravity">center</item><item name="android:background">@drawable/bg_card</item><item name="android:padding">12dp</item></style>
-    <style name="SalN"><item name="android:layout_width">wrap_content</item><item name="android:layout_height">wrap_content</item><item name="android:textSize">16sp</item><item name="android:textStyle">bold</item><item name="android:fontFamily">@font/satoshi_medium</item></style>
-    <style name="SalL"><item name="android:layout_width">wrap_content</item><item name="android:layout_height">wrap_content</item><item name="android:textSize">9sp</item><item name="android:textStyle">bold</item><item name="android:fontFamily">@font/satoshi_medium</item><item name="android:textColor">#94A3B8</item><item name="android:layout_marginTop">2dp</item></style>
-    <style name="SalChip"><item name="android:layout_width">wrap_content</item><item name="android:layout_height">wrap_content</item><item name="android:textSize">11sp</item><item name="android:textStyle">bold</item><item name="android:fontFamily">@font/satoshi_medium</item><item name="android:textColor">#64748B</item><item name="android:background">@drawable/bg_filter_chip</item><item name="android:paddingStart">13dp</item><item name="android:paddingEnd">13dp</item><item name="android:paddingTop">7dp</item><item name="android:paddingBottom">7dp</item><item name="android:clickable">true</item><item name="android:focusable">true</item></style>
-    <style name="PayBadge"><item name="android:layout_width">wrap_content</item><item name="android:layout_height">wrap_content</item><item name="android:textSize">8.5sp</item><item name="android:textStyle">bold</item><item name="android:fontFamily">@font/satoshi_medium</item><item name="android:paddingStart">9dp</item><item name="android:paddingEnd">9dp</item><item name="android:paddingTop">3dp</item><item name="android:paddingBottom">3dp</item></style>
-    <style name="PayFl"><item name="android:layout_width">wrap_content</item><item name="android:layout_height">wrap_content</item><item name="android:textSize">11sp</item><item name="android:textStyle">bold</item><item name="android:fontFamily">@font/satoshi_medium</item><item name="android:textColor">#64748B</item><item name="android:layout_marginTop">12dp</item><item name="android:layout_marginBottom">8dp</item></style>
-    <style name="DedChip"><item name="android:layout_width">0dp</item><item name="android:layout_weight">1</item><item name="android:layout_height">wrap_content</item><item name="android:gravity">center</item><item name="android:textSize">12.5sp</item><item name="android:textStyle">bold</item><item name="android:fontFamily">@font/satoshi_medium</item><item name="android:textColor">#475569</item><item name="android:background">@drawable/bg_chip_off</item><item name="android:paddingTop">9dp</item><item name="android:paddingBottom">9dp</item><item name="android:clickable">true</item><item name="android:focusable">true</item></style>
+    <style name="Su">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:gravity">center</item>
+    </style>
 
-    <style name="GhostBadge"><item name="android:layout_width">wrap_content</item><item name="android:layout_height">wrap_content</item><item name="android:textSize">8.5sp</item><item name="android:textStyle">bold</item><item name="android:fontFamily">@font/satoshi_medium</item><item name="android:textColor">#FFFFFF</item><item name="android:background">@drawable/bg_ghost_badge</item><item name="android:paddingStart">8dp</item><item name="android:paddingEnd">8dp</item><item name="android:paddingTop">3dp</item><item name="android:paddingBottom">3dp</item></style>
+    <style name="SuN">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">19sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">@font/satoshi_medium</item>
+    </style>
 
+    <style name="SuL">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">@font/satoshi_medium</item>
+        <item name="android:layout_marginTop">2dp</item>
+    </style>
 
+    <style name="Lg">
+        <item name="android:layout_width">30dp</item>
+        <item name="android:layout_height">30dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">@font/satoshi_medium</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:layout_marginEnd">6dp</item>
+    </style>
+
+    <style name="LgP" parent="Lg">
+        <item name="android:textColor">#16A34A</item>
+        <item name="android:background">@drawable/bg_lg_p</item>
+    </style>
+
+    <style name="SalTile">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/bg_card</item>
+        <item name="android:padding">12dp</item>
+    </style>
+
+    <style name="SalN">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">@font/satoshi_medium</item>
+    </style>
+
+    <style name="SalL">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">9sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">@font/satoshi_medium</item>
+        <item name="android:textColor">#94A3B8</item>
+        <item name="android:layout_marginTop">2dp</item>
+    </style>
+
+    <style name="SalChip">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">@font/satoshi_medium</item>
+        <item name="android:textColor">#64748B</item>
+        <item name="android:background">@drawable/bg_filter_chip</item>
+        <item name="android:paddingStart">13dp</item>
+        <item name="android:paddingEnd">13dp</item>
+        <item name="android:paddingTop">7dp</item>
+        <item name="android:paddingBottom">7dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="PayBadge">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">8.5sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">@font/satoshi_medium</item>
+        <item name="android:paddingStart">9dp</item>
+        <item name="android:paddingEnd">9dp</item>
+        <item name="android:paddingTop">3dp</item>
+        <item name="android:paddingBottom">3dp</item>
+    </style>
+
+    <style name="PayFl">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">@font/satoshi_medium</item>
+        <item name="android:textColor">#64748B</item>
+        <item name="android:layout_marginTop">12dp</item>
+        <item name="android:layout_marginBottom">8dp</item>
+    </style>
+
+    <style name="DedChip">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">12.5sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">@font/satoshi_medium</item>
+        <item name="android:textColor">#475569</item>
+        <item name="android:background">@drawable/bg_chip_off</item>
+        <item name="android:paddingTop">9dp</item>
+        <item name="android:paddingBottom">9dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="GhostBadge">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">8.5sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">@font/satoshi_medium</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:background">@drawable/bg_ghost_badge</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:paddingTop">3dp</item>
+        <item name="android:paddingBottom">3dp</item>
+    </style>
+
+    <style name="OtpBox">
+        <item name="android:layout_width">46dp</item>
+        <item name="android:layout_height">54dp</item>
+        <item name="android:layout_marginStart">4dp</item>
+        <item name="android:layout_marginEnd">4dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:maxLength">1</item>
+        <item name="android:inputType">number</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">@font/satoshi_medium</item>
+        <item name="android:textColor">#0F172A</item>
+        <item name="android:background">@drawable/bg_otp_box</item>
+    </style>
+
+    <style name="CycleTab">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:gravity">center</item>
+        <item name="android:padding">9dp</item>
+        <item name="android:textSize">11.5sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">@font/satoshi_medium</item>
+        <item name="android:textColor">@android:color/darker_gray</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <!-- ════════ Add these inside <resources> in your res/values/styles.xml ════════ -->
+
+    <!-- Status option row (Present / Week-off / Leave / Holiday) -->
+    <style name="SelAllOpt">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:background">@drawable/bg_fh_opt</item>
+        <item name="android:padding">14dp</item>
+        <item name="android:layout_marginBottom">10dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <!-- Colored icon square inside an option row -->
+    <style name="SelAllIc">
+        <item name="android:layout_width">34dp</item>
+        <item name="android:layout_height">34dp</item>
+        <item name="android:layout_marginEnd">13dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:fontFamily">@font/satoshi_medium</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="SelAllTx">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <style name="SelAllTitle">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/satoshi_medium</item>
+        <item name="android:textColor">#0F172A</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="SelAllSub">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">1dp</item>
+        <item name="android:fontFamily">@font/satoshi_medium</item>
+        <item name="android:textColor">#94A3B8</item>
+        <item name="android:textSize">11.5sp</item>
+    </style>
+
+    <!-- Full / Half option -->
+    <style name="FhOpt">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:gravity">center</item>
+        <item name="android:padding">17dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="FhRadio">
+        <item name="android:layout_width">18dp</item>
+        <item name="android:layout_height">18dp</item>
+        <item name="android:layout_marginBottom">9dp</item>
+    </style>
+
+    <style name="FhTitle">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/satoshi_medium</item>
+        <item name="android:textColor">#0F172A</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="FhSub">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">3dp</item>
+        <item name="android:fontFamily">@font/satoshi_medium</item>
+        <item name="android:textColor">#94A3B8</item>
+        <item name="android:textSize">11sp</item>
+    </style>
 </resources>

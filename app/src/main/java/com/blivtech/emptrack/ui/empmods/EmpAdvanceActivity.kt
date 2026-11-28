@@ -39,7 +39,7 @@ class EmpAdvanceActivity : RangeBaseActivity() {
             d ?: return@observe
             binding.tvTotal.text = "₹${trim(d.totalAmount)}"; binding.tvTotal.setTextColor(accent)
             binding.tvCount.text = "${d.count} entries"
-            val rows = d.entries.map { EntryListAdapter.Row(it.date, it.remarks, it.amount) }
+            val rows = d.entries.map { EntryListAdapter.Row(it.date, it.remarks, it.amount,null,2,it.recovered) }
             adapter.submit(rows); binding.layoutEmpty.visibility = if (rows.isEmpty()) View.VISIBLE else View.GONE
         }
         lifecycleScope.launch {

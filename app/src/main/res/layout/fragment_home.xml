@@ -18,9 +18,14 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-
+        <include
+            android:id="@+id/chipPlan"
+            layout="@layout/item_plan_chip"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
+            android:layout_marginTop="10dp"
             android:layout_height="wrap_content"
             android:layout_marginBottom="14dp">
 
@@ -68,32 +73,19 @@
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintBottom_toBottomOf="parent" />
 
-            <ImageView
-                android:id="@+id/ivNotification"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:src="@android:drawable/ic_popup_reminder"
-                android:tint="#FFFFFF"
-                android:background="@drawable/bg_circle_white"
-                android:padding="9dp"
+            <TextView
+                android:id="@+id/ivplan"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:background="@drawable/bg_tag_violet"
+                android:gravity="center"
+                android:text="★"
+                android:textColor="#7C3AED"
                 app:layout_constraintEnd_toStartOf="@id/tvAvatar"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintBottom_toBottomOf="parent"
                 android:layout_marginEnd="8dp" />
 
-            <ImageView
-                android:id="@+id/ivSync"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:src="@drawable/ic_nav_home"
-                android:tint="#FFFFFF"
-                android:visibility="gone"
-                android:background="@drawable/bg_circle_white"
-                android:padding="9dp"
-                app:layout_constraintEnd_toStartOf="@id/ivNotification"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent"
-                android:layout_marginEnd="8dp" />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <!-- Company selector -->

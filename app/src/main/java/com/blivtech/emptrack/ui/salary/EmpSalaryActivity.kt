@@ -11,6 +11,7 @@ import androidx.lifecycle.lifecycleScope
 import com.blivtech.emptrack.R
 import com.blivtech.emptrack.data.model.*
 import com.blivtech.emptrack.databinding.ActivityEmpSalaryBinding
+import com.blivtech.emptrack.ui.BaseActivity
 import com.blivtech.emptrack.utils.PreferenceManager
 import com.google.android.material.snackbar.Snackbar
 import dagger.hilt.android.AndroidEntryPoint
@@ -19,7 +20,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class EmpSalaryActivity : AppCompatActivity() {
+class EmpSalaryActivity : BaseActivity() {
 
     private lateinit var binding: ActivityEmpSalaryBinding
     private val vm: EmpSalaryViewModel by viewModels()
@@ -76,7 +77,7 @@ class EmpSalaryActivity : AppCompatActivity() {
             val (mon, yr) = splitPeriod(r.periodLabel, r.periodFrom)
             row.findViewById<TextView>(R.id.tvMon).text = mon
             row.findViewById<TextView>(R.id.tvYr).text = yr
-            row.findViewById<TextView>(R.id.tvPeriod).text = r.periodLabel
+            row.findViewById<TextView>(R.id.tvPeriod).text ="${r.periodFrom} - ${r.periodTo}"
             row.findViewById<TextView>(R.id.tvMeta).text = buildString {
                 append(r.settlementId)
                 if (!r.paidOn.isNullOrBlank()) append(" · ${r.paidOn.take(10)}")
@@ -98,6 +99,16 @@ class EmpSalaryActivity : AppCompatActivity() {
             chev.text = if (open) "▴" else "▾"
             row.findViewById<TextView>(R.id.dEarned).text = "₹${trim(r.grossEarnings)}"
             row.findViewById<TextView>(R.id.dDed).text = "− ₹${trim(r.totalDeductions)}"
+            row.findViewById<TextView>(R.id.dNet).text = "₹${trim(r.netPay)}"
+
+            // previous pending carried into this payment + total payable (only when > 0)
+            val hasPrev = r.previousPending > 0
+            row.findViewById<View>(R.id.rowPrev).visibility = if (hasPrev) View.VISIBLE else View.GONE
+            row.findViewById<TextView>(R.id.dPrev).text = "+ ₹${trim(r.previousPending)}"
+            row.findViewById<View>(R.id.rowPayable).visibility = if (hasPrev) View.VISIBLE else View.GONE
+            val payable = if (r.totalPayable > 0) r.totalPayable else r.netPay + r.previousPending
+            row.findViewById<TextView>(R.id.dPayable).text = "₹${trim(payable)}"
+
             row.findViewById<TextView>(R.id.dPaid).text = "₹${trim(r.settleAmount)}"
             row.findViewById<TextView>(R.id.dPending).text = "₹${trim(r.pendingAmount)}"
             row.findViewById<View>(R.id.btnSlip).setOnClickListener { openSlip(r) }

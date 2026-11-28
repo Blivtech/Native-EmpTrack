@@ -97,9 +97,9 @@ class DailyReportActivity : BaseActivity() {
     // ✅ Render overall totals
     // ─────────────────────────────────
     private fun updateTotals(summaries: List<ShiftAttendanceSummary>) {
-        val totalPresent = summaries.sumOf { it.presentCount }
-        val totalLeave   = summaries.sumOf { it.leaveCount }
-        val totalAll     = summaries.sumOf { it.totalCount }
+        val totalPresent = 0
+        val totalLeave   = 0
+        val totalAll     = 0
 
         binding.tvTotalPresent.text = if (totalPresent > 0)
             totalPresent.toString() else "—"
@@ -152,13 +152,13 @@ class DailyReportActivity : BaseActivity() {
             val tvSubmitBadge = card.findViewById<TextView>(R.id.tvSubmitBadge)
             if (summary.submittedAt != null) {
                 tvSubmitBadge.text = "✓ Submitted"
-                tvSubmitBadge.setBackgroundResource(R.drawable.bg_badge_green)
+                tvSubmitBadge.setBackgroundResource(R.drawable.bg_badge_green_light)
                 tvSubmitBadge.setTextColor(
                     resources.getColor(R.color.green_dark, theme)
                 )
             } else {
                 tvSubmitBadge.text = "⏳ Pending"
-                tvSubmitBadge.setBackgroundResource(R.drawable.bg_badge_amber)
+                tvSubmitBadge.setBackgroundResource(R.drawable.bg_badge_soon)
                 tvSubmitBadge.setTextColor(
                     resources.getColor(R.color.amber_dark, theme)
                 )
@@ -192,8 +192,8 @@ class DailyReportActivity : BaseActivity() {
             val tvHoliday = card.findViewById<TextView>(R.id.tvHolidayCount)
             val pillHoliday = card.findViewById<LinearLayout>(R.id.pillHoliday)
             if (summary.submittedAt != null) {
-                tvPresent.text = summary.presentCount.toString()
-                tvLeave.text   = summary.leaveCount.toString()
+                tvPresent.text = formatNumber(summary.presentCount)
+                tvLeave.text   = formatNumber(summary.leaveCount)
                 tvTotal.text   = summary.totalCount.toString()
                 pillPresent.alpha = 1f
                 pillLeave.alpha   = 1f
@@ -301,4 +301,11 @@ class DailyReportActivity : BaseActivity() {
             out.format(sdf.parse(dateTime) ?: java.util.Date())
         } catch (e: Exception) { dateTime }
     }
-}
+
+    private fun formatNumber(value: Double): String {
+        return if (value % 1.0 == 0.0) {
+            value.toInt().toString()
+        } else {
+            value.toString()
+        }
+    }}

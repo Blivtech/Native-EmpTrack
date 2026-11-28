@@ -146,24 +146,31 @@ class AssignShiftActivity : BaseActivity() {
         refreshLists()
     }
 
-    private fun refreshLists() {
-        // ✅ Apply search filter to unassigned list only
-        val filteredUnassigned = if (searchQuery.isEmpty()) {
-            unassignedEmployees
-        } else {
-            unassignedEmployees.filter {
-                it.name.contains(searchQuery, ignoreCase = true) ||
-                        it.empCode.contains(searchQuery, ignoreCase = true)
-            }
-        }
 
-        assignedAdapter.submitList(assignedEmployees)
+    private fun refreshLists() {
+        val assignedSnapshot = assignedEmployees.toList()
+
+        val filteredUnassigned = unassignedEmployees.filter { emp ->
+            searchQuery.isBlank() ||
+                    emp.name.contains(searchQuery, ignoreCase = true) ||
+                    emp.empCode.contains(searchQuery, ignoreCase = true)
+        }.toList()
+
+        assignedAdapter.submitList(assignedSnapshot)
         unassignedAdapter.submitList(filteredUnassigned)
 
-        binding.tvAssignedCount.text   = assignedEmployees.size.toString()
+        binding.tvAssignedCount.text = assignedEmployees.size.toString()
         binding.tvUnassignedCount.text = unassignedEmployees.size.toString()
-        binding.tvProgress.text =
-            "${assignedEmployees.size}/${assignedEmployees.size + unassignedEmployees.size}"
+
+        val total = assignedEmployees.size + unassignedEmployees.size
+        binding.tvProgress.text = "${assignedEmployees.size}/$total"
+
+        binding.rvAssigned.post {
+            binding.rvAssigned.requestLayout()
+        }
+        binding.rvUnassigned.post {
+            binding.rvUnassigned.requestLayout()
+        }
     }
 
     // ─────────────────────────────────

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
@@ -47,13 +48,14 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp">
 
+                <!-- Title only: date + calendar button moved to the date card below -->
                 <LinearLayout
                     android:id="@+id/layoutTitles"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintEnd_toStartOf="@id/ivCalendar"
+                    app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintBottom_toBottomOf="parent">
 
@@ -65,28 +67,7 @@
                         android:textSize="24sp"
                         android:textStyle="bold"
                         android:textColor="#FFFFFF"/>
-
-                    <TextView
-                        android:id="@+id/tvDate"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/satoshi_medium"
-                        android:textSize="13.5sp"
-                        android:textColor="#CFE0FF"
-                        android:layout_marginTop="2dp"/>
                 </LinearLayout>
-
-                <ImageView
-                    android:id="@+id/ivCalendar"
-                    android:layout_width="42dp"
-                    android:layout_height="42dp"
-                    android:padding="11dp"
-                    android:src="@drawable/ic_calendar"
-                    android:tint="#FFFFFF"
-                    android:background="@drawable/bg_icon_btn"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent"/>
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <!-- Company pill -->
@@ -164,7 +145,125 @@
                 android:paddingTop="18dp"
                 android:paddingBottom="14dp">
 
+                <!-- ───────── Date card ───────── -->
+                <LinearLayout
+                    android:id="@+id/layoutDateCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="22dp"
+                    android:background="@drawable/bg_date_card"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:elevation="4dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="14dp">
+
+                    <!-- Day number tile -->
+                    <LinearLayout
+                        android:layout_width="58dp"
+                        android:layout_height="58dp"
+                        android:layout_marginEnd="14dp"
+                        android:background="@drawable/bg_date_tile"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvDateNum"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/satoshi_medium"
+                            android:includeFontPadding="false"
+                            android:textColor="#FFFFFF"
+                            android:textSize="22sp"
+                            android:textStyle="bold"
+                            tools:text="25"/>
+
+                        <TextView
+                            android:id="@+id/tvDateMon"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            android:fontFamily="@font/satoshi_medium"
+                            android:includeFontPadding="false"
+                            android:letterSpacing="0.14"
+                            android:textColor="#CFE0FF"
+                            android:textSize="10.5sp"
+                            android:textStyle="bold"
+                            tools:text="OCT"/>
+                    </LinearLayout>
+
+                    <!-- Day name + month -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/tvDayName"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:ellipsize="end"
+                                android:fontFamily="@font/satoshi_medium"
+                                android:maxLines="1"
+                                android:textColor="#FFFFFF"
+                                android:textSize="20sp"
+                                android:textStyle="bold"
+                                tools:text="Sunday"/>
+
+                            <TextView
+                                android:id="@+id/tvDateChip"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="8dp"
+                                android:background="@drawable/bg_stat_pill"
+                                android:fontFamily="@font/satoshi_medium"
+                                android:paddingStart="9dp"
+                                android:paddingTop="3dp"
+                                android:paddingEnd="9dp"
+                                android:paddingBottom="3dp"
+                                android:textColor="#FFFFFF"
+                                android:textSize="11sp"
+                                android:textStyle="bold"
+                                android:visibility="gone"
+                                tools:text="Today"
+                                tools:visibility="visible"/>
+                        </LinearLayout>
+
+                        <!-- Same id as before (moved from header) -->
+                        <TextView
+                            android:id="@+id/tvDate"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:fontFamily="@font/satoshi_medium"
+                            android:textColor="#CFE0FF"
+                            android:textSize="13sp"
+                            tools:text="October 2026"/>
+                    </LinearLayout>
+
+                    <!-- Same id as before (moved from header's right corner) -->
+                    <ImageView
+                        android:id="@+id/ivCalendar"
+                        android:layout_width="42dp"
+                        android:layout_height="42dp"
+                        android:layout_marginStart="10dp"
+                        android:padding="11dp"
+                        android:src="@drawable/ic_calendar"
+                        android:tint="#FFFFFF"
+                        android:background="@drawable/bg_icon_btn"
+                        android:contentDescription="Change date"/>
+                </LinearLayout>
+
                 <TextView
+                    android:id="@+id/tvShiftsTitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Today's shifts"

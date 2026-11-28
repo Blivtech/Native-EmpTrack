@@ -15,8 +15,8 @@ interface ShiftDao {
     @Query("SELECT * FROM tbl_shifts WHERE btCode = :btCode AND status = 1")
     fun getShiftsByBtCode(btCode: String): Flow<List<ShiftEntity>>
 
-    @Query("DELETE FROM tbl_shifts WHERE btCode = :btCode")
-    suspend fun deleteByBtCode(btCode: String)
+    @Query("DELETE FROM tbl_shifts")
+    suspend fun deleteAll()
 
     @Query("DELETE FROM tbl_shifts WHERE companyCode = :companyCode")
     suspend fun deleteByCompanyId(companyCode: String)

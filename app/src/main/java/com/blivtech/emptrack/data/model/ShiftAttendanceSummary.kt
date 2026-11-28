@@ -10,8 +10,8 @@ data class ShiftAttendanceSummary(
     val endTime: String,
     val attendanceDate: String,
     val submittedAt: String?,       // null = not submitted
-    val presentCount: Int,
-    val leaveCount: Int,
+    val presentCount: Double,
+    val leaveCount: Double,
     val weekOffCount: Int,
     val holidayCount: Int,
     val totalCount: Int

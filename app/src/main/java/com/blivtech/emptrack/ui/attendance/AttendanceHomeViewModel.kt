@@ -107,4 +107,6 @@ class AttendanceHomeViewModel @Inject constructor(
 
     // ✅ Returns the SELECTED date (used by openMarkAttendance)
     fun getTodayDate(): String = _selectedDate.value ?: dateFmt.format(Date())
+
+
 }

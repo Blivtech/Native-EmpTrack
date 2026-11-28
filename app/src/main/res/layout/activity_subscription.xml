@@ -1,64 +1,452 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="#EEF2F8">
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#EEF2F8">
 
-    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
-      <ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:scrollbars="none" android:clipToPadding="false" android:paddingBottom="120dp">
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@+id/payBar"
+        android:scrollbars="none">
 
-          <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
-              android:background="@drawable/bg_head_blue" android:paddingTop="42dp" android:paddingBottom="24dp" android:paddingStart="18dp" android:paddingEnd="18dp" android:gravity="center_horizontal">
-              <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
-                  <ImageView android:id="@+id/ivBack" android:layout_width="36dp" android:layout_height="36dp" android:src="@drawable/ic_arrow_back" android:tint="#FFFFFF" android:padding="8dp" android:background="@drawable/bg_icon_btn" android:clickable="true" android:focusable="true"/>
-                  <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Subscription" android:fontFamily="@font/satoshi_medium" android:textSize="19sp" android:textStyle="bold" android:textColor="#FFFFFF" android:layout_marginStart="10dp"/>
-              </LinearLayout>
-              <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Choose your plan" android:fontFamily="@font/satoshi_medium" android:textSize="22sp" android:textStyle="bold" android:textColor="#FFFFFF" android:layout_marginTop="14dp"/>
-              <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Unlock Emp One for your factory" android:fontFamily="@font/satoshi_medium" android:textSize="12.5sp" android:textColor="#CFE0FF" android:layout_marginTop="5dp"/>
-          </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="14dp">
 
-          <!-- plan tabs -->
-          <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"
-              android:background="@drawable/bg_card" android:padding="5dp" android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:layout_marginTop="-16dp">
-              <TextView android:id="@+id/ptStandard" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Standard" android:gravity="center" android:padding="11dp" android:fontFamily="@font/satoshi_medium" android:textSize="14sp" android:textStyle="bold" android:background="@drawable/bg_tab_blue" android:textColor="#FFFFFF" android:clickable="true" android:focusable="true"/>
-              <TextView android:id="@+id/ptPremium" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Premium ★" android:gravity="center" android:padding="11dp" android:fontFamily="@font/satoshi_medium" android:textSize="14sp" android:textStyle="bold" android:background="@drawable/bg_tab_off" android:textColor="#64748B" android:clickable="true" android:focusable="true"/>
-          </LinearLayout>
+            <!-- header -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_gradient"
+                android:orientation="vertical"
+                android:paddingStart="16dp"
+                android:paddingTop="42dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="20dp">
 
-          <!-- trial banner -->
-          <LinearLayout android:id="@+id/trialCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical"
-              android:background="@drawable/bg_trial" android:padding="12dp" android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:layout_marginTop="14dp">
-              <TextView android:layout_width="34dp" android:layout_height="34dp" android:gravity="center" android:text="✦" android:textColor="#FFFFFF" android:textSize="16sp" android:background="@drawable/bg_trial_ic" android:layout_marginEnd="10dp"/>
-              <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
-                  <TextView android:id="@+id/trialTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Start with a 7-day free trial" android:fontFamily="@font/satoshi_medium" android:textSize="13.5sp" android:textStyle="bold" android:textColor="#065F46"/>
-                  <TextView android:id="@+id/trialSub" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="No charge today · cancel anytime" android:fontFamily="@font/satoshi_medium" android:textSize="11sp" android:textStyle="bold" android:textColor="#059669" android:layout_marginTop="1dp"/>
-              </LinearLayout>
-              <TextView android:id="@+id/trialBadge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="FREE 7 DAYS" android:fontFamily="@font/satoshi_medium" android:textSize="10sp" android:textStyle="bold" android:textColor="#065F46" android:background="@drawable/bg_trial_badge" android:paddingStart="9dp" android:paddingEnd="9dp" android:paddingTop="3dp" android:paddingBottom="3dp"/>
-          </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
-          <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Base price" android:layout_gravity="center_horizontal" android:fontFamily="@font/satoshi_medium" android:textSize="12sp" android:textStyle="bold" android:textColor="#94A3B8" android:layout_marginTop="16dp"/>
-          <TextView android:id="@+id/tvBase" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" android:fontFamily="@font/satoshi_medium" android:textSize="15sp" android:textStyle="bold" android:textColor="#0F172A" android:layout_marginTop="2dp"/>
+                    <ImageView
+                        android:id="@+id/ivBack"
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:background="@drawable/bg_field_chip_ghost"
+                        android:padding="7dp"
+                        android:src="@drawable/ic_arrow_back"
+                        android:tint="#FFFFFF" />
 
-          <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="BILLING CYCLE" android:fontFamily="@font/satoshi_medium" android:textSize="12sp" android:textStyle="bold" android:textColor="#64748B" android:layout_marginStart="16dp" android:layout_marginTop="18dp" android:layout_marginBottom="10dp"/>
-          <LinearLayout android:id="@+id/cyclesContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingStart="14dp" android:paddingEnd="14dp"/>
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="11dp"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/satoshi_medium"
+                        android:text="Choose Plan"
+                        android:textColor="#FFFFFF"
+                        android:textSize="19sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
 
-          <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/bg_card" android:padding="15dp" android:layout_marginStart="14dp" android:layout_marginEnd="14dp" android:layout_marginTop="6dp">
-              <TextView android:id="@+id/tvFeatHead" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="STANDARD INCLUDES" android:fontFamily="@font/satoshi_medium" android:textSize="12.5sp" android:textStyle="bold" android:textColor="#334155" android:layout_marginBottom="8dp"/>
-              <TextView style="@style/Feat" android:text="✓  Attendance &amp; shifts"/>
-              <TextView style="@style/Feat" android:text="✓  Work entry &amp; piece-rate"/>
-              <TextView style="@style/Feat" android:text="✓  Salary, advance, OT &amp; bonus"/>
-              <TextView style="@style/Feat" android:text="✓  Reports &amp; PDF export"/>
-          </LinearLayout>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:fontFamily="@font/satoshi_medium"
+                    android:gravity="center"
+                    android:text="Simple, transparent pricing"
+                    android:textColor="#FFFFFF"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- ✅ CURRENT PLAN card -->
+            <LinearLayout
+                android:id="@+id/currentPlanCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="14dp"
+                android:layout_marginBottom="0dp"
+                android:background="@drawable/bg_card"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="14dp"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/satoshi_medium"
+                        android:text="CURRENT PLAN"
+                        android:textColor="#94A3B8"
+                        android:textSize="9.5sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvCurrentPlan"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:fontFamily="@font/satoshi_medium"
+                        android:textColor="#0F172A"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvCurrentExpiry"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="@font/satoshi_medium"
+                        android:textColor="#64748B"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvCurrentStatus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/satoshi_medium"
+                    android:paddingStart="11dp"
+                    android:paddingTop="4dp"
+                    android:paddingEnd="11dp"
+                    android:paddingBottom="4dp"
+                    android:textSize="9sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- trial / expired / pending banner -->
+            <LinearLayout
+                android:id="@+id/trialBanner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="14dp"
+                android:layout_marginBottom="0dp"
+                android:background="@drawable/bg_trial"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="12dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:layout_marginEnd="10dp"
+                    android:background="@drawable/bg_trial_ic"
+                    android:gravity="center"
+                    android:text="⏳" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvTrialText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/satoshi_medium"
+                        android:text="Trial"
+                        android:textColor="#92400E"
+                        android:textSize="12.5sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvTrialSub"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/satoshi_medium"
+                        android:textColor="#B45309"
+                        android:textSize="10px" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- cycle tabs -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="14dp"
+                android:layout_marginBottom="0dp"
+                android:background="@drawable/bg_cycle_container"
+                android:orientation="horizontal"
+                android:padding="4dp">
+
+                <TextView
+                    android:id="@+id/tabQuarterly"
+                    style="@style/CycleTab"
+                    android:text="Quarterly" />
+
+                <TextView
+                    android:id="@+id/tabHalf"
+                    style="@style/CycleTab"
+                    android:text="Half-Yearly" />
+
+                <TextView
+                    android:id="@+id/tabYearly"
+                    style="@style/CycleTab"
+                    android:background="@drawable/bg_cycle_sel"
+                    android:text="Yearly"
+                    android:textColor="#1D4ED8" />
+            </LinearLayout>
+
+            <!-- Standard -->
+            <LinearLayout
+                android:id="@+id/cardStandard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="14dp"
+                android:layout_marginBottom="0dp"
+                android:background="@drawable/bg_plan"
+                android:clickable="true"
+                android:focusable="true"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/satoshi_medium"
+                        android:text="Standard"
+                        android:textColor="#0F172A"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <View
+                        android:id="@+id/radioStandard"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:background="@drawable/bg_radio_off" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="bottom"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvStdPrice"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/satoshi_medium"
+                        android:text="₹0"
+                        android:textColor="#0F172A"
+                        android:textSize="26sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvStdPer"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:layout_marginBottom="4dp"
+                        android:text="/ year"
+                        android:textColor="#94A3B8"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvStdStrike"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:layout_marginBottom="4dp"
+                        android:textColor="#94A3B8"
+                        android:textSize="12sp"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:fontFamily="@font/satoshi_medium"
+                    android:lineSpacingExtra="6dp"
+                    android:text="✓ 1 company · up to 20 employees\n✓ Attendance tracking\n✓ Daily / Weekly / Monthly reports"
+                    android:textColor="#334155"
+                    android:textSize="12.5sp" />
+            </LinearLayout>
+
+            <!-- Premium -->
+            <LinearLayout
+                android:id="@+id/cardPremium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="14dp"
+                android:layout_marginBottom="0dp"
+                android:background="@drawable/bg_plan_sel_prem"
+                android:clickable="true"
+                android:focusable="true"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/satoshi_medium"
+                        android:text="Premium"
+                        android:textColor="#7C3AED"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <View
+                        android:id="@+id/radioPremium"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:background="@drawable/bg_radio_on_prem" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="bottom"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvPremPrice"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/satoshi_medium"
+                        android:text="₹0"
+                        android:textColor="#0F172A"
+                        android:textSize="26sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvPremPer"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:layout_marginBottom="4dp"
+                        android:text="/ year"
+                        android:textColor="#94A3B8"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvPremStrike"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:layout_marginBottom="4dp"
+                        android:textColor="#94A3B8"
+                        android:textSize="12sp"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:fontFamily="@font/satoshi_medium"
+                    android:lineSpacingExtra="6dp"
+                    android:text="✓ Multiple companies · unlimited employees\n✓ Work-based (piece-rate) employees\n✓ Everything in Standard + priority support"
+                    android:textColor="#334155"
+                    android:textSize="12.5sp" />
+            </LinearLayout>
+
+            <ProgressBar
+                android:id="@+id/progressBar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="16dp"
+                android:indeterminateTint="#2563EB"
+                android:visibility="gone" />
         </LinearLayout>
-      </ScrollView>
+    </ScrollView>
 
-      <!-- sticky pay bar -->
-      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="bottom" android:orientation="vertical" android:background="#FFFFFF" android:padding="14dp" android:elevation="12dp">
-          <TextView android:id="@+id/ctaTrial" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Start 7-day free trial" android:gravity="center" android:fontFamily="@font/satoshi_medium" android:textSize="15sp" android:textStyle="bold" android:textColor="#FFFFFF" android:background="@drawable/bg_btn_green" android:padding="15dp" android:layout_marginBottom="9dp" android:clickable="true" android:focusable="true"/>
-          <TextView android:id="@+id/orPay" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="or pay now" android:gravity="center" android:fontFamily="@font/satoshi_medium" android:textSize="11sp" android:textStyle="bold" android:textColor="#94A3B8" android:layout_marginBottom="8dp"/>
-          <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="10dp">
-              <TextView android:id="@+id/tvPayLabel" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="12sp" android:textStyle="bold" android:textColor="#64748B"/>
-              <TextView android:id="@+id/tvPayTotal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="@font/satoshi_medium" android:textSize="20sp" android:textStyle="bold" android:textColor="#0F172A"/>
-          </LinearLayout>
-          <TextView android:id="@+id/cta" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Subscribe" android:gravity="center" android:fontFamily="@font/satoshi_medium" android:textSize="15sp" android:textStyle="bold" android:textColor="#FFFFFF" android:background="@drawable/bg_btn_blue" android:padding="16dp" android:clickable="true" android:focusable="true"/>
-      </LinearLayout>
-    </FrameLayout>
-</LinearLayout>
+    <!-- pay bar -->
+    <LinearLayout
+        android:id="@+id/payBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:background="#FFFFFF"
+        android:elevation="12dp"
+        android:orientation="vertical"
+        android:padding="14dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="9dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvPaySummary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="@font/satoshi_medium"
+                android:text="PREMIUM · Yearly"
+                android:textColor="#64748B"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvPayAmount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/satoshi_medium"
+                android:text="₹0"
+                android:textColor="#0F172A"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSubscribe"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:background="@drawable/bg_btn_primary"
+            android:text="Subscribe"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            app:backgroundTint="@null"
+            app:elevation="0dp" />
+
+        <TextView
+            android:id="@+id/tvHistory"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:fontFamily="@font/satoshi_medium"
+            android:padding="8dp"
+            android:text="View billing history"
+            android:textColor="#2563EB"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+</RelativeLayout>

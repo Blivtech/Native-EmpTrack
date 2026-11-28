@@ -14,9 +14,12 @@ import java.text.NumberFormat
 import java.util.Locale
 
 /**
- * calcType : 1 = ATTENDANCE, 2 = WORK
- * salaryType : 1 = DAILY, 2 = FIXED   (WORK forces DAILY — Fixed disabled)
- * paidType : 1 = DAILY, 2 = WEEKLY, 3 = MONTHLY
+ * calcType   : 1 = ATTENDANCE, 2 = WORK
+ * salaryType : 1 = DAILY, 2 = FIXED
+ * paidType   : 1 = DAILY, 2 = WEEKLY, 3 = MONTHLY
+ *
+ * WORK → salaryType forced to DAILY, Salary Type section + Amount section are GONE,
+ *        amount is not required (returned as 0.0).
  */
 class SalaryBottomSheet(
     private val selectedCalcType: Int? = null,
@@ -37,6 +40,8 @@ class SalaryBottomSheet(
     private var salaryType = selectedType ?: 1       // default Daily
     private var paidType = selectedPaidType ?: 1     // default Daily
 
+    private val isWork get() = calcType == 2
+
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         binding = BottomsheetSalaryBinding.inflate(inflater, container, false)
         return binding.root
@@ -44,8 +49,8 @@ class SalaryBottomSheet(
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        selectedAmount?.let { binding.etAmount.setText(it.toString()) }
-        applyCalc(calcType)      // may force salaryType to Daily if Work
+        selectedAmount?.takeIf { it > 0 }?.let { binding.etAmount.setText(it.toString()) }
+        applyCalc(calcType)      // forces Daily + hides sections if Work
         applyType(salaryType)
         applyPaid(paidType)
         updateSuffix()
@@ -60,12 +65,9 @@ class SalaryBottomSheet(
         binding.layoutCalcAttendance.setOnClickListener { calcType = 1; applyCalc(1); updateSummary() }
         binding.layoutCalcWork.setOnClickListener       { calcType = 2; applyCalc(2); updateSummary() }
 
-        // Salary type (blocked to Daily when Work)
+        // Salary type (section is hidden for Work, so no guard needed)
         binding.layoutTypeDaily.setOnClickListener { salaryType = 1; applyType(1); updateSuffix(); updateSummary() }
-        binding.layoutTypeFixed.setOnClickListener {
-            if (calcType == 2) return@setOnClickListener   // ✅ Work → Fixed not allowed
-            salaryType = 2; applyType(2); updateSuffix(); updateSummary()
-        }
+        binding.layoutTypeFixed.setOnClickListener { salaryType = 2; applyType(2); updateSuffix(); updateSummary() }
 
         // Paid type
         binding.layoutPaidDaily.setOnClickListener   { paidType = 1; applyPaid(1); updateSummary() }
@@ -79,8 +81,17 @@ class SalaryBottomSheet(
         })
 
         binding.btnConfirmSalary.setOnClickListener {
-            val amount = binding.etAmount.text.toString().toDoubleOrNull()
-            if (amount == null || amount <= 0) { binding.tilAmount.error = "Enter a valid amount"; return@setOnClickListener }
+            val amount: Double
+            if (isWork) {
+                amount = 0.0                       // ✅ Work → amount not needed
+            } else {
+                val entered = binding.etAmount.text.toString().toDoubleOrNull()
+                if (entered == null || entered <= 0) {
+                    binding.tilAmount.error = "Enter a valid amount"
+                    return@setOnClickListener
+                }
+                amount = entered
+            }
             binding.tilAmount.error = null
             onConfirmed(
                 calcType, calcName(calcType),
@@ -102,12 +113,19 @@ class SalaryBottomSheet(
     private fun applyCalc(type: Int) {
         sel(binding.layoutCalcAttendance, binding.tvCalcAttT, binding.tvCalcAttS, type == 1)
         sel(binding.layoutCalcWork, binding.tvCalcWorkT, binding.tvCalcWorkS, type == 2)
-        // ✅ WORK forces Daily and disables Fixed
-        val workLocked = type == 2
-        if (workLocked && salaryType == 2) { salaryType = 1; applyType(1); updateSuffix() }
-        binding.layoutTypeFixed.isEnabled = !workLocked
-        binding.layoutTypeFixed.alpha = if (workLocked) 0.4f else 1f
-        binding.tvTypeNote.visibility = if (workLocked) View.VISIBLE else View.GONE
+
+        val work = type == 2
+        if (work) {
+            // ✅ Work → Daily by default
+            salaryType = 1
+            applyType(1)
+            updateSuffix()
+            binding.tilAmount.error = null
+        }
+        // ✅ Work → hide Salary Type and Amount sections
+        val vis = if (work) View.GONE else View.VISIBLE
+        binding.layoutSalaryTypeSection.visibility = vis
+        binding.layoutAmountSection.visibility = vis
     }
 
     private fun applyType(type: Int) {
@@ -126,12 +144,16 @@ class SalaryBottomSheet(
     }
 
     private fun updateSummary() {
-        val amount = binding.etAmount.text.toString().toDoubleOrNull() ?: 0.0
-        val fmt = NumberFormat.getNumberInstance(Locale("en", "IN"))
         binding.tvSumCalc.text = calcName(calcType)
         binding.tvSumType.text = typeName(salaryType)
         binding.tvSumPaid.text = paidName(paidType)
-        binding.tvSumAmount.text = "₹ ${fmt.format(amount)}"
+        binding.tvSumAmount.text = if (isWork) {
+            "As per work"
+        } else {
+            val amount = binding.etAmount.text.toString().toDoubleOrNull() ?: 0.0
+            val fmt = NumberFormat.getNumberInstance(Locale("en", "IN"))
+            "₹ ${fmt.format(amount)}"
+        }
     }
 
     private fun calcName(t: Int) = if (t == 2) "Work" else "Attendance"

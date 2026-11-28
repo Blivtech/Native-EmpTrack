@@ -30,10 +30,13 @@ import com.blivtech.emptrack.ui.company.CompanyListActivity
 import com.blivtech.emptrack.ui.login.LoginActivity
 import com.blivtech.emptrack.ui.profile.ProfileActivity
 import com.blivtech.emptrack.ui.profile.SettingsActivity
+import com.blivtech.emptrack.ui.subscription.SubscriptionActivity
+import com.blivtech.emptrack.ui.update.ForceUpdateActivity
 import com.blivtech.emptrack.utils.PreferenceManager
 import com.blivtech.emptrack.utils.Resource
 import com.blivtech.emptrack.utils.SyncEventBus
-import com.google.firebase.crashlytics.FirebaseCrashlytics
+import com.blivtech.emptrack.utils.UpdateManager
+import com.google.firebase.messaging.BuildConfig
 import com.google.firebase.messaging.FirebaseMessaging
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.first
@@ -54,6 +57,8 @@ class HomeActivity : BaseActivity() {
     @Inject
     lateinit var preferenceManager: PreferenceManager
 
+    private lateinit var updateManager: UpdateManager
+    private val REQ_UPDATE = 1001
     private var btCode = ""
     private val fromLogin by lazy { intent.getBooleanExtra("fromLogin", false) }
 
@@ -61,7 +66,8 @@ class HomeActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityHomeBinding.inflate(layoutInflater)
         setContentView(binding.root)
-
+        updateManager = UpdateManager(this, REQ_UPDATE)
+        updateManager.checkForUpdate()
 
         setupNavController()
         setupBottomNav()
@@ -95,9 +101,7 @@ class HomeActivity : BaseActivity() {
         navController = navHostFragment.navController
     }
 
-    // ─────────────────────────────────
-    // ✅ Bottom nav — manual mapping (menu ids ≠ destination ids)
-    // ─────────────────────────────────
+
     private fun setupBottomNav() {
         binding.bottomNav.setOnItemSelectedListener { item ->
             when (item.itemId) {
@@ -119,6 +123,20 @@ class HomeActivity : BaseActivity() {
                 }
                 else -> false
             }
+        }
+
+        // ✅ Keep the highlighted tab in sync with the screen shown — also when a screen is opened
+        //    from code (Home tiles, Missed Dates → Mark) or by pressing back.
+        //    isChecked only moves the highlight; it does not fire the listener above.
+        navController.addOnDestinationChangedListener { _, destination, _ ->
+            val itemId = when (destination.id) {
+                R.id.homeFragment       -> R.id.nav_home
+                R.id.attendanceFragment -> R.id.nav_attendance
+                R.id.employeeFragment   -> R.id.nav_employee
+                R.id.reportsFragment    -> R.id.nav_reports
+                else -> return@addOnDestinationChangedListener
+            }
+            binding.bottomNav.menu.findItem(itemId)?.isChecked = true
         }
     }
 
@@ -150,6 +168,11 @@ class HomeActivity : BaseActivity() {
         binding.layout.menuSettings.setOnClickListener {
             binding.drawerLayout.closeDrawer(GravityCompat.END)
             startActivity(Intent(this, SettingsActivity::class.java))
+        }
+
+        binding.layout.menuplan.setOnClickListener {
+            binding.drawerLayout.closeDrawer(GravityCompat.END)
+            startActivity(Intent(this, SubscriptionActivity::class.java))
         }
         binding.layout.menuHelp.setOnClickListener {
             binding.drawerLayout.closeDrawer(GravityCompat.END)
@@ -276,7 +299,7 @@ class HomeActivity : BaseActivity() {
                         ?.savedStateHandle
                         ?.set("refreshHome", true)
 
-                  //  navController.navigate(R.id.homeFragment)
+                    //  navController.navigate(R.id.homeFragment)
                 }
                 is Resource.Error -> {
                     syncDialogBinding.progressBar.progress = 0
@@ -313,5 +336,28 @@ class HomeActivity : BaseActivity() {
         } else if (!navController.popBackStack()) {
             super.onBackPressed()
         }
+    }
+
+
+    override fun onResume() {
+        super.onResume()
+        updateManager.resumeIfUpdating()        // ← Google requires resuming an in-progress IMMEDIATE update
+
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        updateManager.handleResult(requestCode, resultCode) {
+            openForceUpdate()                       // ← HERE: user cancelled or the update failed
+        }
+    }
+
+    private fun openForceUpdate(latest: String = "") {
+        startActivity(Intent(this, ForceUpdateActivity::class.java).apply {
+            putExtra("currentVersion", "v${BuildConfig.VERSION_NAME}")
+            putExtra("latestVersion", latest)
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        })
+        finish()
     }
 }

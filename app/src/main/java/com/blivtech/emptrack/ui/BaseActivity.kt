@@ -2,6 +2,7 @@ package com.blivtech.emptrack.ui
 
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ActivityInfo
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
@@ -23,6 +24,7 @@ abstract class BaseActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
 
         setupFullscreen()
 
@@ -54,9 +56,6 @@ abstract class BaseActivity : AppCompatActivity() {
         stopNetworkMonitoring()
     }
 
-    // ---------------------------------------------------------
-    // FULLSCREEN
-    // ---------------------------------------------------------
 
     private fun setupFullscreen() {
 

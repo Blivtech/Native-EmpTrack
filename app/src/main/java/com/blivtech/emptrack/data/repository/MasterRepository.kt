@@ -2,14 +2,11 @@ package com.blivtech.emptrack.data.repository
 
 import com.blivtech.emptrack.data.local.dao.*
 import com.blivtech.emptrack.data.local.entity.*
-import com.blivtech.emptrack.data.model.ProductRequestDto
 import com.blivtech.emptrack.data.network.ApiService
 import com.blivtech.emptrack.ui.home.SyncResult
 import com.blivtech.emptrack.utils.PreferenceManager
 import com.blivtech.emptrack.utils.Resource
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.withContext
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -33,12 +30,12 @@ class MasterRepository @Inject constructor(
                     val data = body.data
 
                     // Clear old data
-                    companyDao.deleteByBtCode(btCode)
-                    shiftDao.deleteByBtCode(btCode)
-                    departmentDao.deleteByBtCode(btCode)
-                    designationDao.deleteByBtCode(btCode)
-                    productDao.deleteAllProducts(btCode)
-                    productDao.deleteAllProcesses(btCode)
+                    companyDao.deleteAll()
+                    shiftDao.deleteAll()
+                    departmentDao.deleteAll()
+                    designationDao.deleteAll()
+                    productDao.deleteAllProducts()
+                    productDao.deleteAllProcesses()
                     // Save companies
                     val companies = data.companies.map { c ->
                         CompanyEntity(

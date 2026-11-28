@@ -3,7 +3,7 @@ package com.blivtech.emptrack.data.model
 // ---- Attendance ----
 data class EmpAttendance(
     val empCode: String = "", val empName: String = "", val month: String = "",
-    val present: Int = 0, val leave: Int = 0, val holiday: Int = 0, val weekOff: Int = 0,
+    val present: Double = 0.0, val leave: Double =0.0, val holiday: Int = 0, val weekOff: Int = 0,
     val attendancePercent: Int = 0,
     val days: List<AttDay> = emptyList()
 )
@@ -43,6 +43,7 @@ data class AdvanceItem(
     val entryNo: String = "",
     val date: String = "",
     val amount: Double = 0.0,
+    val recovered: Double = 0.0,
     val remarks: String = ""
 )
 
@@ -60,6 +61,7 @@ data class OvertimeItem(
     val hours: Double = 0.0,
     val rate: Double = 0.0,
     val amount: Double = 0.0,
+    val settled: Int = 1,
     val remarks: String = ""
 )
 
@@ -73,5 +75,6 @@ data class BonusItem(
     val date: String = "",
     val bonusType: String = "",
     val amount: Double = 0.0,
+    val settled: Int = 1,
     val remarks: String = ""
 )

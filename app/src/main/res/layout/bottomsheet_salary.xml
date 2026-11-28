@@ -124,149 +124,146 @@
         </LinearLayout>
     </LinearLayout>
 
-    <!-- ✅ SALARY TYPE (Daily / Fixed) -->
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginBottom="8dp"
-        android:fontFamily="@font/satoshi_medium"
-        android:letterSpacing="0.05"
-        android:text="SALARY TYPE"
-        android:textColor="#757575"
-        android:textSize="@dimen/text_caption_small"
-        android:textStyle="bold" />
-
+    <!-- ✅ SALARY TYPE SECTION (Daily / Fixed) — GONE when Work -->
     <LinearLayout
+        android:id="@+id/layoutSalaryTypeSection"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="14dp"
-        android:layout_marginEnd="14dp"
-        android:layout_marginBottom="4dp"
-        android:orientation="horizontal"
-        android:weightSum="2">
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginBottom="8dp"
+            android:fontFamily="@font/satoshi_medium"
+            android:letterSpacing="0.05"
+            android:text="SALARY TYPE"
+            android:textColor="#757575"
+            android:textSize="@dimen/text_caption_small"
+            android:textStyle="bold" />
 
         <LinearLayout
-            android:id="@+id/layoutTypeDaily"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="5dp"
-            android:layout_weight="1"
-            android:background="@drawable/bg_salary_type_selected"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:padding="11dp">
-
-            <TextView
-                android:id="@+id/tvTypeDailyT"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/satoshi_medium"
-                android:text="Daily"
-                android:textColor="#0C447C"
-                android:textSize="@dimen/text_caption_md"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tvTypeDailyS"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="1dp"
-                android:fontFamily="@font/satoshi_medium"
-                android:text="By days worked"
-                android:textColor="#185FA5"
-                android:textSize="@dimen/text_caption_small" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/layoutTypeFixed"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:background="@drawable/bg_salary_type"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:padding="11dp">
-
-            <TextView
-                android:id="@+id/tvTypeFixedT"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/satoshi_medium"
-                android:text="Fixed"
-                android:textColor="#212121"
-                android:textSize="@dimen/text_caption_md"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tvTypeFixedS"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="1dp"
-                android:fontFamily="@font/satoshi_medium"
-                android:text="Flat − leave"
-                android:textColor="#757575"
-                android:textSize="@dimen/text_caption_small" />
-        </LinearLayout>
-    </LinearLayout>
-    <!-- note shown when Work forces Daily -->
-    <TextView
-        android:id="@+id/tvTypeNote"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginBottom="14dp"
-        android:fontFamily="@font/satoshi_medium"
-        android:text="Work is always Daily"
-        android:textColor="#9AA0A6"
-        android:textSize="@dimen/text_caption_small"
-        android:visibility="gone" />
-
-    <View
-        android:layout_width="0dp"
-        android:layout_height="8dp"
-        android:visibility="visible" />
-
-    <!-- SALARY AMOUNT -->
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginBottom="8dp"
-        android:fontFamily="@font/satoshi_medium"
-        android:letterSpacing="0.05"
-        android:text="SALARY AMOUNT"
-        android:textColor="#757575"
-        android:textSize="@dimen/text_caption_small"
-        android:textStyle="bold" />
-
-    <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/tilAmount"
-        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="14dp"
-        android:layout_marginEnd="14dp"
-        android:layout_marginBottom="16dp"
-        android:hint="Enter amount *"
-        app:boxCornerRadiusBottomEnd="4dp"
-        app:boxCornerRadiusBottomStart="4dp"
-        app:boxCornerRadiusTopEnd="4dp"
-        app:boxCornerRadiusTopStart="4dp"
-        app:boxStrokeColor="#1565C0"
-        app:hintTextColor="#1565C0"
-        app:prefixText="₹ "
-        app:suffixText="/ day">
-
-        <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/etAmount"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="14dp"
+            android:layout_marginBottom="16dp"
+            android:orientation="horizontal"
+            android:weightSum="2">
+
+            <LinearLayout
+                android:id="@+id/layoutTypeDaily"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="5dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_salary_type_selected"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="11dp">
+
+                <TextView
+                    android:id="@+id/tvTypeDailyT"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/satoshi_medium"
+                    android:text="Daily"
+                    android:textColor="#0C447C"
+                    android:textSize="@dimen/text_caption_md"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvTypeDailyS"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:fontFamily="@font/satoshi_medium"
+                    android:text="By days worked"
+                    android:textColor="#185FA5"
+                    android:textSize="@dimen/text_caption_small" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/layoutTypeFixed"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/bg_salary_type"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="11dp">
+
+                <TextView
+                    android:id="@+id/tvTypeFixedT"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/satoshi_medium"
+                    android:text="Fixed"
+                    android:textColor="#212121"
+                    android:textSize="@dimen/text_caption_md"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvTypeFixedS"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:fontFamily="@font/satoshi_medium"
+                    android:text="Flat − leave"
+                    android:textColor="#757575"
+                    android:textSize="@dimen/text_caption_small" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- ✅ SALARY AMOUNT SECTION — GONE when Work -->
+    <LinearLayout
+        android:id="@+id/layoutAmountSection"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginBottom="8dp"
             android:fontFamily="@font/satoshi_medium"
-            android:imeOptions="actionDone"
-            android:inputType="numberDecimal"
-            android:textSize="@dimen/text_caption_md" />
-    </com.google.android.material.textfield.TextInputLayout>
+            android:letterSpacing="0.05"
+            android:text="SALARY AMOUNT"
+            android:textColor="#757575"
+            android:textSize="@dimen/text_caption_small"
+            android:textStyle="bold" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilAmount"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="14dp"
+            android:layout_marginBottom="16dp"
+            android:hint="Enter amount *"
+            app:boxCornerRadiusBottomEnd="4dp"
+            app:boxCornerRadiusBottomStart="4dp"
+            app:boxCornerRadiusTopEnd="4dp"
+            app:boxCornerRadiusTopStart="4dp"
+            app:boxStrokeColor="#1565C0"
+            app:hintTextColor="#1565C0"
+            app:prefixText="₹ "
+            app:suffixText="/ day">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etAmount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/satoshi_medium"
+                android:imeOptions="actionDone"
+                android:inputType="numberDecimal"
+                android:textSize="@dimen/text_caption_md" />
+        </com.google.android.material.textfield.TextInputLayout>
+    </LinearLayout>
 
     <!-- PAID TYPE -->
     <TextView

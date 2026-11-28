@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.blivtech.emptrack.R
 import com.blivtech.emptrack.data.model.ShiftStatusResponse
 import com.blivtech.emptrack.databinding.ItemAttendanceShiftCardBinding
+import kotlin.math.roundToInt
 
 class ShiftCardAdapter(
     private val onMarkClick: (ShiftCardItem) -> Unit,
@@ -46,10 +47,19 @@ class ShiftCardAdapter(
 
         // ── Marked ──
         private fun bindMarked(item: ShiftCardItem, status: ShiftStatusResponse) {
-            val total = status.presentCount.toInt() + status.absentCount +
-                    status.weekoffCount + status.leaveCount + status.holidayCount
-            val present = status.presentCount.toInt()
-            val pct = if (total > 0) present * 100 / total else 0
+            val total = status.presentCount.toDouble() +
+                    status.absentCount.toDouble() +
+                    status.weekoffCount.toDouble() +
+                    status.leaveCount.toDouble() +
+                    status.holidayCount.toDouble()
+
+            val present = status.presentCount.toDouble()
+
+            val pct = if (total > 0.0) {
+                present * 100.0 / total
+            } else {
+                0.0
+            }
 
             binding.tvShiftBadge.text = "Marked ✓"
             binding.tvShiftBadge.setBackgroundResource(R.drawable.bg_badge_green_light)
@@ -62,7 +72,7 @@ class ShiftCardAdapter(
             binding.progShift.progressDrawable =
                 ContextCompat.getDrawable(itemView.context, R.drawable.progress_shift)
             binding.progShift.progressTintList = ColorStateList.valueOf(GREEN)
-            binding.progShift.progress = pct
+            binding.progShift.progress = pct.roundToInt()
 
             binding.btnMarkAttendance.text = "Edit attendance"
             binding.btnMarkAttendance.backgroundTintList = ColorStateList.valueOf(GHOST_BG)

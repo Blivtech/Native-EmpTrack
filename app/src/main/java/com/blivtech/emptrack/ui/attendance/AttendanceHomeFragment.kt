@@ -1,5 +1,6 @@
 package com.blivtech.emptrack.ui.attendance
 
+import android.app.AlertDialog
 import android.app.DatePickerDialog
 import android.content.Intent
 import android.os.Bundle
@@ -12,7 +13,10 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.blivtech.emptrack.data.local.entity.ShiftEntity
 import com.blivtech.emptrack.data.model.ShiftStatusResponse
+import com.blivtech.emptrack.data.repository.ShiftPlanRepository
 import com.blivtech.emptrack.databinding.FragmentAttendanceBinding
+import com.blivtech.emptrack.ui.shiftplan.ShiftPlanActivity
+import com.blivtech.emptrack.ui.shiftplan.ShiftPlanViewModel
 import com.blivtech.emptrack.utils.PreferenceManager
 import com.blivtech.emptrack.utils.Resource
 import com.blivtech.emptrack.utils.ShimmerHelper
@@ -20,7 +24,10 @@ import com.google.android.material.snackbar.Snackbar
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
 import java.util.Calendar
+import java.util.Date
+import java.util.Locale
 import javax.inject.Inject
 
 @AndroidEntryPoint
@@ -30,6 +37,7 @@ class AttendanceHomeFragment : Fragment() {
     private val binding get() = _binding!!
 
     private val viewModel: AttendanceHomeViewModel by viewModels()
+    private val shiftPlanViewModel: ShiftPlanViewModel by viewModels()
 
     @Inject
     lateinit var preferenceManager: PreferenceManager
@@ -54,6 +62,9 @@ class AttendanceHomeFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        // ✅ Opened with a date (Missed Data → Mark) → start on that date
+        applyDateArgument()
+
         viewLifecycleOwner.lifecycleScope.launch {
             btCode      = preferenceManager.btCode.first()
             companyCode = preferenceManager.selectedCompanyCode.first()
@@ -71,10 +82,15 @@ class AttendanceHomeFragment : Fragment() {
     // ✅ NOTE: no ivBack — fragments use bottom nav, not a back button
     private fun setupUI() {
         binding.tvCompanyName.text = companyName
-        binding.tvDate.text        = viewModel.selectedDateLabel.value
+        bindDateCard(viewModel.getSelectedCalendar().time)
 
         // ✅ Calendar tap → open date picker
         binding.ivCalendar.setOnClickListener {
+            showDatePicker()
+        }
+
+        // ✅ Whole date card tap → same date picker
+        binding.layoutDateCard.setOnClickListener {
             showDatePicker()
         }
     }
@@ -106,10 +122,58 @@ class AttendanceHomeFragment : Fragment() {
     // ✅ Called whenever the selected date changes
     // ─────────────────────────────────
     private fun onDateChanged() {
-        binding.tvDate.text = viewModel.selectedDateLabel.value
+        bindDateCard(viewModel.getSelectedCalendar().time)
 
         // ✅ Re-fetch attendance status for the newly selected date
         viewModel.loadTodayStatus(btCode, companyCode)
+    }
+
+    // ─────────────────────────────────
+    // ✅ Blue date card — day name, date tile, Today/Yesterday chip
+    // ─────────────────────────────────
+    private fun bindDateCard(date: Date) {
+        val loc = Locale.ENGLISH
+        binding.tvDateNum.text = SimpleDateFormat("d", loc).format(date)                    // 25
+        binding.tvDateMon.text = SimpleDateFormat("MMM", loc).format(date).uppercase(loc)   // OCT
+        binding.tvDayName.text = SimpleDateFormat("EEEE", loc).format(date)                 // Sunday
+        binding.tvDate.text    = SimpleDateFormat("MMMM yyyy", loc).format(date)            // October 2026
+
+        val days = daysFromToday(date)
+        if (days == 0 || days == -1) {
+            binding.tvDateChip.text       = if (days == 0) "Today" else "Yesterday"
+            binding.tvDateChip.visibility = View.VISIBLE
+        } else {
+            binding.tvDateChip.visibility = View.GONE
+        }
+
+        binding.tvShiftsTitle.text =
+            if (days == 0) "Today's shifts"
+            else "Shifts on " + SimpleDateFormat("d MMM", loc).format(date)                 // Shifts on 24 Oct
+    }
+
+    private fun applyDateArgument() {
+        val dateStr = arguments?.getString(ARG_DATE) ?: return          // bottom-nav tab: no argument → today
+        arguments?.remove(ARG_DATE)                                       // use once; later picks are kept
+        val d = try {
+            SimpleDateFormat("yyyy-MM-dd", Locale.ENGLISH).apply { isLenient = false }.parse(dateStr)
+        } catch (e: Exception) { null } ?: return
+        val c = Calendar.getInstance().apply { time = d }
+        viewModel.setSelectedDate(c.get(Calendar.YEAR), c.get(Calendar.MONTH), c.get(Calendar.DAY_OF_MONTH))
+    }
+
+    companion object {
+        const val ARG_DATE = "date"                                       // "yyyy-MM-dd"
+    }
+
+    private fun daysFromToday(date: Date): Int {
+        fun startOfDay(d: Date): Long = Calendar.getInstance().apply {
+            time = d
+            set(Calendar.HOUR_OF_DAY, 0)
+            set(Calendar.MINUTE, 0)
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
+        }.timeInMillis
+        return Math.round((startOfDay(date) - startOfDay(Date())) / 86_400_000.0).toInt()
     }
 
     // ─────────────────────────────────
@@ -120,15 +184,14 @@ class AttendanceHomeFragment : Fragment() {
 
             // ✅ Mark now clicked
             onMarkClick = mark@{ item ->
-//                if (!viewModel.isToday()) {
-//                    Snackbar.make(
-//                        binding.root,
-//                        "Attendance can only be marked for today",
-//                        Snackbar.LENGTH_SHORT
-//                    ).show()
-//                    return@mark
-//                }
-                openMarkAttendance(item.shift)
+                lifecycleScope.launch {
+                    if(checkShiftPlanned()){
+                        openMarkAttendance(item.shift)
+                    }else{
+                        showShiftPlanAlert()
+                    }
+                }
+
             },
 
             // ✅ Edit clicked
@@ -218,6 +281,9 @@ class AttendanceHomeFragment : Fragment() {
         attendanceId: String? = null,
         mode: String = "NEW"
     ) {
+
+
+
         val date = viewModel.getTodayDate()   // ✅ now returns selected date
         startActivity(
             Intent(requireContext(), MarkAttendanceActivity::class.java).apply {
@@ -245,8 +311,34 @@ class AttendanceHomeFragment : Fragment() {
         }
     }
 
+    suspend fun checkShiftPlanned() : Boolean{
+
+        val count=shiftPlanViewModel.getShiftCount(companyCode)
+
+        return count==shiftCardAdapter.itemCount
+
+    }
+
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
     }
+    private fun showShiftPlanAlert() {
+
+        AlertDialog.Builder(requireContext())
+            .setTitle("Shift Not Assigned")
+            .setMessage("First, you have to plan and assign a shift.")
+            .setPositiveButton("Assign") { dialog, _ ->
+                dialog.dismiss()
+                startActivity(
+                    Intent(requireContext(), ShiftPlanActivity::class.java)
+                )            }
+            .setNegativeButton("close") { dialog, _ ->
+                dialog.dismiss()
+
+            }
+            .setCancelable(false)
+            .show()
+    }
+
 }

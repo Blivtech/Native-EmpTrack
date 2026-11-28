@@ -50,12 +50,21 @@ class EmployeeSelectionActivity : AppCompatActivity() {
         viewModel.works.observe(this) { render() }       // entries layer tick/total on top
         viewModel.loading.observe(this) { binding.progressBar.visibility = if (it) View.VISIBLE else View.GONE }
 
+        // ✅ Opened for a specific date (e.g. from Missed Data) → start on that date
+        intent.getStringExtra(EXTRA_DATE)
+            ?.takeIf { s -> runCatching { apiFmt.parse(s) }.getOrNull() != null }
+            ?.let { date = it }
+
         lifecycleScope.launch {
             btCode = preferenceManager.btCode.first()
             companyCode = preferenceManager.selectedCompanyCode.first()
             updateDateLabel()
             viewModel.start(companyCode, btCode, date)    // loads employees + products + entries
         }
+    }
+
+    companion object {
+        const val EXTRA_DATE = "date"                     // "yyyy-MM-dd"
     }
 
     private fun render() {
@@ -88,14 +97,47 @@ class EmployeeSelectionActivity : AppCompatActivity() {
 
     private fun pickDate() {
         val cal = Calendar.getInstance().apply { time = apiFmt.parse(date) ?: Date() }
-        DatePickerDialog(this, { _, y, m, d ->
+        val dialog = DatePickerDialog(this, { _, y, m, d ->
             cal.set(y, m, d); date = apiFmt.format(cal.time)
             updateDateLabel(); viewModel.setDate(date)
-        }, cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DAY_OF_MONTH)).show()
+        }, cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DAY_OF_MONTH))
+        // ✅ Same as Attendance: future dates blocked (work entry also rejects them)
+        dialog.datePicker.maxDate = System.currentTimeMillis()
+        dialog.show()
     }
+
     private fun updateDateLabel() {
-        val today = apiFmt.format(Date())
-        binding.tvDate.text = (if (date == today) "Today · " else "") + dispFmt.format(apiFmt.parse(date)!!)
+        bindDateCard(apiFmt.parse(date) ?: Date())
+    }
+
+    // ─────────────────────────────────
+    // ✅ Blue date card — day name, date tile, Today/Yesterday chip
+    // ─────────────────────────────────
+    private fun bindDateCard(d: Date) {
+        val loc = Locale.ENGLISH
+        binding.tvDateNum.text = SimpleDateFormat("d", loc).format(d)                    // 25
+        binding.tvDateMon.text = SimpleDateFormat("MMM", loc).format(d).uppercase(loc)   // OCT
+        binding.tvDayName.text = SimpleDateFormat("EEEE", loc).format(d)                 // Sunday
+        binding.tvDate.text    = SimpleDateFormat("MMMM yyyy", loc).format(d)            // October 2026
+
+        val days = daysFromToday(d)
+        if (days == 0 || days == -1) {
+            binding.tvDateChip.text       = if (days == 0) "Today" else "Yesterday"
+            binding.tvDateChip.visibility = View.VISIBLE
+        } else {
+            binding.tvDateChip.visibility = View.GONE
+        }
+    }
+
+    private fun daysFromToday(d: Date): Int {
+        fun startOfDay(x: Date): Long = Calendar.getInstance().apply {
+            time = x
+            set(Calendar.HOUR_OF_DAY, 0)
+            set(Calendar.MINUTE, 0)
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
+        }.timeInMillis
+        return Math.round((startOfDay(d) - startOfDay(Date())) / 86_400_000.0).toInt()
     }
     private fun trim(d: Double) = if (d % 1.0 == 0.0) d.toInt().toString() else d.toString()
 

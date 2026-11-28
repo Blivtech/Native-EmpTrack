@@ -3,6 +3,7 @@ package com.blivtech.emptrack.ui.report
 import androidx.lifecycle.*
 import com.blivtech.emptrack.data.model.WorkReport
 import com.blivtech.emptrack.data.repo.WorkReportRepository
+import com.blivtech.emptrack.data.repository.CompanyRepository
 import com.blivtech.emptrack.utils.Resource
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
@@ -10,7 +11,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class WorkReportViewModel @Inject constructor(
-    private val repo: WorkReportRepository
+    private val repo: WorkReportRepository, private val companyRepository: CompanyRepository
 ) : ViewModel() {
 
     private val _loading = MutableLiveData(false)
@@ -30,4 +31,11 @@ class WorkReportViewModel @Inject constructor(
         _loading.value = false
     }
     fun clearError() { _error.value = null }
+
+
+  suspend  fun getCompanyAddress(companyCode:String) : String{
+      return companyRepository.getCompanyById(companyCode)?.address ?:""
+
+
+    }
 }

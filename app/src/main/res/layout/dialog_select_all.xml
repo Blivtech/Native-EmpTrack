@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_sheet_top"
+    android:orientation="vertical"
+    android:paddingStart="18dp"
+    android:paddingTop="14dp"
+    android:paddingEnd="18dp"
+    android:paddingBottom="22dp">
+
+    <!-- grab handle -->
+    <View
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="14dp"
+        android:background="@drawable/bg_grab" />
+
+    <!-- ══════════ STEP 1 : choose status ══════════ -->
+    <LinearLayout
+        android:id="@+id/layoutStep1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/satoshi_medium"
+            android:text="Select all employees"
+            android:textColor="#0F172A"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvSelectAllSub"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:layout_marginBottom="16dp"
+            android:fontFamily="@font/satoshi_medium"
+            android:text="Set one status for all employees in this list."
+            android:textColor="#64748B"
+            android:textSize="12.5sp" />
+
+        <!-- Present -->
+        <LinearLayout
+            android:id="@+id/optPresent"
+            style="@style/SelAllOpt">
+
+            <TextView
+                style="@style/SelAllIc"
+                android:background="@drawable/bg_ic_green"
+                android:text="✓" />
+
+            <LinearLayout style="@style/SelAllTx">
+
+                <TextView
+                    style="@style/SelAllTitle"
+                    android:text="Present" />
+
+                <TextView
+                    style="@style/SelAllSub"
+                    android:text="Working day" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/satoshi_medium"
+                android:text="›"
+                android:textColor="#CBD5E1"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Week-off -->
+        <LinearLayout
+            android:id="@+id/optWeekoff"
+            style="@style/SelAllOpt">
+
+            <TextView
+                style="@style/SelAllIc"
+                android:background="@drawable/bg_ic_amber"
+                android:text="W" />
+
+            <LinearLayout style="@style/SelAllTx">
+
+                <TextView
+                    style="@style/SelAllTitle"
+                    android:text="Week-off" />
+
+                <TextView
+                    style="@style/SelAllSub"
+                    android:text="Weekly holiday" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Leave -->
+        <LinearLayout
+            android:id="@+id/optLeave"
+            style="@style/SelAllOpt">
+
+            <TextView
+                style="@style/SelAllIc"
+                android:background="@drawable/bg_ic_blue"
+                android:text="L" />
+
+            <LinearLayout style="@style/SelAllTx">
+
+                <TextView
+                    style="@style/SelAllTitle"
+                    android:text="Leave" />
+
+                <TextView
+                    style="@style/SelAllSub"
+                    android:text="On leave" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Holiday -->
+        <LinearLayout
+            android:id="@+id/optHoliday"
+            style="@style/SelAllOpt"
+            android:layout_marginBottom="0dp">
+
+            <TextView
+                style="@style/SelAllIc"
+                android:background="@drawable/bg_ic_violet"
+                android:text="H" />
+
+            <LinearLayout style="@style/SelAllTx">
+
+                <TextView
+                    style="@style/SelAllTitle"
+                    android:text="Holiday" />
+
+                <TextView
+                    style="@style/SelAllSub"
+                    android:text="Factory holiday" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- ══════════ STEP 2 : Present → Full / Half ══════════ -->
+    <LinearLayout
+        android:id="@+id/layoutStep2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/btnBack2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="10dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/satoshi_medium"
+                android:text="‹ Back"
+                android:textColor="#2563EB"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/satoshi_medium"
+                android:text="Present — day type"
+                android:textColor="#0F172A"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:orientation="horizontal"
+            android:weightSum="2">
+
+            <!-- Full -->
+            <LinearLayout
+                android:id="@+id/optFull"
+                style="@style/FhOpt"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_fh_opt_sel">
+
+                <View
+                    android:id="@+id/rbFull"
+                    style="@style/FhRadio"
+                    android:background="@drawable/bg_radio_on" />
+
+                <TextView
+                    style="@style/FhTitle"
+                    android:text="Full day" />
+
+                <TextView
+                    style="@style/FhSub"
+                    android:text="1.0 day" />
+            </LinearLayout>
+
+            <!-- Half -->
+            <LinearLayout
+                android:id="@+id/optHalf"
+                style="@style/FhOpt"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_fh_opt">
+
+                <View
+                    android:id="@+id/rbHalf"
+                    style="@style/FhRadio"
+                    android:background="@drawable/bg_radio_off" />
+
+                <TextView
+                    style="@style/FhTitle"
+                    android:text="Half day" />
+
+                <TextView
+                    style="@style/FhSub"
+                    android:text="0.5 day" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/btnApplyPresent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_apply_green"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/satoshi_medium"
+            android:gravity="center"
+            android:padding="15dp"
+            android:text="Mark all Present"
+            android:textColor="#FFFFFF"
+            android:textSize="14.5sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+</LinearLayout>

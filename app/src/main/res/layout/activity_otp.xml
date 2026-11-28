@@ -1,62 +1,163 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="center"
-    android:padding="24dp">
+    android:background="#EEF2F8"
+    android:fillViewport="true">
 
-    <TextView
-        android:id="@+id/tvTitle"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Verify OTP"
-        android:textSize="28sp"
-        android:textStyle="bold"
-        android:layout_marginBottom="12dp" />
-
-    <TextView
-        android:id="@+id/tvPhone"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="OTP sent to"
-        android:textSize="15sp"
-        android:layout_marginBottom="25dp" />
-
-    <EditText
-        android:id="@+id/etOtp"
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="55dp"
-        android:hint="Enter 6 digit OTP"
-        android:inputType="number"
-        android:maxLength="6"
-        android:gravity="center"
-        android:textSize="20sp"
-        android:padding="12dp" />
-
-    <Button
-        android:id="@+id/btnVerifyOtp"
-        android:layout_width="match_parent"
-        android:layout_height="55dp"
-        android:layout_marginTop="20dp"
-        android:text="VERIFY OTP" />
-
-    <TextView
-        android:id="@+id/tvResend"
-        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Resend OTP"
-        android:textSize="16sp"
-        android:layout_marginTop="25dp"
-        android:clickable="true"
-        android:focusable="true" />
+        android:orientation="vertical">
 
-    <ProgressBar
-        android:id="@+id/progressBar"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
-        android:visibility="gone" />
+        <!-- Gradient header -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_gradient">
 
-</LinearLayout>
+            <View
+                android:layout_width="210dp"
+                android:layout_height="210dp"
+                android:background="@drawable/bg_circle_white"
+                android:alpha="0.10"
+                android:layout_gravity="top|end"
+                android:layout_marginTop="-70dp"
+                android:layout_marginEnd="-70dp"/>
+
+            <ImageView
+                android:id="@+id/ivBack"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:layout_marginTop="46dp"
+                android:layout_marginStart="16dp"
+                android:background="@drawable/bg_field_chip_ghost"
+                android:padding="9dp"
+                android:src="@drawable/ic_arrow_back"
+                android:tint="#FFFFFF"/>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:layout_gravity="center_horizontal"
+                android:paddingTop="56dp"
+                android:paddingBottom="66dp">
+
+                <ImageView
+                    android:layout_width="66dp"
+                    android:layout_height="66dp"
+                    android:background="@drawable/bg_splash_mark"
+                    android:padding="16dp"
+                    android:src="@drawable/ic_chat"
+                    android:tint="#FFFFFF"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Verify OTP"
+                    android:textColor="#FFFFFF"
+                    android:textSize="26sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/satoshi_medium"
+                    android:layout_marginTop="12dp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Enter the code we sent"
+                    android:textColor="#CFE0FF"
+                    android:textSize="13sp"
+                    android:fontFamily="@font/satoshi_medium"
+                    android:layout_marginTop="4dp"/>
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_login_card"
+            android:elevation="14dp"
+            android:layout_marginTop="-34dp"
+            android:paddingStart="22dp"
+            android:paddingEnd="22dp"
+            android:paddingTop="26dp"
+            android:paddingBottom="24dp">
+
+            <TextView
+                android:id="@+id/tvPhone"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="Code sent to +91 …"
+                android:textColor="#475569"
+                android:textSize="13.5sp"
+                android:fontFamily="@font/satoshi_medium"
+                android:layout_marginBottom="22dp"/>
+
+            <!-- 6 OTP boxes -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_gravity="center">
+
+                <EditText android:id="@+id/otp1" style="@style/OtpBox"/>
+                <EditText android:id="@+id/otp2" style="@style/OtpBox"/>
+                <EditText android:id="@+id/otp3" style="@style/OtpBox"/>
+                <EditText android:id="@+id/otp4" style="@style/OtpBox"/>
+                <EditText android:id="@+id/otp5" style="@style/OtpBox"/>
+                <EditText android:id="@+id/otp6" style="@style/OtpBox"/>
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnVerifyOtp"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="24dp"
+                android:text="VERIFY &amp; CONTINUE"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.04"
+                app:backgroundTint="@null"
+                android:background="@drawable/bg_btn_primary"
+                app:elevation="0dp"/>
+
+            <ProgressBar
+                android:id="@+id/progressBar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="14dp"
+                android:visibility="gone"
+                android:indeterminateTint="#2563EB"/>
+
+            <TextView
+                android:id="@+id/tvResend"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="18dp"
+                android:text="Resend OTP in 60s"
+                android:textColor="#2563EB"
+                android:textStyle="bold"
+                android:textSize="13.5sp"
+                android:fontFamily="@font/satoshi_medium"
+                android:padding="6dp"/>
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Emp One v1.0  ·  © 2026"
+            android:textColor="#94A3B8"
+            android:textSize="11.5sp"
+            android:layout_gravity="center"
+            android:layout_marginTop="22dp"
+            android:layout_marginBottom="24dp"/>
+    </LinearLayout>
+</ScrollView>

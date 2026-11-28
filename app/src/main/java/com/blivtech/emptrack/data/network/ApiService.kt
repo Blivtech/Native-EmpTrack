@@ -41,6 +41,7 @@ import com.blivtech.emptrack.data.model.EmpWork
 import com.blivtech.emptrack.data.model.EmployeeRequest
 import com.blivtech.emptrack.data.model.EmployeeResponse
 import com.blivtech.emptrack.data.model.EmployeeWeeklyDetailDto
+import com.blivtech.emptrack.data.model.FirebaseLoginRequest
 import com.blivtech.emptrack.data.model.MasterResponse
 import com.blivtech.emptrack.data.model.MissedData
 import com.blivtech.emptrack.data.model.MonthlyEmployeeDetailDto
@@ -52,13 +53,18 @@ import com.blivtech.emptrack.data.model.OvertimeEntryRequest
 import com.blivtech.emptrack.data.model.OvertimeMonthlyDto
 import com.blivtech.emptrack.data.model.OvertimeRequest
 import com.blivtech.emptrack.data.model.OvertimeResponse
+import com.blivtech.emptrack.data.model.PlansResponse
 import com.blivtech.emptrack.data.model.ProductData
 import com.blivtech.emptrack.data.model.ProductDto
 import com.blivtech.emptrack.data.model.ProductEntryData
 import com.blivtech.emptrack.data.model.ProductRequestDto
+import com.blivtech.emptrack.data.model.ResetPasswordRequest
 import com.blivtech.emptrack.data.model.SalaryList
 import com.blivtech.emptrack.data.model.SettleRequest
 import com.blivtech.emptrack.data.model.ShiftStatusResponse
+import com.blivtech.emptrack.data.model.SubHistoryResponse
+import com.blivtech.emptrack.data.model.SubStatus
+import com.blivtech.emptrack.data.model.SubscribeRequest
 import com.blivtech.emptrack.data.model.WeeklyOverallDetail
 import com.blivtech.emptrack.data.model.WeeklyOverallReportDto
 import com.blivtech.emptrack.data.model.WeeklyShiftReportDto
@@ -593,16 +599,39 @@ interface ApiService {
             retrofit2.Response<ApiResponse<com.blivtech.emptrack.data.model.SettlementView>>
 
 
-
-
-
-
     @GET("api/missed")
     suspend fun missed(
         @Query("companyCode") c: String,
         @Query("btCode") b: String,
         @Query("month") month: String   // yyyy-MM
     ): Response<ApiResponse<MissedData>>
+
+    @POST("api/auth/login/firebase")
+    suspend fun loginFirebase(
+        @Body request: FirebaseLoginRequest
+    ): Response<ApiResponse<LoginResponse>>
+
+    @POST("api/auth/forgot/reset")
+    suspend fun resetPassword(
+        @Body request: ResetPasswordRequest
+    ): Response<ApiResponse<String>>
+
+
+    @GET("api/subscription/plans")
+    suspend fun getPlans(): Response<ApiResponse<PlansResponse>>
+
+    @GET("api/subscription/status")
+    suspend fun getStatus(@Query("btCode") btCode: String): Response<ApiResponse<SubStatus>>
+
+    @POST("api/subscription/subscribe")
+    suspend fun subscribe(@Body req: SubscribeRequest): Response<ApiResponse<SubStatus>>
+
+    @POST("api/subscription/mark-paid")
+    suspend fun markPaid(@Body req: SubscribeRequest): Response<ApiResponse<SubStatus>>
+
+    @GET("api/subscription/history")
+    suspend fun getHistory(@Query("btCode") btCode: String): Response<ApiResponse<SubHistoryResponse>>
+
 }
 
 

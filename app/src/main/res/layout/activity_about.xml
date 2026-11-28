@@ -70,7 +70,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
                 android:fontFamily="@font/satoshi_medium"
-                android:text="Makers of EmpTrack · v1.0"
+                android:text="Makers of Emp One"
                 android:textColor="#CFE0FF"
                 android:textSize="13.5sp"
                 android:textStyle="bold" />
@@ -568,7 +568,7 @@
                 android:fontFamily="@font/satoshi_medium"
                 android:gravity="center"
                 android:lineSpacingExtra="3dp"
-                android:text="© 2026 BlivTech · EmpTrack v1.0\nMade with care in Tamil Nadu, India"
+                android:text="© 2026 BlivTech · Emp One V.1\nMade with care in Tamil Nadu, India"
                 android:textColor="#94A3B8"
                 android:textSize="11.5sp" />
         </LinearLayout>

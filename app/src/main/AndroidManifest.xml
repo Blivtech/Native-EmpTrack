@@ -40,6 +40,9 @@
             android:name=".ui.sync.SyncActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.update.ForceUpdateActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.product.ProductListActivity"
             android:exported="false" />
         <activity
@@ -102,22 +105,25 @@
             android:name=".OtpActivity"
             android:exported="false" />
         <activity
-            android:name=".PhoneLoginActivity"
-            android:exported="true">
+            android:name=".ForgotPasswordActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ResetPasswordActivity"
+            android:exported="false" />
 
-            <intent-filter>
 
-                <action android:name="android.intent.action.MAIN" />
-
-                <category android:name="android.intent.category.LAUNCHER" />
-
-            </intent-filter>
-
-        </activity>
 
         <activity
             android:name=".ui.subscription.SubscriptionActivity"
             android:exported="false" />
+        <activity
+            android:name=".ui.subscription.BillingHistoryActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.subscription.PaymentInstructionsActivity"
+            android:exported="false" />
+        
+
         <activity
             android:name=".ui.workentry.EmployeeSelectionActivity"
             android:theme="@style/Theme.EmpManager" />

@@ -41,10 +41,10 @@ interface ProductDao {
     suspend fun deleteAllProducts(company: String, bt: String)
     @Query("DELETE FROM product_process WHERE companyCode=:company AND btCode=:bt")
     suspend fun deleteAllProcesses(company: String, bt: String)
-    @Query("DELETE FROM product WHERE  btCode=:bt")
-    suspend fun deleteAllProducts( bt: String)
-    @Query("DELETE FROM product_process WHERE  btCode=:bt")
-    suspend fun deleteAllProcesses(bt: String)
+    @Query("DELETE FROM product ")
+    suspend fun deleteAllProducts()
+    @Query("DELETE FROM product_process ")
+    suspend fun deleteAllProcesses()
     @Query("SELECT * FROM product WHERE companyCode=:company AND btCode=:bt AND isActive=1 ORDER BY productName")
    suspend fun getActiveProducts(company: String, bt: String): List<ProductWithProcesses>
 }

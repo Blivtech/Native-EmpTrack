@@ -23,8 +23,8 @@ class CompanyRepository @Inject constructor(
     fun getCompanies(): Flow<List<CompanyEntity>> =
         companyDao.getCompaniesByBtCode()
 
-    suspend fun getCompanyById(id: Long): CompanyEntity? =
-        companyDao.getCompanyById(id)
+    suspend fun getCompanyById(code: String): CompanyEntity? =
+        companyDao.getCompanyById(code)
 
     fun getShiftsByCompany(companyId: String): Flow<List<ShiftEntity>> =
         shiftDao.getShiftsByCompany(companyId)

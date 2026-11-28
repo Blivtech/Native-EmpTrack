@@ -28,7 +28,7 @@ class WorkReportActivity : BaseActivity() {
     private val viewModel: WorkReportViewModel by viewModels()
     @Inject lateinit var preferenceManager: PreferenceManager
 
-    private var btCode = ""; private var companyCode = ""
+    private var btCode = ""; private var companyCode = "" ;private var companyName = "";private var addres = ""
     private val apiFmt = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
     private val dispFmt = SimpleDateFormat("d MMM yyyy", Locale.getDefault())
     private var from = ""; private var to = apiFmt.format(Date())
@@ -40,8 +40,8 @@ class WorkReportActivity : BaseActivity() {
         binding = ActivityWorkReportBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // default: this week (Mon..today)
-        val cal = Calendar.getInstance(); cal.set(Calendar.DAY_OF_WEEK, Calendar.MONDAY)
+        // ✅ default: this month (1st..today)
+        val cal = Calendar.getInstance(); cal.set(Calendar.DAY_OF_MONTH, 1)
         from = apiFmt.format(cal.time)
 
         adapter = ReportEmployeeAdapter {}
@@ -51,16 +51,21 @@ class WorkReportActivity : BaseActivity() {
         binding.ivBack.setOnClickListener { finish() }
         binding.layoutFrom.setOnClickListener { pick(true) }
         binding.layoutTo.setOnClickListener { pick(false) }
-        binding.chipWeek.setOnClickListener { quick(Calendar.DAY_OF_WEEK, Calendar.MONDAY) }
+        binding.chipWeek.setOnClickListener { quickWeek() }
         binding.chipMonth.setOnClickListener { quickMonth() }
         binding.btnPdf.setOnClickListener { exportPdf() }
 
+
+        observe()
         lifecycleScope.launch {
             btCode = preferenceManager.btCode.first()
             companyCode = preferenceManager.selectedCompanyCode.first()
+            companyCode = preferenceManager.selectedCompanyCode.first()
+             addres=viewModel.getCompanyAddress(companyCode)
             updateLabels(); reload()
         }
-        observe()
+
+
     }
 
     private fun observe() {
@@ -88,8 +93,11 @@ class WorkReportActivity : BaseActivity() {
             updateLabels(); reload()
         }, cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DAY_OF_MONTH)).show()
     }
-    private fun quick(field: Int, value: Int) {
-        val cal = Calendar.getInstance(); cal.set(field, value)
+    // ✅ This week = Monday..today. Steps back to Monday, so on a Sunday it no longer jumps to tomorrow.
+    private fun quickWeek() {
+        val cal = Calendar.getInstance()
+        val daysSinceMonday = (cal.get(Calendar.DAY_OF_WEEK) + 5) % 7      // Mon=0 … Sun=6
+        cal.add(Calendar.DAY_OF_MONTH, -daysSinceMonday)
         from = apiFmt.format(cal.time); to = apiFmt.format(Date()); updateLabels(); reload()
     }
     private fun quickMonth() {
@@ -104,7 +112,7 @@ class WorkReportActivity : BaseActivity() {
     private fun exportPdf() {
         val r = current ?: run { Snackbar.make(binding.root, "No data to export", Snackbar.LENGTH_SHORT).show(); return }
         if (r.employees.isEmpty()) { Snackbar.make(binding.root, "No data to export", Snackbar.LENGTH_SHORT).show(); return }
-        val file = WorkReportPdfBuilder.build(this, r)
+        val file = WorkReportPdfBuilder.build(this, r,companyName,addres)
         val uri = PdfFileOpener.saveToDownloads(this, file)
         if (uri != null) Snackbar.make(binding.root, "Saved to Downloads ✓", Snackbar.LENGTH_LONG)
             .setAction("Open") { PdfFileOpener.openUri(this, uri) }.show()

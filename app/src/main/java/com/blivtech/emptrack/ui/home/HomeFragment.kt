@@ -1,5 +1,6 @@
 package com.blivtech.emptrack.ui.home
 
+import android.app.Activity
 import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
@@ -10,6 +11,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
@@ -22,17 +24,23 @@ import com.blivtech.emptrack.R
 import com.blivtech.emptrack.data.local.entity.CompanyEntity
 import com.blivtech.emptrack.data.local.entity.ShiftEntity
 import com.blivtech.emptrack.data.model.Banner
+import com.blivtech.emptrack.data.model.SubStatus
 import com.blivtech.emptrack.databinding.FragmentHomeBinding
 import com.blivtech.emptrack.ui.advance.AddEntryActivity
+import com.blivtech.emptrack.ui.attendance.AttendanceHomeFragment
+import com.blivtech.emptrack.ui.company.CompanyListActivity
 import com.blivtech.emptrack.ui.missed.MissedDataActivity
 import com.blivtech.emptrack.ui.product.ProductListActivity
 import com.blivtech.emptrack.ui.report.WorkReportActivity
 import com.blivtech.emptrack.ui.salary.SalaryListActivity
 import com.blivtech.emptrack.ui.shiftplan.ShiftPlanActivity
 import com.blivtech.emptrack.ui.subscription.SubscriptionActivity
+import com.blivtech.emptrack.ui.subscription.SubscriptionViewModel
 import com.blivtech.emptrack.ui.workentry.EmployeeSelectionActivity
 import com.blivtech.emptrack.ui.workers.DailyEntryActivity
 import com.blivtech.emptrack.utils.PreferenceManager
+import com.blivtech.emptrack.utils.Resource
+import com.blivtech.emptrack.utils.SubscriptionGate
 import com.blivtech.emptrack.utils.SyncEventBus
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.delay
@@ -46,6 +54,7 @@ class HomeFragment : Fragment() {
 
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
+    private val subVm: SubscriptionViewModel by viewModels()
 
     private lateinit var adapter: DashboardAdapter
     private val viewModel: HomeViewModel by viewModels()
@@ -58,6 +67,19 @@ class HomeFragment : Fragment() {
     private var selectedCompanyCode = ""
     private var selectedCompanyName = ""
     private var btCode = ""
+
+    // ✅ Missed Dates → "Mark" returns a date → open the Attendance tab on that date
+    private val missedLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode != Activity.RESULT_OK) return@registerForActivityResult
+        val date = result.data?.getStringExtra(MissedDataActivity.EXTRA_ATTENDANCE_DATE)
+            ?: return@registerForActivityResult
+        findNavController().navigate(
+            R.id.attendanceFragment,
+            Bundle().apply { putString(AttendanceHomeFragment.ARG_DATE, date) }
+        )
+    }
 
     // ── Banner carousel ──
     private lateinit var bannerAdapter: BannerAdapter
@@ -87,8 +109,9 @@ class HomeFragment : Fragment() {
         setupBanners()
         setupModules()
         setupAvatarClick()
-        observeData()
+        //observeData()
         observeSyncBus()
+        observeSubscription()
     }
 
 
@@ -173,12 +196,8 @@ class HomeFragment : Fragment() {
         binding.tvAvatar.setOnClickListener {
             (activity as? HomeActivity)?.openDrawer()
         }
-        binding.ivSync.setOnClickListener {
-            (activity as? HomeActivity)?.let {
-                it.javaClass.getDeclaredMethod("showSyncDialog")
-                    .apply { isAccessible = true }
-                    .invoke(it)
-            }
+        binding.ivplan.setOnClickListener {
+            startActivity(Intent(requireContext(), SubscriptionActivity::class.java))
         }
     }
 
@@ -210,8 +229,9 @@ class HomeFragment : Fragment() {
             "Salary" -> {
                 startActivity(Intent(requireContext(), SalaryListActivity::class.java))
             }
-            "Missed Dates" ->{startActivity(Intent(requireContext(), MissedDataActivity::class.java))
-            }
+            "Missed Dates" -> missedLauncher.launch(
+                Intent(requireContext(), MissedDataActivity::class.java)
+            )
             "Extra Pay & Advances" -> startActivity(
                 Intent(requireContext(), AddEntryActivity::class.java).apply {
                     putExtra("btCode", btCode)
@@ -246,7 +266,7 @@ class HomeFragment : Fragment() {
                     } ?: companies.first()
                     currentCompany = company
                 } else {
-                    binding.tvCompanyName.text = "No company — tap to add"
+                    // startActivity(Intent(requireContext(), CompanyListActivity::class.java))
                 }
             }
 
@@ -266,13 +286,20 @@ class HomeFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
+        observeData()
         bannerHandler.postDelayed(bannerRunnable, 4200)   // start auto-scroll
         viewLifecycleOwner.lifecycleScope.launch {
             btCode = preferenceManager.btCode.first()
             selectedCompanyCode = preferenceManager.selectedCompanyCode.first()
             selectedCompanyName = preferenceManager.selectedCompanyName.first()
             binding.tvCompanyName.text = selectedCompanyName
+            if (btCode.isNotBlank()) gateCheck()
+            if(selectedCompanyCode.isEmpty()){
+                startActivity(Intent(requireContext(), CompanyListActivity::class.java))
+            }
         }
+
+
     }
 
     override fun onPause() {
@@ -285,4 +312,85 @@ class HomeFragment : Fragment() {
         super.onDestroyView()
         _binding = null
     }
+
+    private fun gateCheck() {
+        val ctx = requireContext()
+        if (SubscriptionGate.needsApiCheck(ctx)) {
+            subVm.checkStatus(btCode)                       // call API
+        } else {
+            SubscriptionGate.cachedStatus(ctx)?.let { applyStatus(it) }   // use cache, no API
+        }
+    }
+
+    private fun observeSubscription() {
+        subVm.status.observe(viewLifecycleOwner) { res ->
+            if (res is Resource.Success) {
+                SubscriptionGate.cache(requireContext(), res.data)
+                applyStatus(res.data)
+            } else if (res is Resource.Error) {
+                SubscriptionGate.cachedStatus(requireContext())?.let { applyStatus(it) }
+            }
+        }
+    }
+
+    private fun applyStatus(s: SubStatus) {
+        val ctx = requireContext()
+        if (!SubscriptionGate.isAllowed(ctx, s)) {
+            startActivity(Intent(ctx, SubscriptionActivity::class.java).apply {
+                putExtra("blocked", true)
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            })
+            requireActivity().finish()
+            return
+        }
+        showPlanChip(s)
+    }
+
+    private fun showPlanChip(s: SubStatus) {
+        val chip = binding.chipPlan
+
+        // Decide whether to show the chip at all
+        val show = when (s.status.uppercase()) {
+            "TRIAL"   -> true                    // always show during trial
+            "PENDING" -> true                    // show "under verification"
+            "ACTIVE"  -> s.daysLeft in 0..7      // ✅ only show if expiring within 7 days
+            else      -> false                    // EXPIRED handled by the gate (blocks), no chip
+        }
+
+        if (!show) {
+            chip.chipRoot.visibility = View.GONE
+            binding.ivplan.visibility = View.VISIBLE
+            return
+        }
+
+        chip.chipRoot.visibility = View.VISIBLE
+        binding.ivplan.visibility = View.GONE
+        when (s.status.uppercase()) {
+            "TRIAL" -> {
+                chip.tvChipTitle.text = "Free trial · ${s.daysLeft} days left"
+                chip.tvChipSub.text = "Subscribe to keep access"
+            }
+            "ACTIVE" -> {
+                // expiring soon (≤ 7 days)
+                chip.tvChipTitle.text = "${pretty(s.plan)} plan · expiring soon"
+                chip.tvChipSub.text = "Expires in ${s.daysLeft} days · tap to renew"
+            }
+            "PENDING" -> {
+                val h = SubscriptionGate.graceHoursLeft(requireContext())
+                chip.tvChipTitle.text = "Payment under verification"
+                chip.tvChipSub.text = if (h > 0) "Access for ~$h h while we verify" else "Verifying your payment"
+            }
+        }
+        chip.chipRoot.setOnClickListener {
+            startActivity(Intent(requireContext(), SubscriptionActivity::class.java))
+        }
+
+    }
+
+    private fun pretty(p: String?) = when (p?.uppercase()) {
+        "PREMIUM" -> "Premium"; "STANDARD" -> "Standard"; else -> p ?: ""
+    }
+
+
+
 }

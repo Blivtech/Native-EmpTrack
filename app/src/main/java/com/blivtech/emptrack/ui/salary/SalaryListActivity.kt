@@ -124,56 +124,20 @@ class SalaryListActivity : AppCompatActivity() {
     }
 
     private fun stepPeriod(dir: Int) {
-
         when (paidType) {
             1 -> cal.add(Calendar.DAY_OF_YEAR, dir)
-
             2 -> cal.add(Calendar.WEEK_OF_YEAR, dir)
-
             else -> cal.add(Calendar.MONTH, dir)
         }
-
         val c = cal.clone() as Calendar
-
         when (paidType) {
-
-            // DAILY
-            1 -> {
-                fromDate = apiFmt.format(c.time)
-                toDate = fromDate
-            }
-
-            // WEEKLY - Monday to Sunday
-            2 -> {
-                c.firstDayOfWeek = Calendar.MONDAY
-
-                // Move to Monday of the current week
-                c.set(Calendar.DAY_OF_WEEK, Calendar.MONDAY)
-
-                fromDate = apiFmt.format(c.time)
-
-                // Move 6 days forward => Sunday
-                c.add(Calendar.DAY_OF_YEAR, 6)
-
-                toDate = apiFmt.format(c.time)
-            }
-
-            // MONTHLY
-            else -> {
-                c.set(Calendar.DAY_OF_MONTH, 1)
-                fromDate = apiFmt.format(c.time)
-
-                c.set(
-                    Calendar.DAY_OF_MONTH,
-                    c.getActualMaximum(Calendar.DAY_OF_MONTH)
-                )
-
-                toDate = apiFmt.format(c.time)
-            }
+            1 -> { fromDate = apiFmt.format(c.time); toDate = fromDate }
+            2 -> { c.firstDayOfWeek = Calendar.SUNDAY; c.set(Calendar.DAY_OF_WEEK, Calendar.MONDAY)
+                fromDate = apiFmt.format(c.time); c.add(Calendar.DAY_OF_YEAR,6); toDate = apiFmt.format(c.time) }
+            else -> { c.set(Calendar.DAY_OF_MONTH,1); fromDate = apiFmt.format(c.time)
+                c.set(Calendar.DAY_OF_MONTH, c.getActualMaximum(Calendar.DAY_OF_MONTH)); toDate = apiFmt.format(c.time) }
         }
-
-        updatePeriodLabel()
-        load()
+        updatePeriodLabel(); load()
     }
 
     private fun updatePeriodLabel() {
@@ -191,7 +155,7 @@ class SalaryListActivity : AppCompatActivity() {
     private fun renderFilter() {
         val all = vm.data.value?.employees ?: emptyList()
         val rows = when (filter) { "UNPAID" -> all.filter { it.status == "UNPAID" }; "PAID" -> all.filter { it.status == "PAID" }; else -> all }
-        adapter.submit(rows,toDate)
+        adapter.submit(rows)
         binding.chipAll.isSelected = filter == "ALL"
         binding.chipUnpaid.isSelected = filter == "UNPAID"
         binding.chipPaid.isSelected = filter == "PAID"
@@ -220,7 +184,11 @@ class SalaryListActivity : AppCompatActivity() {
     override fun onResume() { super.onResume(); if (companyCode.isNotBlank()) load() }
 
     private fun paidName(t: Int) = when (t) { 1 -> "Daily"; 2 -> "Weekly"; else -> "Monthly" }
-    private fun short(d: Double) = if (d >= 1000) "${trim(d/1000)}k" else trim(d)
-    private fun trim(d: Double) = if (d % 1.0 == 0.0) d.toInt().toString() else String.format("%.1f", d)
+
+    private fun short(d: Double): String =
+        if (d >= 1000) "${trim(d / 1000)}k" else trim(d)
+
+    private fun trim(d: Double): String =
+        String.format("%.2f", d).trimEnd('0').trimEnd('.')
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
 }

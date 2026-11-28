@@ -46,7 +46,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="EmpTrack"
+                    android:text="Emp One"
                     android:textColor="#FFFFFF"
                     android:textSize="28sp"
                     android:textStyle="bold"
@@ -86,9 +86,50 @@
                 android:textStyle="bold"
                 android:fontFamily="@font/satoshi_medium"
                 android:textColor="#0F172A"
-                android:layout_marginBottom="20dp"/>
+                android:layout_marginBottom="18dp"/>
 
-            <!-- Phone field -->
+            <!-- ✅ Password / OTP tabs -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:background="@drawable/bg_tab_container"
+                android:padding="4dp"
+                android:layout_marginBottom="20dp">
+
+                <TextView
+                    android:id="@+id/tabPassword"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="Password"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/satoshi_medium"
+                    android:padding="11dp"
+                    android:background="@drawable/bg_tab_sel"
+                    android:textColor="#1D4ED8"
+                    android:clickable="true"
+                    android:focusable="true"/>
+
+                <TextView
+                    android:id="@+id/tabOtp"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="OTP"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/satoshi_medium"
+                    android:padding="11dp"
+                    android:textColor="#64748B"
+                    android:clickable="true"
+                    android:focusable="true"/>
+            </LinearLayout>
+
+            <!-- Phone field (shared by both tabs) -->
             <LinearLayout
                 android:id="@+id/llPhone"
                 android:layout_width="match_parent"
@@ -140,84 +181,105 @@
                 android:layout_marginTop="5dp"
                 android:visibility="gone"/>
 
-            <!-- Password field -->
+            <!-- ✅ Password group (visible only on Password tab) -->
             <LinearLayout
-                android:id="@+id/llPassword"
+                android:id="@+id/groupPassword"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:background="@drawable/bg_field"
-                android:layout_marginTop="14dp"
-                android:paddingStart="12dp"
-                android:paddingEnd="14dp"
-                android:paddingTop="9dp"
-                android:paddingBottom="9dp">
+                android:orientation="vertical">
 
-                <FrameLayout
-                    android:layout_width="38dp"
-                    android:layout_height="38dp"
-                    android:background="@drawable/bg_field_chip"
-                    android:layout_marginEnd="12dp">
-                    <ImageView
-                        android:layout_width="19dp"
-                        android:layout_height="19dp"
-                        android:layout_gravity="center"
-                        android:src="@drawable/ic_lock"
-                        android:tint="#2563EB"/>
-                </FrameLayout>
-
-                <EditText
-                    android:id="@+id/etPassword"
-                    android:layout_width="0dp"
-                    android:layout_weight="1"
+                <LinearLayout
+                    android:id="@+id/llPassword"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@android:color/transparent"
-                    android:hint="Password"
-                    android:textColorHint="#94A3B8"
-                    android:textColor="#0F172A"
-                    android:textSize="15sp"
-                    android:fontFamily="@font/satoshi_medium"
-                    android:inputType="textPassword"
-                    android:imeOptions="actionDone"
-                    android:singleLine="true"/>
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:background="@drawable/bg_field"
+                    android:layout_marginTop="14dp"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="14dp"
+                    android:paddingTop="9dp"
+                    android:paddingBottom="9dp">
 
-                <ImageView
-                    android:id="@+id/ivTogglePassword"
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:src="@drawable/ic_eye"
-                    android:tint="#94A3B8"
-                    android:padding="1dp"
-                    android:layout_marginStart="8dp"/>
+                    <FrameLayout
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="@drawable/bg_field_chip"
+                        android:layout_marginEnd="12dp">
+                        <ImageView
+                            android:layout_width="19dp"
+                            android:layout_height="19dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_lock"
+                            android:tint="#2563EB"/>
+                    </FrameLayout>
+
+                    <EditText
+                        android:id="@+id/etPassword"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:background="@android:color/transparent"
+                        android:hint="Password"
+                        android:textColorHint="#94A3B8"
+                        android:textColor="#0F172A"
+                        android:textSize="15sp"
+                        android:fontFamily="@font/satoshi_medium"
+                        android:inputType="textPassword"
+                        android:imeOptions="actionDone"
+                        android:singleLine="true"/>
+
+                    <ImageView
+                        android:id="@+id/ivTogglePassword"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/ic_eye"
+                        android:tint="#94A3B8"
+                        android:padding="1dp"
+                        android:layout_marginStart="8dp"/>
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvPasswordError"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="#DC2626"
+                    android:textSize="12sp"
+                    android:fontFamily="@font/satoshi_medium"
+                    android:layout_marginStart="6dp"
+                    android:layout_marginTop="5dp"
+                    android:visibility="gone"/>
+
+                <TextView
+                    android:id="@+id/tvForgotPassword"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Forgot password?"
+                    android:textColor="#2563EB"
+                    android:textStyle="bold"
+                    android:textSize="13sp"
+                    android:fontFamily="@font/satoshi_medium"
+                    android:layout_gravity="end"
+                    android:layout_marginTop="12dp"
+                    android:padding="4dp"/>
             </LinearLayout>
 
+            <!-- ✅ OTP hint (visible only on OTP tab) -->
             <TextView
-                android:id="@+id/tvPasswordError"
-                android:layout_width="wrap_content"
+                android:id="@+id/tvOtpHint"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="#DC2626"
+                android:text="📩 We'll send a 6-digit code to your phone to sign in — no password needed."
+                android:textColor="#1D4ED8"
                 android:textSize="12sp"
                 android:fontFamily="@font/satoshi_medium"
-                android:layout_marginStart="6dp"
-                android:layout_marginTop="5dp"
+                android:background="@drawable/bg_otp_hint"
+                android:padding="13dp"
+                android:layout_marginTop="14dp"
+                android:lineSpacingExtra="3dp"
                 android:visibility="gone"/>
 
-            <!-- Forgot -->
-            <TextView
-                android:id="@+id/tvForgotPassword"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Forgot password?"
-                android:textColor="#2563EB"
-                android:textStyle="bold"
-                android:textSize="13sp"
-                android:fontFamily="@font/satoshi_medium"
-                android:layout_gravity="end"
-                android:layout_marginTop="12dp"
-                android:padding="4dp"/>
-
-            <!-- Sign in -->
+            <!-- Primary button (label changes per tab) -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnLogin"
                 android:layout_width="match_parent"
@@ -240,7 +302,6 @@
                 android:visibility="gone"
                 android:indeterminateTint="#2563EB"/>
 
-            <!-- Sign up -->
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -269,7 +330,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="EmpTrack v1.0  ·  © 2026"
+            android:text="@string/app_version"
             android:textColor="#94A3B8"
             android:textSize="11.5sp"
             android:layout_gravity="center"

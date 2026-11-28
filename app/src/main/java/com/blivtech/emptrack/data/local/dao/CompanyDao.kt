@@ -12,11 +12,14 @@ interface CompanyDao {
     @Query("SELECT * FROM tbl_companies WHERE  status = 1")
     fun getCompaniesByBtCode(): Flow<List<CompanyEntity>>
 
-    @Query("SELECT * FROM tbl_companies WHERE id = :id")
-    suspend fun getCompanyById(id: Long): CompanyEntity?
+    @Query("SELECT * FROM tbl_companies WHERE companyCode = :id")
+    suspend fun getCompanyById(id: String): CompanyEntity?
 
     @Query("DELETE FROM tbl_companies WHERE btCode = :btCode")
     suspend fun deleteByBtCode(btCode: String)
     @Query("DELETE FROM tbl_companies WHERE id = :id")
     suspend fun deleteById(id: Long)
+
+    @Query("DELETE FROM tbl_companies")
+    suspend fun deleteAll()
 }

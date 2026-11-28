@@ -23,6 +23,9 @@ import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Locale
 import java.util.UUID
 import javax.inject.Inject
 
@@ -52,13 +55,20 @@ class WorkEntryActivity : BaseActivity() {
         binding.btnAddLine.setOnClickListener { showLineSheet(null, null) }
         binding.btnSave.setOnClickListener { save() }
 
+        // ✅ Date-wise validation — block entry for a missing / invalid / future date
+        dateError()?.let { msg ->
+            Snackbar.make(binding.root, msg, Snackbar.LENGTH_LONG).show()
+            binding.btnAddLine.isEnabled = false; binding.btnAddLine.alpha = 0.5f
+            binding.btnSave.isEnabled = false;    binding.btnSave.alpha = 0.5f
+        }
+
         lifecycleScope.launch {
             btCode = preferenceManager.btCode.first()
             companyCode = preferenceManager.selectedCompanyCode.first()
             createdBy = btCode
             viewModel.start(companyCode, btCode, entryDate)   // loads products for the pickers
             delay(100)
-            loadEmployeeDay()
+            startFreshEntry()
         }
 
         viewModel.action.observe(this) { r ->
@@ -70,18 +80,44 @@ class WorkEntryActivity : BaseActivity() {
         }
     }
 
-    private fun loadEmployeeDay() = lifecycleScope.launch {
-        val (header, works) = viewModel.loadEmployeeDay(empCode)
-        entryNo = header?.entryNo.orEmpty()
-        remarks = header?.remarks.orEmpty()
+    // ✅ Every visit is a FRESH entry — earlier entries for this day are not loaded or overwritten
+    private fun startFreshEntry() {
+        entryNo = ""            // "" => create a new entry on save
+        remarks = ""
         val name = viewModel.empName(empCode)
         binding.tvTitle.text = name
         binding.tvSubtitle.text = "$empCode · $entryDate"
         binding.tvAvatar.text = name.trim().take(1).uppercase().ifBlank { "?" }
         binding.tvEmpName.text = name
-        binding.tvEmpMeta.text = if (entryNo.isBlank()) "New entry" else "Entry $entryNo"
-        lines.clear(); lines.addAll(works)
+        binding.tvEmpMeta.text = "New entry"
+        lines.clear()
         render()
+    }
+
+    // ✅ Date-wise validation: allowed only from the 1st of this month to today.
+    //    null = OK, otherwise the message to show
+    private fun dateError(): String? {
+        if (entryDate.isBlank()) return "Entry date is missing"
+        val fmt = SimpleDateFormat("yyyy-MM-dd", Locale.ENGLISH).apply { isLenient = false }
+        val date = try { fmt.parse(entryDate) } catch (e: Exception) { null }
+            ?: return "Invalid entry date: $entryDate"
+
+        val startOfMonth = Calendar.getInstance().apply {
+            set(Calendar.DAY_OF_MONTH, 1)
+            set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0)
+            set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
+        }.time
+        val endOfToday = Calendar.getInstance().apply {
+            set(Calendar.HOUR_OF_DAY, 23); set(Calendar.MINUTE, 59)
+            set(Calendar.SECOND, 59); set(Calendar.MILLISECOND, 999)
+        }.time
+
+        if (date.after(endOfToday)) return "Work can't be entered for a future date"
+        if (date.before(startOfMonth)) {
+            val show = SimpleDateFormat("d MMM", Locale.ENGLISH)
+            return "Work can be entered only from ${show.format(startOfMonth)} to ${show.format(endOfToday)}"
+        }
+        return null
     }
 
     private fun render() {
@@ -119,17 +155,6 @@ class WorkEntryActivity : BaseActivity() {
 
         val products = viewModel.products.value.orEmpty()
 
-        // what's already used today (exclude the line we're editing)
-        val used = lines.filter { it.isActive && it.localLineId != existing?.localLineId }
-        fun usedProcessesFor(productCode: String) =
-            used.filter { it.productCode == productCode }.map { it.processCode }.toSet()
-        fun productFullyUsed(p: ProductWithProcesses): Boolean {
-            val active = p.processes.filter { it.isActive }
-            if (active.isEmpty()) return false
-            val u = usedProcessesFor(p.product.productCode.ifBlank { p.product.localId })
-            return active.all { (it.processCode.ifBlank { it.localProcessId }) in u }
-        }
-
         val startProductCode = existing?.productCode ?: presetProductCode
         var selProduct: ProductWithProcesses? = products.firstOrNull {
             it.product.productCode == startProductCode || it.product.localId == startProductCode
@@ -151,29 +176,25 @@ class WorkEntryActivity : BaseActivity() {
         existing?.let { sb.etQty.setText(if (it.quantity == 0.0) "" else trim(it.quantity)) }
         sb.etQty.addTextChangedListenerCompat { recompute() }
 
-        // ---- PRODUCT picker: only products that still have a free process ----
+        // ---- PRODUCT picker: every product, no "already selected" restriction ----
         val productLocked = (existing != null) || (presetProductCode != null)   // editing / add-to-this-product
         if (productLocked) { sb.tvProduct.isEnabled = false; sb.tvProduct.alpha = 0.6f }
         else {
             sb.tvProduct.isEnabled = true; sb.tvProduct.alpha = 1f
             sb.tvProduct.setOnClickListener {
-                val available = products.filter { !productFullyUsed(it) }
-                if (available.isEmpty()) { toast("All products already selected"); return@setOnClickListener }
-                val names = available.map { it.product.productName }.toTypedArray()
+                if (products.isEmpty()) { toast("No products found. Add products first"); return@setOnClickListener }
+                val names = products.map { it.product.productName }.toTypedArray()
                 AlertDialog.Builder(this).setTitle("Select product")
-                    .setItems(names) { _, i -> selProduct = available[i]; selProcess = null; bindProduct(); bindProcess() }
+                    .setItems(names) { _, i -> selProduct = products[i]; selProcess = null; bindProduct(); bindProcess() }
                     .show()
             }
         }
 
-        // ---- PROCESS picker: hide processes already used for this product ----
+        // ---- PROCESS picker: every active process of the product, same one can be picked again ----
         sb.tvProcess.setOnClickListener {
             val product = selProduct ?: run { toast("Pick a product first"); return@setOnClickListener }
-            val usedSet = usedProcessesFor(product.product.productCode.ifBlank { product.product.localId })
-            val available = product.processes.filter {
-                it.isActive && (it.processCode.ifBlank { it.localProcessId }) !in usedSet
-            }
-            if (available.isEmpty()) { toast("All processes already selected for this product"); return@setOnClickListener }
+            val available = product.processes.filter { it.isActive }
+            if (available.isEmpty()) { toast("This product has no active process"); return@setOnClickListener }
             val names = available.map { "${it.processName}  ₹${trim(it.rate)}/${it.rateType}" }.toTypedArray()
             AlertDialog.Builder(this).setTitle("Select process")
                 .setItems(names) { _, i -> selProcess = available[i]; bindProcess() }
@@ -187,11 +208,8 @@ class WorkEntryActivity : BaseActivity() {
             val qty = sb.etQty.text.toString().toDoubleOrNull() ?: 0.0
             if (product == null || process == null || qty <= 0) { toast("Pick product, process and quantity"); return@setOnClickListener }
 
-            // final guard: this product+process pair must not already exist (excluding the edited line)
             val pCode = product.product.productCode.ifBlank { product.product.localId }
             val prCode = process.processCode.ifBlank { process.localProcessId }
-            val clash = used.any { it.productCode == pCode && it.processCode == prCode }
-            if (clash) { toast("Already selected — this process is already added"); return@setOnClickListener }
 
             val row = (existing ?: EntryWorkEntity(
                 companyCode = companyCode, btCode = btCode, empCode = empCode, entryDate = entryDate,
@@ -209,14 +227,27 @@ class WorkEntryActivity : BaseActivity() {
     private fun toast(msg: String) =
         android.widget.Toast.makeText(this, msg, android.widget.Toast.LENGTH_SHORT).show()
     private fun save() {
+        dateError()?.let { Snackbar.make(binding.root, it, Snackbar.LENGTH_LONG).show(); return }
         if (lines.none { it.isActive }) { Snackbar.make(binding.root, "Add at least one work line", Snackbar.LENGTH_SHORT).show(); return }
+
+        // Same product + process added twice in this entry → saved as ONE row with qty and amount summed.
+        // (tbl_employee_entry_detail key is entry_no + product_code + process_code, so duplicates would clash.)
+        val toSave = lines.filter { it.isActive }
+            .groupBy { it.productCode to it.processCode }
+            .map { (_, rows) ->
+                rows.first().copy(
+                    quantity = rows.sumOf { it.quantity },
+                    amount   = rows.sumOf { it.amount }
+                )
+            }
+
         val header = ProductEntryEntity(
             companyCode = companyCode, btCode = btCode, empCode = empCode, entryDate = entryDate,
-            entryNo = entryNo,                       // "" => create ; value => update
+            entryNo = "",                            // always "" => every save is a fresh entry
             remarks = remarks.ifBlank { "Employee daily work" },
             isActive = true, createdBy = createdBy, synced = false
         )
-        viewModel.save(header, lines.toList())
+        viewModel.save(header, toSave)
     }
 
     private fun trim(d: Double) = if (d % 1.0 == 0.0) d.toInt().toString() else d.toString()

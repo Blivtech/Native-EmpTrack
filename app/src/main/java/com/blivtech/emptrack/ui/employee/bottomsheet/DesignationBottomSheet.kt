@@ -66,6 +66,8 @@ class DesignationBottomSheet(
 
     private fun setupAddNew() {
         binding.btnAddDept.setOnClickListener {
+             binding.tvName.text="Add new designation"
+             binding.tilDeptName.hint="Designation name"
             binding.layoutAddForm.visibility =
                 if (binding.layoutAddForm.visibility == View.GONE) View.VISIBLE
                 else View.GONE

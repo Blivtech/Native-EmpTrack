@@ -257,4 +257,7 @@ class ShiftPlanViewModel @Inject constructor(
     fun resetSaveState() {
         _saveState.value = false
     }
+
+    suspend fun getShiftCount(companyCode: String): Int =
+        shiftPlanRepository.getShiftCount(companyCode)
 }
