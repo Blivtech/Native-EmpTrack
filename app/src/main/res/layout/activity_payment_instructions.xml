@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="#EEF2F8">
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:layout_above="@+id/footer" android:scrollbars="none">
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingBottom="14dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/bg_gradient" android:paddingTop="42dp" android:paddingBottom="16dp" android:paddingStart="16dp" android:paddingEnd="16dp">
+            <ImageView android:id="@+id/ivBack" android:layout_width="34dp" android:layout_height="34dp" android:src="@drawable/ic_arrow_back" android:tint="#FFFFFF" android:padding="7dp" android:background="@drawable/bg_field_chip_ghost"/>
+            <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Complete Payment" android:textColor="#FFFFFF" android:textSize="19sp" android:textStyle="bold" android:fontFamily="@font/satoshi_medium" android:layout_marginStart="11dp"/>
+        </LinearLayout>
+
+        <!-- amount -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center" android:background="@drawable/bg_card" android:padding="18dp" android:layout_margin="14dp" android:layout_marginBottom="0dp">
+            <TextView android:id="@+id/tvPlanBadge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="PREMIUM · YEARLY" android:textSize="9.5sp" android:textStyle="bold" android:textColor="#7C3AED" android:background="@drawable/bg_tag_violet" android:paddingStart="11dp" android:paddingEnd="11dp" android:paddingTop="4dp" android:paddingBottom="4dp"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="AMOUNT TO PAY" android:textSize="10sp" android:textStyle="bold" android:textColor="#94A3B8" android:layout_marginTop="10dp"/>
+            <TextView android:id="@+id/tvAmount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="₹0" android:textSize="36sp" android:textStyle="bold" android:fontFamily="@font/satoshi_medium" android:textColor="#0F172A"/>
+        </LinearLayout>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="HOW TO PAY" android:textSize="11sp" android:textStyle="bold" android:textColor="#94A3B8" android:layout_marginStart="16dp" android:layout_marginTop="14dp"/>
+
+        <!-- step 1 + gpay -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/bg_card" android:padding="14dp" android:layout_margin="14dp" android:layout_marginBottom="0dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1 · Pay via GPay / UPI" android:textSize="13.5sp" android:textStyle="bold" android:textColor="#0F172A" android:fontFamily="@font/satoshi_medium"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Send the exact amount to this number via GPay, PhonePe or any UPI app." android:textSize="11sp" android:textColor="#94A3B8" android:fontFamily="@font/satoshi_medium" android:layout_marginTop="2dp"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/bg_payto" android:padding="13dp" android:layout_marginTop="10dp">
+                <TextView android:layout_width="40dp" android:layout_height="40dp" android:text="📱" android:gravity="center" android:background="@drawable/bg_card" android:layout_marginEnd="11dp"/>
+                <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="PAY TO (GPAY / UPI)" android:textSize="9sp" android:textStyle="bold" android:textColor="#15803D"/>
+                    <TextView android:id="@+id/tvGpayNumber" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="98765 43210" android:textSize="17sp" android:textStyle="bold" android:fontFamily="@font/satoshi_medium" android:textColor="#0F172A"/>
+                </LinearLayout>
+                <TextView android:id="@+id/btnCopy" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Copy" android:textSize="10sp" android:textStyle="bold" android:textColor="#16A34A" android:background="@drawable/bg_card" android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="7dp" android:paddingBottom="7dp" android:clickable="true" android:focusable="true"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- step 2+3 -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/bg_card" android:padding="14dp" android:layout_margin="14dp" android:layout_marginBottom="0dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="2 · Send payment screenshot" android:textSize="13.5sp" android:textStyle="bold" android:textColor="#0F172A" android:fontFamily="@font/satoshi_medium"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="After paying, send the screenshot to our WhatsApp number below." android:textSize="11sp" android:textColor="#94A3B8" android:fontFamily="@font/satoshi_medium" android:layout_marginTop="2dp"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="3 · We activate your plan" android:textSize="13.5sp" android:textStyle="bold" android:textColor="#0F172A" android:fontFamily="@font/satoshi_medium" android:layout_marginTop="12dp"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="We verify and activate your subscription within a few hours." android:textSize="11sp" android:textColor="#94A3B8" android:fontFamily="@font/satoshi_medium" android:layout_marginTop="2dp"/>
+        </LinearLayout>
+
+        <!-- whatsapp -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/bg_card" android:padding="14dp" android:layout_margin="14dp" android:layout_marginBottom="0dp">
+            <TextView android:layout_width="44dp" android:layout_height="44dp" android:text="✓" android:gravity="center" android:textColor="#FFFFFF" android:textStyle="bold" android:textSize="20sp" android:background="@drawable/bg_wa_ic" android:layout_marginEnd="11dp"/>
+            <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SEND SCREENSHOT TO" android:textSize="10sp" android:textStyle="bold" android:textColor="#64748B"/>
+                <TextView android:id="@+id/tvWhatsappNumber" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="+91 90000 12345" android:textSize="16sp" android:textStyle="bold" android:fontFamily="@font/satoshi_medium" android:textColor="#0F172A"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView android:id="@+id/tvNote" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Pay the exact amount and include your registered phone number." android:textSize="11sp" android:textStyle="bold" android:textColor="#92400E" android:background="@drawable/bg_trial" android:padding="13dp" android:layout_margin="14dp" android:layout_marginBottom="0dp" android:lineSpacingExtra="3dp"/>
+      </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout android:id="@+id/footer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true" android:orientation="vertical" android:background="#FFFFFF" android:elevation="12dp" android:padding="14dp">
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnWhatsApp" android:layout_width="match_parent" android:layout_height="52dp" android:text="💬  Send screenshot on WhatsApp" android:textSize="15sp" android:textStyle="bold" app:backgroundTint="@null" android:background="@drawable/bg_wa_btn" app:elevation="0dp"/>
+        <TextView android:id="@+id/tvPaidDone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center" android:text="I've paid — back to home" android:textColor="#2563EB" android:textSize="12.5sp" android:textStyle="bold" android:fontFamily="@font/satoshi_medium" android:padding="10dp" android:clickable="true" android:focusable="true"/>
+    </LinearLayout>
+</RelativeLayout>
