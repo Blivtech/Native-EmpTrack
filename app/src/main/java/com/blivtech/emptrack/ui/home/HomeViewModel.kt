@@ -67,14 +67,55 @@ class HomeViewModel @Inject constructor(
         CardDetailsForHomeActivity(id = "5", iconRes = R.drawable.ic_nav_work, bgColorRes = R.drawable.bg_circle_green, cardName = "Inventory", subtitle = "Stock · Issue · Track", needFlag = false),
     )
 
-
     val items = listOf(
-        DashboardItem("Extra Pay & Advances", R.drawable.ic_extra_pay,    R.color.mod_extra_ic,    R.color.mod_extra_bg),
-        DashboardItem("Shift Management",     R.drawable.ic_shift,     R.color.mod_shift_ic,    R.color.mod_shift_bg),
-        DashboardItem("Work-Based Pay",       R.drawable.ic_work,      R.color.mod_work_ic,     R.color.mod_work_bg),
-        DashboardItem("Salary",               R.drawable.ic_salary,    R.color.mod_salary_ic,   R.color.mod_salary_bg),
-        DashboardItem("Product",            R.drawable.bg_product, R.color.mod_inv_ic,      R.color.mod_inv_bg),
-        DashboardItem("Missed Dates",   R.drawable.ic_billing,  R.color.mod_contract_ic, R.color.mod_contract_bg)
+        DashboardItem(
+            "Overtime",
+            R.drawable.ic_extra_pay,
+            R.color.mod_extra_ic,
+            R.color.mod_extra_bg
+        ),
+        DashboardItem(
+            "Advance",
+            R.drawable.ic_extra_pay,
+            R.color.mod_shift_ic,
+            R.color.mod_shift_bg
+        ),
+        DashboardItem(
+            "Bonus",
+            R.drawable.ic_extra_pay,
+            R.color.mod_salary_ic,
+            R.color.mod_salary_bg
+        ),
+        DashboardItem(
+            "Shift Management",
+            R.drawable.ic_shift,
+            R.color.mod_shift_ic,
+            R.color.mod_shift_bg
+        ),
+        DashboardItem(
+            "Work-Based Pay",
+            R.drawable.ic_work,
+            R.color.mod_work_ic,
+            R.color.mod_work_bg
+        ),
+        DashboardItem(
+            "Salary",
+            R.drawable.ic_salary,
+            R.color.mod_salary_ic,
+            R.color.mod_salary_bg
+        ),
+        DashboardItem(
+            "Product",
+            R.drawable.bg_product,
+            R.color.mod_inv_ic,
+            R.color.mod_inv_bg
+        ),
+        DashboardItem(
+            "Missed Dates",
+            R.drawable.ic_billing,
+            R.color.mod_contract_ic,
+            R.color.mod_contract_bg
+        )
     )
 
 

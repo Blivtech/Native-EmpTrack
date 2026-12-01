@@ -53,14 +53,23 @@ class AddEntryActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityAddEntryBinding.inflate(layoutInflater)
         setContentView(binding.root)
-
+        viewModel.entryType = when (intent.getStringExtra("entryType")) {
+            "OVERTIME" -> EntryType.OVERTIME
+            "ADVANCE" -> EntryType.ADVANCE
+            "BONUS" -> EntryType.BONUS
+            else -> EntryType.OVERTIME
+        }
         setupUI()
         setupTypeSelector()
         setupModeSelector()
         setupDatePicker()
         setupBonusTypes()
         observeData()
-
+        when (intent.getStringExtra("entryType")) {
+            "OVERTIME" -> viewModel.entryType = EntryType.OVERTIME
+            "ADVANCE" -> viewModel.entryType = EntryType.ADVANCE
+            "BONUS" -> viewModel.entryType = EntryType.BONUS
+        }
         viewModel.loadEmployees(companyCode)
         viewModel.getShifts(companyCode).observe(this) { list ->
             shifts = list

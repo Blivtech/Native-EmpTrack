@@ -217,6 +217,12 @@ class HomeFragment : Fragment() {
     private fun navigateToModule(name: String) {
         val navController = findNavController()
         when (name) {
+            "Overtime" -> openAddEntry("OVERTIME")
+
+            "Advance" -> openAddEntry("ADVANCE")
+
+            "Bonus" -> openAddEntry("BONUS")
+
             "Employee"   -> navController.navigate(R.id.employeeFragment)
             "Attendance" -> navController.navigate(R.id.attendanceFragment)
             "Reports"    -> navController.navigate(R.id.reportsFragment)
@@ -250,6 +256,17 @@ class HomeFragment : Fragment() {
                 Intent(requireContext(), ShiftPlanActivity::class.java)
             )
         }
+    }
+
+    private fun openAddEntry(entryType: String) {
+        startActivity(
+            Intent(requireContext(), AddEntryActivity::class.java).apply {
+                putExtra("btCode", btCode)
+                putExtra("companyName", selectedCompanyName)
+                putExtra("companyCode", selectedCompanyCode)
+                putExtra("entryType", entryType)
+            }
+        )
     }
 
     // ─────────────────────────────────
